@@ -17,7 +17,7 @@ struct PosterBoardFilesView: View {
             } header: {
                 Text("PosterBoard Apply & Remove")
             } footer: {
-                Text("PosterBoard runs through a protective backup and restore, on iOS 26 and 27. It never rides general Apply or Force Partial Restore.")
+                Text("PosterBoard runs through a protective backup and restore, on iOS 26 and 27. It never rides general Apply.")
             }
 
             Section {
@@ -122,7 +122,7 @@ enum TendiesStore {
 // Two menus, both in the PosterBoard area (this page and the PosterBoard
 // tweak list), both running the dedicated `applyPosterBoardOnly` engine
 // entry through the original Nugget backup/restore method — never
-// general Apply, never Force Partial Restore, never AirLift.
+// general Apply, never iOS 27 Partial Restore, never AirLift.
 //
 // Apply keeps the staged-toggle selection model (D1): it runs exactly
 // what is staged — `pb-tendies` (imported .tendies, capped) and/or

@@ -268,7 +268,7 @@ enum GNSelectionBuilder {
                 // deliverable" failure fires when PB is all that is staged.
                 // `GNApplyInput.posterBoard` stays empty here on purpose;
                 // the engine's Normal run keeps its PB stage for the PB-only
-                // entry, and its FPR run refuses any PB selection outright.
+                // entry, and the iOS 27 Partial Restore run refuses any PB selection outright.
                 input.droppedFeatureIDs.append(id)
             default:
                 let specs = GNMapping.specs(forFeature: id)

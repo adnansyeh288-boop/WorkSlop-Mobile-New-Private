@@ -351,16 +351,22 @@ class GoldenNuggetEngine {
         let major = Int(version.split(separator: ".").first ?? "0") ?? 0
         log("device version for the manifest-format fork: \(version) (major \(major))")
 
-        // Product rule (user, 2026-10-24): on iOS 27 the status bar may only be
-        // applied through Force Partial Restore, never through this Normal run.
-        // The Apply page blocks the combination before the run starts; this is
-        // the same gate at the run layer, on the run's own resolved version,
-        // before any backup or restore work (and before the PosterBoard stage
-        // below touches the device). The FPR run does not pass through here.
+        // Product rule (user, 2026-10-24; gate retargeted in build 13
+        // when the old no-backup method was deleted): on iOS 27 the status
+        // bar may only be applied through iOS 27 Partial Restore, never
+        // through this Normal run. The Apply page blocks the combination
+        // before the run starts; this is the same gate at the run layer,
+        // on the run's own resolved version, before any backup or
+        // restore work (and before the PosterBoard stage below touches
+        // the device). The iOS 27 Partial Restore run does not pass
+        // through here. The mechanism itself is unchanged — only the
+        // gate's target moved, because deleting the old target without
+        // retargeting would have left Status Bar 27 with no apply path
+        // at all.
         if major == 27 && statusBar.isActive {
             throw GoldenNuggetError("Status Bar tweaks on iOS 27 can only be applied with "
-                + "Force Partial Restore — this run is the Normal method, so it was stopped "
-                + "before any backup or restore work. Switch the method to Force Partial "
+                + "iOS 27 Partial Restore — this run is the Normal method, so it was stopped "
+                + "before any backup or restore work. Switch the method to iOS 27 Partial "
                 + "Restore and run again.")
         }
 
@@ -380,7 +386,7 @@ class GoldenNuggetEngine {
                 let fetched = try await PosterBoardBackup.fetch(
                     backupRoot: AppPaths.posterBoardFetchRoot, udid: udid,
                     // The same fork `deliver` is about to take, from the same number.
-                    ios27: major >= 27 && !DevSettings.effective.forcePartialRestore,
+                    ios27: major >= 27,
                     onProgress: { overall in
                         self.logProgress("posterboard backup progress", overall)
                     },
@@ -423,25 +429,28 @@ class GoldenNuggetEngine {
         }
     }
 
-    // MARK: - Run: Force Partial Restore (v4 Options 2 + 3)
+    // MARK: - Run: iOS 27 Partial Restore (v4 build 13)
     //
-    // A PARALLEL entry, not a branch of the one above: `applyTweaks` /
-    // `applyTweaksRun` / `deliver` keep their exact Normal behaviour, and
-    // this path shares nothing with the iOS 26 partial-restore
-    // construction either (the locked v4 rule — the two must not touch).
-    // What is shared is what the research says must be identical: the
-    // payload assembly below mirrors `applyTweaksRun` step for step, and
-    // the restore itself is the same `runRestore` / `RestoreRunner`
-    // stack — byte-for-byte the proven one. (The Swift options dictionary
-    // sets `RestoreShouldReboot: false`; `RemoveItemsNotRestored` is not
+    // A PARALLEL entry, not a branch of `applyTweaks` / `deliver`: the
+    // Normal run keeps its exact behaviour, and this path shares nothing
+    // with the iOS 26 partial-restore construction (the locked v4 rule —
+    // the two must not touch). Its synthesis lives in its own file
+    // (`IOS27PartialRestore.swift`), a fresh port of GoldenNugget's
+    // force-partial-restore method: a legacy MBDB partial backup built
+    // from nothing, restored with no protective backup phase. What is
+    // shared is what the clone shares too: the payload assembly below
+    // (TweakCompiler + SkipSetup + the status-bar mechanism chosen from
+    // the device version) and the restore itself, the same `runRestore` /
+    // `RestoreRunner` stack — byte-for-byte the proven one. (The Swift
+    // options dictionary sets `RestoreShouldReboot: false` and
+    // `RestoreSystemFiles: true` only; `RemoveItemsNotRestored` is not
     // set in Swift and comes from the vendored Rust RestoreOptions
-    // defaults — v4 audit item c: wire-confirm before device testing.)
-
-    /// Apply the selection by Force Partial Restore: a host-synthesised
-    /// sqlite-27 partial backup, restored with **no backup phase** —
-    /// iOS 27 only (Options 2 and 3 of the v4 menu; `importPackage`
-    /// non-nil is Option 3, whose rows `FPRImport.merge` folds in before
-    /// the tweaks).
+    // default — false, proven for this tree's own gateway binary, which
+    // is byte-identical to the clone's: see the build-13 report's wire
+    // gate. That false does NOT make this method safe — it is RISKY,
+    // it pulls no backup, and the clone calls it a diagnostic switch,
+    // not a fix, expected to fail at the restore step on a real
+    // iOS 27 device.)
     ///
     /// The wrapper mirrors `applyTweaks` exactly, and that *is* the
     /// Remove-Tweaks / rollback bookkeeping: `prepareRollback()` inside
@@ -450,52 +459,52 @@ class GoldenNuggetEngine {
     /// The remaining record —
     /// `AppliedTweaksStore.recordApply` — is written by the *view* after
     /// any successful engine apply (see `ApplyView`), not by the engine,
-    /// so a caller of this entry records an FPR apply the same way it
-    /// records a Normal one, with no engine-side difference.
-    func applyTweaksFPR(
+    /// so a caller of this entry records an iOS 27 Partial Restore apply
+    /// the same way it records a Normal one, with no engine-side
+    /// difference.
+    func applyIOS27PartialRestore(
         selection: TweakSelection,
         posterBoard: PosterBoardSelection,
         statusBar: StatusBarSelection,
         deviceVersion: String,
         isIPhone: Bool,
-        extraPayloads: [TweakPayload] = [],
-        importPackage: URL? = nil
+        extraPayloads: [TweakPayload] = []
     ) async throws {
-        try await loggedRun("apply (force partial restore)") {
+        try await loggedRun("apply (iOS 27 partial restore)") {
             GoldenNuggetPresets.prepareRollback()
-            try await applyTweaksFPRRun(selection: selection,
-                                        posterBoard: posterBoard,
-                                        statusBar: statusBar,
-                                        deviceVersion: deviceVersion,
-                                        isIPhone: isIPhone,
-                                        extraPayloads: extraPayloads,
-                                        importPackage: importPackage)
+            try await applyIOS27PartialRestoreRun(selection: selection,
+                                                  posterBoard: posterBoard,
+                                                  statusBar: statusBar,
+                                                  deviceVersion: deviceVersion,
+                                                  isIPhone: isIPhone,
+                                                  extraPayloads: extraPayloads)
         }
         _ = GoldenNuggetPresets.saveLastApplied(selection: selection,
                                                 deviceModel: isIPhone ? "iPhone" : "iPad",
                                                 iosVersion: deviceVersion)
     }
 
-    private func applyTweaksFPRRun(
+    private func applyIOS27PartialRestoreRun(
         selection: TweakSelection,
         posterBoard: PosterBoardSelection,
         statusBar: StatusBarSelection,
         deviceVersion: String,
         isIPhone: Bool,
-        extraPayloads: [TweakPayload] = [],
-        importPackage: URL? = nil
+        extraPayloads: [TweakPayload] = []
     ) async throws {
         AppLog.shared.memory.reset()
         clearCancel()
         clearProgress()
-        let runStage = StageTimer("RUN apply (force partial restore)")
+        let runStage = StageTimer("RUN apply (iOS 27 partial restore)")
         defer { runStage.done() }
 
-        log("[FPR] Force Partial Restore"
-            + "\(importPackage != nil ? " + Import Backup" : "") — a host-synthesised "
-            + "sqlite-27 partial restore. No protective backup will be pulled "
-            + "and no AFC media pull will run in this method; both absences "
-            + "are the method, not an omission.")
+        log("[iOS27PartialRestore] iOS 27 Partial Restore — a legacy "
+            + "MBDB partial backup built from nothing. No protective "
+            + "backup will be pulled and no AFC media pull will run in "
+            + "this method; both absences are the method, not an "
+            + "omission. RISKY: photos/videos can be lost, and the "
+            + "iPhone can bootloop or brick. Back up the device fully "
+            + "before using this.")
 
         // Payload assembly: the same steps, in the same order, as
         // `applyTweaksRun` — compile before the device is touched, status
@@ -509,6 +518,12 @@ class GoldenNuggetEngine {
 
         var statusBarPayloads: [TweakPayload] = []
         if statusBar.isActive {
+            // OPEN QUESTION (clone mapping): the mechanism is chosen
+            // from the device version, exactly as the clone does — so
+            // on a 27 device this MBDB run carries the iOS 27 archive.
+            // Whether a 27 device accepts that archive on top of a
+            // legacy MBDB manifest is unproven; the first device test
+            // must answer it on a sacrificial device.
             let mechanism = StatusBarMechanism.mechanism(for: deviceVersion)
             let built = try statusBar.payload(for: mechanism)
             statusBarPayloads = [TweakPayload(domain: mechanism.domain,
@@ -527,12 +542,26 @@ class GoldenNuggetEngine {
             ? SkipSetup.build(supervised: false, organizationName: "")
             : SkipSetup.Build(payloads: [], warnings: [])
 
-        guard !tweakPayloads.isEmpty || !skipSetup.payloads.isEmpty || posterBoard.isActive
-                || statusBar.isActive || !extraPayloads.isEmpty || importPackage != nil else {
+        // PosterBoard never rides iOS 27 Partial Restore: it is
+        // Normal-method only, and its own Apply on the PosterBoard
+        // page is the only entry that carries it. Refused here, before
+        // any device work at all, rather than silently dropping the
+        // wallpapers. General Apply no longer builds a PosterBoard
+        // selection at all, so this gate is defence in depth for any
+        // future caller that passes one in. (Deliberate divergence
+        // from the clone, which lets PosterBoard ride its forced
+        // branch — behaviour there is unproven on a 27 device.)
+        if posterBoard.isActive {
+            throw GoldenNuggetError("PosterBoard does not run through "
+                + "iOS 27 Partial Restore — use the PosterBoard page's own "
+                + "Apply, which runs the Normal backup/restore method.")
+        }
+
+        guard !tweakPayloads.isEmpty || !skipSetup.payloads.isEmpty
+                || statusBar.isActive || !extraPayloads.isEmpty else {
             throw GoldenNuggetError("Nothing to apply: no tweak is enabled (or every enabled one "
-                + "was skipped), skip setup is off, the status bar is untouched, there is "
-                + "nothing selected on the PosterBoard page, and no backup package was "
-                + "chosen to import.")
+                + "was skipped), skip setup is off, the status bar is untouched, and there is "
+                + "nothing selected on the PosterBoard page.")
         }
         if !extraPayloads.isEmpty {
             log("Extra payloads: \(extraPayloads.count) file(s) from the caller")
@@ -549,23 +578,16 @@ class GoldenNuggetEngine {
             for warning in skipSetup.warnings { log("⚠️ \(warning)") }
         }
 
-        // PosterBoard never rides Force Partial Restore (coordinator
-        // ruling D3): it is Normal-method only, and its own Apply on the
-        // PosterBoard page is the only entry that carries it. Refused
-        // here, before any device work at all, rather than silently
-        // dropping the wallpapers. General Apply no longer builds a
-        // PosterBoard selection at all, so this gate is defence in depth
-        // for any future caller that passes one in.
-        if posterBoard.isActive {
-            throw GoldenNuggetError("PosterBoard does not run through Force Partial "
-                + "Restore — use the PosterBoard page's own Apply, which runs "
-                + "the Normal backup/restore method.")
-        }
+        // The domain ban gate: before synthesis AND before `prepareRun`,
+        // so a refused payload costs no device work at all.
+        let payloads = skipSetup.payloads + tweakPayloads + statusBarPayloads
+            + extraPayloads
+        try IOS27PartialRestore.validate(payloads)
 
         let udid = try await prepareRun()
         let version = try await resolvedDeviceVersion(deviceVersion)
         let major = Int(version.split(separator: ".").first ?? "0") ?? 0
-        log("device version for the Force Partial Restore gate: \(version) (major \(major))")
+        log("device version for the iOS 27 Partial Restore gate: \(version) (major \(major))")
 
         // The same branch-integrity re-read `deliver` performs: this
         // run's == 27 gate below rests on the read just resolved, and a
@@ -577,8 +599,8 @@ class GoldenNuggetEngine {
         let branchReread = await DeviceIdentity.read()
         let branchRereadMajor = Int(branchReread.version.split(separator: ".").first ?? "0") ?? 0
         log("[BRANCH] initial read: \(version) (major \(major)); "
-            + "FPR re-read: \(branchReread.version.isEmpty ? "unreadable" : branchReread.version) "
-            + "(major \(branchRereadMajor)); fork: force partial restore")
+            + "iOS 27 Partial Restore re-read: \(branchReread.version.isEmpty ? "unreadable" : branchReread.version) "
+            + "(major \(branchRereadMajor)); fork: iOS 27 partial restore")
         guard !branchReread.version.isEmpty, branchRereadMajor == major else {
             throw GoldenNuggetError(
                 "Device version read changed during setup (was \(version), now "
@@ -586,48 +608,30 @@ class GoldenNuggetEngine {
                 + "— run stopped before any backup or restore. Reconnect the tunnel and retry.")
         }
 
-        // The construction is 27-specific (Status 3.3 / Manifest 10.0 /
-        // SystemDomainsVersion 24.0), so the gate is exact, not >=.
+        // The construction is 27-gated by the method's own contract
+        // (the clone's switch itself gates nothing — this gate is the
+        // deliberate addition that makes the method's name true), so
+        // the gate is exact, not >=.
         guard major == 27 else {
-            throw GoldenNuggetError("Force Partial Restore is iOS 27 only — "
+            throw GoldenNuggetError("iOS 27 Partial Restore is iOS 27 only — "
                 + "this device reports iOS \(version).")
         }
 
-        // The legacy dev switch must not leak into this run: it selects
-        // the MBDB branch inside `deliver`, a path FPR never takes, and
-        // on iOS 27 that branch's synthesis is the one the device
-        // rejects. Noted in the log when it is on, obeyed never.
-        if DevSettings.effective.forcePartialRestore {
-            log("[FPR] development mode's legacy force-partial-restore switch is on — "
-                + "FPR ignores it: that switch selects the legacy MBDB branch, and "
-                + "this run synthesises sqlite-27 regardless.")
-        }
-
-        // PosterBoard: none. The gate before `prepareRun` already threw
-        // for any active PosterBoard selection, so no PB stage exists on
-        // this path — not even the reset-only route the old code kept.
-        // (D3: PB is Normal-method only.)
-        let payloads = skipSetup.payloads + tweakPayloads + statusBarPayloads
-            + extraPayloads
-
-        // The whitelist gate: before synthesis, so a refused payload
-        // costs no device work beyond the reads above.
-        try FPRDomainWhitelist.validate(payloads)
-
         // No `protectiveBackup()` call and no AFC media pull exist on
-        // this path — the synthesis replaces both.
-        let backupRoot = try await ForcePartialRestore.makeBackup(
+        // this path — the synthesis replaces both. No import variant
+        // exists either: this method never merges a backup package.
+        let backupRoot = try await IOS27PartialRestore.makeBackup(
             udid: udid,
             payloads: payloads,
-            importPackage: importPackage,
             log: { AppLog.write($0) })
 
         try await runRestore(backupRoot: backupRoot, udid: udid,
-                             label: "apply (force partial restore)") {
-            log("Apply succeeded (Force Partial Restore): the device confirmed it finished.")
+                             label: "apply (iOS 27 partial restore)") {
+            log("Apply succeeded (iOS 27 Partial Restore): the device confirmed it finished.")
             log("Reboot the device so the injected preferences take effect.")
             // No PosterBoard tail here: the gate above guarantees no PB
-            // selection reaches this path.
+            // selection reaches this path. The restore sent
+            // shouldReboot: false, so this reboot is manual.
         }
     }
 
@@ -635,11 +639,12 @@ class GoldenNuggetEngine {
     //
     // A standalone action, not an apply: pull the device-authored backup
     // once, keep it as a package under `BackupExportStore.root`, and hand
-    // the package back. The package is what Option 3
-    // (`applyTweaksFPR(..., importPackage:)`) later merges from.
+    // the package back. The package is a user-kept safety copy: no
+    // apply method in this build consumes it (the import variant that
+    // used to was deleted with the old no-backup method in build 13).
 
-    /// Pull a device-authored backup package the user can keep and
-    /// re-import through Force Partial Restore + Import Backup.
+    /// Pull a device-authored backup package the user can keep as a
+    /// safety copy outside any restore.
     ///
     /// No version gate: this works on iOS 26 and 27. `deviceVersion` (the
     /// caller's read) is resolved through `resolvedDeviceVersion` — an
@@ -676,8 +681,8 @@ class GoldenNuggetEngine {
     /// the standing example: the manifest-coordinate keep-set
     /// `isProtectiveEntry`/`keepsRow` names it, while the mid-stream filter
     /// never preserves a media payload, as `ProtectiveBackup`'s own comment
-    /// records). Listed is not carried, and telling the two apart is
-    /// `FPRImport.merge`'s placeholder rules' whole job.
+    /// records). Listed is not carried — any future consumer of a package
+    /// must tell the two apart before restoring from it.
     ///
     /// What it does **not** carry: photos, videos and app containers — the
     /// filter drains them mid-stream — and the AFC media store, which is a
@@ -826,8 +831,8 @@ class GoldenNuggetEngine {
     /// `GoldenNuggetPresets` (a PB-only run must not overwrite the general
     /// rollback preset with an empty selection), never records into
     /// `AppliedTweaksStore` (PB ids are excluded there by design — the
-    /// caller does not record either), and never enters Force Partial
-    /// Restore (PB is Normal-method only).
+    /// caller does not record either), and never enters iOS 27 Partial
+    /// Restore either (PB is Normal-method only).
     func applyPosterBoardOnly(_ selection: PosterBoardSelection,
                               deviceVersion: String) async throws {
         try await loggedRun("posterboard apply") {
@@ -863,7 +868,7 @@ class GoldenNuggetEngine {
             let fetched = try await PosterBoardBackup.fetch(
                 backupRoot: AppPaths.posterBoardFetchRoot, udid: udid,
                 // The same fork `deliver` is about to take, from the same number.
-                ios27: major >= 27 && !DevSettings.effective.forcePartialRestore,
+                ios27: major >= 27,
                 onProgress: { overall in
                     self.logProgress("posterboard backup progress", overall)
                 },
@@ -925,9 +930,11 @@ class GoldenNuggetEngine {
         // would put 26.9 on the wrong side, so compare the major component.
         //
         let major = Int(version.split(separator: ".").first ?? "0") ?? 0
-        // Development mode can force the iOS 26 branch, so the reported version is no
-        // longer the last word on which branch runs -- only the default for it. Read
-        // once, here, and both decisions below quote the same snapshot.
+        // The reported version IS the last word on which branch runs:
+        // major >= 27 takes the protective branch, anything below the
+        // legacy branch. (The legacy dev switch that used to bend this
+        // fork was deleted with the old no-backup method in build 13.)
+        // Read once, here, and both decisions below quote the same snapshot.
         let dev = DevSettings.effective
 
         // Branch-integrity guard (2026-10-24): the fork below rests on the
@@ -945,7 +952,7 @@ class GoldenNuggetEngine {
         // agree nothing changes: same fork, same lines after this one.
         let branchReread = await DeviceIdentity.read()
         let branchRereadMajor = Int(branchReread.version.split(separator: ".").first ?? "0") ?? 0
-        let branchFork = major >= 27 && !dev.forcePartialRestore ? "protective" : "partial"
+        let branchFork = major >= 27 ? "protective" : "partial"
         log("[BRANCH] initial read: \(version) (major \(major)); "
             + "pre-fork re-read: \(branchReread.version.isEmpty ? "unreadable" : branchReread.version) "
             + "(major \(branchRereadMajor)); fork: \(branchFork)")
@@ -956,18 +963,14 @@ class GoldenNuggetEngine {
                 + "— run stopped before any backup or restore. Reconnect the tunnel and retry.")
         }
 
-        let ios27 = major >= 27 && !dev.forcePartialRestore
+        let ios27 = major >= 27
         let hasEligibility = payloads.contains { $0.domain == "SysContainerDomain-com.apple.eligibilityd" }
         if hasEligibility && !ios27 {
-            throw GoldenNuggetError("Siri AI overrides require an unencrypted protective backup. Disable forced partial restore and retry.")
+            throw GoldenNuggetError("Siri AI overrides require an unencrypted protective backup, which only the iOS 27 path pulls — this device is on iOS \(version), so this run cannot carry them.")
         }
         // Reported before the fork, because this number *is* the fork: the
         // branch lines below say where the run went, this says why.
         log("device version for the manifest-format fork: \(version) (major \(major))")
-        if dev.forcePartialRestore {
-            log("development mode: forcing the iOS 26 branch on a major \(major) device "
-                + "-- no protective backup will be pulled")
-        }
 
         // iOS 26: a Partial Restore, built rather than pulled -- an empty device
         // directory, the host-side manifests, then this run's rows. Nothing was
@@ -1082,8 +1085,7 @@ class GoldenNuggetEngine {
         // device on the 26 branch and hand it 0-byte plists.
         let version = try await resolvedDeviceVersion("")
         let major = Int(version.split(separator: ".").first ?? "0") ?? 0
-        let dev = DevSettings.effective
-        let ios27 = major >= 27 && !dev.forcePartialRestore
+        let ios27 = major >= 27
 
         let plan = TweakReset.plan(pages: pages, ios27: ios27)
         guard !plan.payloads.isEmpty else {
@@ -1201,8 +1203,7 @@ class GoldenNuggetEngine {
         let udid = try await prepareRun()
         let version = try await resolvedDeviceVersion("")
         let major = Int(version.split(separator: ".").first ?? "0") ?? 0
-        let dev = DevSettings.effective
-        let ios27 = major >= 27 && !dev.forcePartialRestore
+        let ios27 = major >= 27
 
         // Branch-integrity guard, the same pattern `deliver()` uses:
         // the fork below — and the `ios27:` plan that follows it

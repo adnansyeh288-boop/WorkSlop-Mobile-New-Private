@@ -196,7 +196,7 @@ struct TweakListView: View {
                     } header: {
                         Text("PosterBoard Apply & Remove")
                     } footer: {
-                        Text("PosterBoard runs through a protective backup and restore, on iOS 26 and 27. It never rides general Apply or Force Partial Restore.")
+                        Text("PosterBoard runs through a protective backup and restore, on iOS 26 and 27. It never rides general Apply.")
                     }
                 }
             }

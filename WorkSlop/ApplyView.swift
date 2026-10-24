@@ -38,12 +38,6 @@ struct ApplyView: View {
     /// value this build does not know falls back to `.normal`
     /// through the computed `method` below instead of trapping.
     @AppStorage("ApplyMethod.selected") private var methodRaw: String = ApplyMethod.normal.rawValue
-    @State private var showFPRTutorial = false
-    /// True only when the tutorial sheet was opened by the run
-    /// button: confirming it then starts the run. Opened from
-    /// "How it works" it is read-only information — confirming
-    /// just dismisses it.
-    @State private var tutorialStartsRun = false
     /// The iOS version read from the device through lockdown (the
     /// same `DeviceIdentity.read()` a run uses). Empty means the
     /// device has not answered yet — "not read yet", never a guess.
@@ -54,11 +48,6 @@ struct ApplyView: View {
     @State private var mediaStoreBytes: Int64 = 0
     @State private var lastFailureSummary: String?
     @State private var mediaClearError: String?
-    /// Backup packages on this phone (newest first), for the
-    /// FPR + Import picker.
-    @State private var backupPackages: [URL] = []
-    @State private var selectedPackage: URL?
-    @State private var showDeletePackageConfirmation = false
     /// The zip a Get Backup File run just produced, waiting for the
     /// user to pick where in Files to save it. The result is only set
     /// when the picker answers (saved or cancelled) — never before.
@@ -98,58 +87,19 @@ struct ApplyView: View {
                             methodRaw = candidate.rawValue
                         }
                         .buttonStyle(.borderedProminent)
-                        .disabled(candidate.requiresIOS27 && fprDisabledByVersion)
+                        .disabled(candidate.requiresIOS27 && ios27OnlyDisabledByVersion)
                         .accessibilityIdentifier("apply-method-select-\(candidate.rawValue)")
                     }
                     .padding()
                     .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 12))
                 }
-                if fprDisabledByVersion {
-                    Text("Force Partial Restore needs iOS 27 — this device reports iOS \(detectedVersion).")
+                if ios27OnlyDisabledByVersion {
+                    Text("iOS 27 Partial Restore needs iOS 27 — this device reports iOS \(detectedVersion).")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
-                if method.requiresIOS27 {
-                    Button("How it works") {
-                        tutorialStartsRun = false
-                        showFPRTutorial = true
-                    }
-                    .accessibilityIdentifier("fpr-how-it-works")
-                }
             } header: {
                 Text("Apply method")
-            }
-
-            if method == .forcePartialRestoreImport {
-                Section {
-                    if backupPackages.isEmpty {
-                        Text("No backup package on this phone yet. Run Get Backup File first.")
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
-                    } else {
-                        Picker("Backup package", selection: $selectedPackage) {
-                            ForEach(backupPackages, id: \.self) { package in
-                                Text("\(package.lastPathComponent) — \(formattedBytes(BackupExportStore.size(of: package)))")
-                                    .tag(Optional(package))
-                            }
-                        }
-                        .accessibilityIdentifier("backup-package-picker")
-                        if selectedPackage != nil {
-                            Button("Delete selected package", role: .destructive) {
-                                showDeletePackageConfirmation = true
-                            }
-                            .accessibilityIdentifier("delete-backup-package")
-                            .confirmationDialog("Delete this backup package?", isPresented: $showDeletePackageConfirmation, titleVisibility: .visible) {
-                                Button("Delete package", role: .destructive) { deleteSelectedPackage() }
-                                Button("Cancel", role: .cancel) { }
-                            } message: {
-                                Text("The package is deleted from WorkSlop's storage on this phone. This cannot be undone.")
-                            }
-                        }
-                    }
-                } header: {
-                    Text("Backup package")
-                }
             }
 
             Section {
@@ -280,7 +230,7 @@ struct ApplyView: View {
                     case .backupExported(let name, let size):
                         Label("Backup file saved", systemImage: "checkmark.circle")
                             .foregroundStyle(Color.green)
-                        Text("\(name) (\(formattedBytes(size))) — saved in WorkSlop's storage on this phone, for later use with Force Partial Restore + Import Backup. Nothing on the phone was changed or restored, so there is nothing to restart for.")
+                        Text("\(name) (\(formattedBytes(size))) — saved in WorkSlop's storage on this phone as a safety copy you keep outside any restore. Nothing on the phone was changed or restored, so there is nothing to restart for.")
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                     }
@@ -353,21 +303,6 @@ struct ApplyView: View {
                 }
             }
         }
-        .sheet(isPresented: $showFPRTutorial) {
-            FPRTutorialView(
-                method: method,
-                onConfirm: {
-                    showFPRTutorial = false
-                    if tutorialStartsRun {
-                        tutorialStartsRun = false
-                        beginRun()
-                    }
-                },
-                onCancel: {
-                    tutorialStartsRun = false
-                    showFPRTutorial = false
-                })
-        }
         .sheet(isPresented: $showExportPicker, onDismiss: { exportPickerDismissed() }) {
             if let zipURL = exportZipURL {
                 DocumentExportPicker(
@@ -378,14 +313,12 @@ struct ApplyView: View {
         }
         .onAppear {
             refreshFreeSpace()
-            refreshBackupPackages()
         }
         .task {
             await refreshDetectedVersion()
         }
         .onChange(of: methodRaw) { _ in
             refreshFreeSpace()
-            refreshBackupPackages()
         }
         .onChange(of: status.unlocked) { _ in
             Task { await refreshDetectedVersion() }
@@ -415,9 +348,10 @@ struct ApplyView: View {
             && iconStage.staged.isEmpty && !statusBarSelection.isActive
     }
 
-    /// Product rule (user, 2026-10-24): on iOS 27 the status bar may
-    /// only be applied through Force Partial Restore — the Normal
-    /// method must not run it. True exactly when this selection would
+    /// Product rule (user, 2026-10-24; gate retargeted in build 13
+    /// when the old no-backup method was deleted): on iOS 27 the status
+    /// bar may only be applied through iOS 27 Partial Restore — the
+    /// Normal method must not run it. True exactly when this selection would
     /// do that. An unread version does not block here (no speculation):
     /// the engine's run-layer gate decides on the resolved version.
     private var statusBarBlockedOnNormal27: Bool {
@@ -425,21 +359,23 @@ struct ApplyView: View {
     }
 
     private var canStart: Bool {
-        guard status.unlocked else { return false }
+        guard status.unlocked, !running else { return false }
         if statusBarBlockedOnNormal27 { return false }
-        // The card button already disables the FPR pair off iOS 27;
-        // this is the same gate at the button, for a method stored
-        // before the version was read (or on another iOS).
-        if method.requiresIOS27, let major = detectedMajor, major != 27 {
-            return false
-        }
         switch method {
         case .getBackupFile:
             // A standalone copy: no tweaks need to be staged.
             return true
-        case .forcePartialRestoreImport:
-            return hasStagedContent && selectedPackage != nil
-        case .normal, .forcePartialRestore:
+        case .ios27PartialRestore:
+            // The card button already disables this method off iOS 27;
+            // this is the same gate at the button, for a method stored
+            // before the version was read (or on another iOS) — and an
+            // unread version refuses outright (nil is not 27). The
+            // domain ban and the PosterBoard refusal are enforced by
+            // the engine run, which sees the compiled payloads; the
+            // PosterBoard-only staged set is refused here, where the
+            // staged set is visible.
+            return hasStagedContent && detectedMajor == 27 && !isPosterBoardOnlyStaged
+        case .normal:
             return hasStagedContent
         }
     }
@@ -456,17 +392,23 @@ struct ApplyView: View {
             return "Connect the VPN tunnel first — the tunnel status is on Home."
         }
         if statusBarBlockedOnNormal27 {
-            return "Status Bar tweaks on iOS 27 can only be applied with Force Partial Restore — switch the method above to Force Partial Restore."
+            return "Status Bar tweaks on iOS 27 can only be applied with iOS 27 Partial Restore — switch the method above to iOS 27 Partial Restore."
         }
-        if method.requiresIOS27, let major = detectedMajor, major != 27 {
-            return "This method needs iOS 27 — this device reports iOS \(detectedVersion)."
+        if method == .ios27PartialRestore {
+            if detectedMajor == nil {
+                return "Could not read this device's iOS version — reconnect the tunnel and try again."
+            }
+            if detectedMajor != 27 {
+                return "This method needs iOS 27 — this device reports iOS \(detectedVersion)."
+            }
+            if isPosterBoardOnlyStaged {
+                return "PosterBoard does not run through iOS 27 Partial Restore — use the PosterBoard page's own Apply for PosterBoard."
+            }
         }
         switch method {
         case .getBackupFile:
             return nil
-        case .forcePartialRestoreImport where selectedPackage == nil:
-            return "No backup package yet — run Get Backup File first, then choose the package above."
-        case .normal, .forcePartialRestore, .forcePartialRestoreImport:
+        case .normal, .ios27PartialRestore:
             if isPosterBoardOnlyStaged {
                 return "Stage tweaks first — or use the PosterBoard page's own Apply for PosterBoard."
             }
@@ -488,14 +430,10 @@ struct ApplyView: View {
         switch candidate {
         case .normal:
             return "Takes a protective backup on this phone first, then restores it with your tweaks. iOS only allows the backup when free space is larger than the backup's computed size — if it stops over space, free real space (empty Recently Deleted, restart) and try again."
-        case .forcePartialRestore:
-            return "No backup is taken first — WorkSlop builds a small backup containing only your staged tweaks and restores that. Fast, but there is nothing to roll back to. iOS 27 only."
-                + " If you apply with Force Partial Restore without making a backup first, you cannot remove these tweaks afterwards. To keep removal possible, run Get Backup File before you apply — removal uses the Normal Method only, which takes a protective backup first."
-        case .forcePartialRestoreImport:
-            return "No backup is taken first — WorkSlop builds a small backup containing only your staged tweaks and restores that. Fast, but there is nothing to roll back to. iOS 27 only."
-                + " A backup package you choose (made by Get Backup File) is merged in: data in the domains it carries replaces the data now on the phone in those domains."
+        case .ios27PartialRestore:
+            return "RISKY — iOS 27 Partial Restore builds a legacy partial backup from nothing and restores it WITHOUT pulling a protective backup first. Photos/videos can be lost, and the iPhone can bootloop or brick. Back up the device fully before using this. The original Golden Nugget method is a diagnostic switch, not a fix, and is expected to fail at the restore step on a real iOS 27 device."
         case .getBackupFile:
-            return "Copies a backup package onto this phone, for later use with Force Partial Restore + Import Backup. It changes nothing on the phone, but it needs free space while it runs and the package stays in WorkSlop's storage until you delete it. After the pull, WorkSlop zips the package and offers it in Files, so you can keep a copy outside the app."
+            return "Copies a backup package onto this phone as a safety copy you keep outside any restore. It changes nothing on the phone, but it needs free space while it runs and the package stays in WorkSlop's storage until you delete it. After the pull, WorkSlop zips the package and offers it in Files, so you can keep a copy outside the app."
         }
     }
 
@@ -507,11 +445,11 @@ struct ApplyView: View {
     }
 
     /// True when the version is readable and is not iOS 27: the
-    /// FPR pair is disabled on its card in that state. When the
-    /// version is not yet readable the options stay enabled — the
+    /// iOS-27-only method is disabled on its card in that state. When
+    /// the version is not yet readable the option stays enabled — the
     /// engine refuses precisely if it still cannot read it at run
     /// time.
-    private var fprDisabledByVersion: Bool {
+    private var ios27OnlyDisabledByVersion: Bool {
         guard let major = detectedMajor else { return false }
         return major != 27
     }
@@ -550,14 +488,6 @@ struct ApplyView: View {
         refreshFreeSpace()
     }
 
-    private func refreshBackupPackages() {
-        BackupExportStore.removeStaleUnzipWorkingDirs()
-        let packages = BackupExportStore.packageURLs()
-        backupPackages = packages
-        if let current = selectedPackage, packages.contains(current) { return }
-        selectedPackage = packages.first
-    }
-
     /// The Files picker saved the zip. Exporting copies — it does
     /// not move — so the result is the zip still in WorkSlop's
     /// storage, and the log line proves a copy left the app.
@@ -570,10 +500,9 @@ struct ApplyView: View {
     }
 
     /// The Files picker was dismissed without saving. The zip stays
-    /// in WorkSlop's storage and the import picker can use it, so
-    /// the result is the same shape as a save — the package is
-    /// saved, only the Files copy did not happen — and the log
-    /// says exactly that.
+    /// in WorkSlop's storage, so the result is the same shape as a
+    /// save — the package is saved, only the Files copy did not
+    /// happen — and the log says exactly that.
     private func exportPickerCancelled() {
         guard let zipURL = exportZipURL else { return }
         exportZipURL = nil
@@ -588,17 +517,6 @@ struct ApplyView: View {
     /// end with no result at all.
     private func exportPickerDismissed() {
         if exportZipURL != nil { exportPickerCancelled() }
-    }
-
-    /// Delete the selected backup package from WorkSlop's storage
-    /// (the Get Backup File warning promises the package stays
-    /// "until you delete it" — this is that delete). View-level
-    /// file removal only; the list refreshes afterwards.
-    private func deleteSelectedPackage() {
-        guard let package = selectedPackage else { return }
-        try? FileManager.default.removeItem(at: package)
-        if selectedPackage == package { selectedPackage = nil }
-        refreshBackupPackages()
     }
 
     /// Re-read the device version through lockdown — the same
@@ -642,17 +560,11 @@ struct ApplyView: View {
 
     // MARK: - Run
 
-    /// The run button's entry point. The FPR pair goes through
-    /// its tutorial sheet first — the run only starts when the
-    /// sheet is confirmed (`tutorialStartsRun`). Every other
-    /// method runs straight away.
+    /// The run button's entry point. Every method runs straight
+    /// away; the RISKY text for iOS 27 Partial Restore is on its card
+    /// itself, shown before the method can be chosen.
     private func startApply() {
         guard canStart, !running else { return }
-        if method.requiresIOS27 {
-            tutorialStartsRun = true
-            showFPRTutorial = true
-            return
-        }
         beginRun()
     }
 
@@ -702,7 +614,6 @@ struct ApplyView: View {
                     await MainActor.run {
                         finishRun()
                         refreshFreeSpace()
-                        refreshBackupPackages()
                         logLines.append("[100%] Done — backup package saved: \(package.lastPathComponent)")
                         logLines.append("[WorkSlop] Zipped package: \(zipURL.lastPathComponent) (\(formattedBytes(zipSize))) — choose where to save it in Files.")
                         // The result waits for the picker: it is set
@@ -715,9 +626,8 @@ struct ApplyView: View {
                     await MainActor.run {
                         finishRun()
                         refreshFreeSpace()
-                        refreshBackupPackages()
                         logLines.append("[100%] Done — backup package saved: \(package.lastPathComponent)")
-                        logLines.append("[WorkSlop] Could not zip the package: \(message). The directory package stays in WorkSlop's storage, and Force Partial Restore + Import Backup can still use it.")
+                        logLines.append("[WorkSlop] Could not zip the package: \(message). The directory package stays in WorkSlop's storage.")
                         result = .backupExported(name: package.lastPathComponent, size: dirSize)
                     }
                 }
@@ -740,7 +650,6 @@ struct ApplyView: View {
         BackendBootstrap.start()
 
         let runMethod = method
-        let runPackage = selectedPackage
         let input = GNSelectionBuilder.build(staged: selection.staged)
         let iconBuild = WebClipPayloads.build(staged: iconStage.staged)
         running = true
@@ -782,12 +691,6 @@ struct ApplyView: View {
             result = .failed("Nothing deliverable is staged — none of the staged tweaks exist in the current engine and no icon theme could be built. Unstage them and pick from the current list.")
             return
         }
-        if runMethod == .forcePartialRestoreImport, runPackage == nil {
-            running = false
-            result = .failed("No backup package selected — run Get Backup File first, then pick the package above.")
-            return
-        }
-
         let engine = GoldenNuggetEngine.shared
         installEngineCallbacks()
 
@@ -802,39 +705,6 @@ struct ApplyView: View {
                 ? DeviceStatus.model.hasPrefix("iPhone")
                 : identity.isIPhone
             do {
-                // A zip import package is unpacked to a dot-prefixed
-                // working directory (hidden from the picker, like the
-                // pull's staging tree) and the merge runs on the unpacked
-                // directory, unchanged. A directory package passes through
-                // untouched. The working directory is removed when this
-                // run block exits, success, failure or cancel alike —
-                // the `defer` runs before the catch's result block, and
-                // the merge no longer needs the directory by then.
-                var importWorkingDir: URL?
-                defer {
-                    if let dir = importWorkingDir {
-                        try? FileManager.default.removeItem(at: dir)
-                    }
-                }
-                var effectivePackage = runPackage
-                if runMethod == .forcePartialRestoreImport, let pkg = runPackage,
-                   pkg.pathExtension.lowercased() == "zip" {
-                    let work = BackupExportStore.root.appendingPathComponent(
-                        ".unzipped-\(UUID().uuidString)", conformingTo: .data)
-                    // Assigned BEFORE the unpack: if the unpack throws
-                    // halfway, the `defer` above still removes the
-                    // partial directory instead of leaving it for the
-                    // one-day stale sweep.
-                    importWorkingDir = work
-                    do {
-                        try BackupExportZip.unzip(zip: pkg, to: work)
-                    } catch {
-                        let message = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
-                        throw GoldenNuggetError(
-                            "Could not unpack the selected zip package (\(pkg.lastPathComponent)): \(message)")
-                    }
-                    effectivePackage = work
-                }
                 switch runMethod {
                 case .normal:
                     try await engine.applyTweaks(selection: input.selection,
@@ -843,22 +713,13 @@ struct ApplyView: View {
                                                  deviceVersion: version,
                                                  isIPhone: isIPhone,
                                                  extraPayloads: iconBuild.payloads)
-                case .forcePartialRestore:
-                    try await engine.applyTweaksFPR(selection: input.selection,
-                                                    posterBoard: input.posterBoard,
-                                                    statusBar: statusBar,
-                                                    deviceVersion: version,
-                                                    isIPhone: isIPhone,
-                                                    extraPayloads: iconBuild.payloads,
-                                                    importPackage: nil)
-                case .forcePartialRestoreImport:
-                    try await engine.applyTweaksFPR(selection: input.selection,
-                                                    posterBoard: input.posterBoard,
-                                                    statusBar: statusBar,
-                                                    deviceVersion: version,
-                                                    isIPhone: isIPhone,
-                                                    extraPayloads: iconBuild.payloads,
-                                                    importPackage: effectivePackage)
+                case .ios27PartialRestore:
+                    try await engine.applyIOS27PartialRestore(selection: input.selection,
+                                                              posterBoard: input.posterBoard,
+                                                              statusBar: statusBar,
+                                                              deviceVersion: version,
+                                                              isIPhone: isIPhone,
+                                                              extraPayloads: iconBuild.payloads)
                 case .getBackupFile:
                     // Unreachable: beginRun routes Get Backup File
                     // to beginBackupExportRun, never here.
@@ -881,9 +742,6 @@ struct ApplyView: View {
                         statusBarActive: statusBar.isActive,
                         iconBundleIDs: iconStage.staged.map(\.bundleID),
                         pairingFingerprint: PairingStore.fingerprint)
-                    if importWorkingDir != nil, let pkg = runPackage {
-                        logLines.append("[WorkSlop] Import package \(pkg.lastPathComponent) was unpacked for this run; the working copy is removed when the run ends.")
-                    }
                     logLines.append("[100%] Done — the engine finished and the device confirmed.")
                     result = .succeeded
                     showRestartSheet = true

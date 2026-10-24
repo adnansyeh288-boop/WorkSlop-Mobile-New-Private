@@ -1,21 +1,19 @@
 import Foundation
 import ZIPFoundation
 
-/// Zip / unzip for Option-4 backup packages (WorkSlop v4 step 2).
+/// Zip for Option-4 backup packages (WorkSlop v4 step 2).
 ///
 /// A package is a directory (see `BackupExportStore`) or, since step 2,
 /// a `.zip` of one. The zip holds the package's entries relative to the
 /// package root — no top-level folder — so unzipping reproduces the
-/// package directory exactly, and the existing merge (`FPRImport.merge`)
-/// runs on the unpacked directory unchanged.
+/// package directory exactly.
+///
+/// The unzip half was deleted in build 13 with the import variant that
+/// was its only caller; only the zip half survives, for the Get Backup
+/// File export flow.
 ///
 /// Uses ZIPFoundation, already a dependency of the app (via the local
 /// Minimuxer package) for PosterBoard packs — no new dependency.
-/// Each unpacked entry's CRC32 is compared against its central
-/// directory checksum here (the library only computes it) — and a zip
-/// that would write outside its destination, or collide with itself,
-/// fails the whole unpack rather than silently dropping or
-/// overwriting.
 enum BackupExportZip {
     /// Zip a whole package directory into `<packageName>.zip` next to
     /// it (in `BackupExportStore.root`). The name loop mirrors the
@@ -61,46 +59,5 @@ enum BackupExportZip {
             throw error
         }
         return zipURL
-    }
-
-    /// Unpack a package archive into `destDir`, reproducing the
-    /// package layout exactly. `destDir` must be fresh (the caller
-    /// passes a UUID working directory); entries that would escape
-    /// it (`..`, absolute paths) or that collide with an entry
-    /// already unpacked throw, and the caller removes the partial
-    /// directory. Symlinks that point outside the destination are
-    /// refused by the library itself (`allowUncontainedSymlinks`
-    /// stays false).
-    static func unzip(zip: URL, to destDir: URL) throws {
-        let fm = FileManager.default
-        try fm.createDirectory(at: destDir, withIntermediateDirectories: true)
-        let archive = try Archive(url: zip, accessMode: .read)
-        let destRoot = destDir.standardizedFileURL.path
-        for entry in archive {
-            let dest = destDir.appendingPathComponent(entry.path).standardizedFileURL
-            let destPath = dest.path
-            // An entry for the root itself ("." ) carries no content.
-            guard destPath != destRoot else { continue }
-            guard destPath.hasPrefix(destRoot + "/") else {
-                throw GoldenNuggetError(
-                    "The zip file contains an entry that escapes its folder (\(entry.path)) — refusing to unpack it.")
-            }
-            // Throws on a second entry for the same path (the
-            // library refuses to overwrite), so a zip that collides
-            // with itself fails loudly instead of silently winning
-            // one entry over another.
-            //
-            // The library only *computes* the CRC32 and returns it —
-            // it does not compare it (that comparison lives in
-            // `FileManager.unzipItem`, which is not used here). A
-            // corrupt entry must fail the whole unpack, so the
-            // comparison is done here. Directory entries checksum
-            // to 0 on both sides, so the comparison is uniform.
-            let crc = try archive.extract(entry, to: dest)
-            guard crc == entry.checksum else {
-                throw GoldenNuggetError(
-                    "The zip file is corrupt: entry \(entry.path) fails its checksum — refusing to unpack it.")
-            }
-        }
     }
 }

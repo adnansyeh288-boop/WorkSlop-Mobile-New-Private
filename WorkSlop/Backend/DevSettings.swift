@@ -5,11 +5,17 @@ import Minimuxer
 ///
 /// Every switch here changes what a *run* does to a real device, so nothing reads
 /// the stored values directly. `applyTweaks` consults `effective`, which ANDs each
-/// behavioural switch with the master toggle: a stored `forcePartialRestore` of
-/// `true` with the master off reads as `false`. That is the property that matters —
+/// behavioural switch with the master toggle: a stored switch of `true` with the
+/// master off reads as `false`. That is the property that matters —
 /// flipping the master cannot leave the next run in a state the UI is no longer
 /// showing, and there is no way to be "in development mode" for one run and quietly
 /// stay that way for the next.
+///
+/// The legacy dev switch was deleted with the old no-backup method
+/// (2026-10-24): it bent Normal / PosterBoard / page reset / Remove
+/// on iOS 27 onto the legacy MBDB branch with no protective backup, which is
+/// exactly the no-backup path the deletion order removes. The manifest-format
+/// fork is now purely the device's major version.
 ///
 /// Plain `UserDefaults` rather than `@AppStorage`, because `applyTweaks` is not on
 /// the main actor and can run for minutes, and `UserDefaults` is safe to read from
@@ -25,13 +31,14 @@ enum DevSettings {
     /// is how a switch ends up drawn in one state and obeyed in another.
     enum Key {
         static let enabled = "Dev.Enabled"
-        static let forcePartialRestore = "Dev.ForcePartialRestore"
         static let verboseLog = "Dev.VerboseLog"
         static let skipAfcMedia = "Dev.SkipAfcMedia"
     }
 
     /// The `UserDefaults` keys in declaration order, for the reset action.
-    static let allKeys = [Key.forcePartialRestore, Key.verboseLog, Key.skipAfcMedia]
+    /// A stale key from the deleted switch, left by an older build, is
+    /// simply never read again.
+    static let allKeys = [Key.verboseLog, Key.skipAfcMedia]
 
     private static var defaults: UserDefaults { .standard }
 
@@ -42,21 +49,6 @@ enum DevSettings {
     static var enabled: Bool {
         get { defaults.bool(forKey: Key.enabled) }
         set { defaults.set(newValue, forKey: Key.enabled) }
-    }
-
-    /// Take the iOS 26 branch — build a Partial Restore from nothing — even on a
-    /// device that reports iOS 27+.
-    ///
-    /// This is the counterpart of the reference's `GOLDENNUGGET_NO_PROTECTIVE_BACKUP`,
-    /// and it is the switch to reach for when the 27 path misbehaves on a beta
-    /// build and the open question is *which* branch is at fault. It is a diagnostic,
-    /// not a fix: on a real iOS 27 device this branch synthesises a legacy MBDB
-    /// manifest, and `restored` rejects domains it cannot resolve
-    /// ("Failed to prepare INSERT for ManagedPreferencesDomain"), because only a
-    /// pulled manifest carries the device's own domain registration.
-    static var forcePartialRestore: Bool {
-        get { defaults.bool(forKey: Key.forcePartialRestore) }
-        set { defaults.set(newValue, forKey: Key.forcePartialRestore) }
     }
 
     /// The vendor's `verboseLog` lines. They are not in the app log a bug report
@@ -85,13 +77,12 @@ enum DevSettings {
     /// The resolved settings for one run. This is the only thing the engine is
     /// allowed to read.
     struct Effective: Equatable {
-        var forcePartialRestore = false
         var verboseLog = true
         var skipAfcMedia = false
     }
 
     static var effective: Effective {
-        Effective(forcePartialRestore: enabled && forcePartialRestore,
+        Effective(
                   // Logging is the one switch that is *restored* rather than gated:
                   // see `applyLoggingPreference`.
                   verboseLog: enabled ? verboseLog : true,

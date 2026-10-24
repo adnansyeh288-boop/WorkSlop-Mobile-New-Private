@@ -35,17 +35,19 @@ enum AppPaths {
         URL.documents.appendingPathComponent(udid, conformingTo: .data)
     }
 
-    /// `<Documents>/FPR/<udid>/` — the restore root of a Force Partial
-    /// Restore run's host-synthesised backup (`ForcePartialRestore`).
+    /// `<Documents>/IOS27PartialRestore/<udid>/` — the restore root of an
+    /// iOS 27 Partial Restore run's host-synthesised backup
+    /// (`IOS27PartialRestore`).
     ///
     /// Shaped like `fullBackupRoot` — a root named for the device, with the
     /// device directory nested under it by `deviceDir(backupRoot:udid:)` —
-    /// but under its own `FPR/` parent: an FPR run wipes and rebuilds its
-    /// tree on every run, and that must never reach the protective backup
-    /// tree beside it (the same reason the PosterBoard fetch root and the
-    /// discriminator test's root are their own).
-    static func fprRoot(udid: String) -> URL {
-        URL.documents.appendingPathComponent("FPR", conformingTo: .data)
+    /// but under its own parent: such a run wipes and rebuilds its tree
+    /// on every run, and that must never reach the protective backup
+    /// tree beside it, nor reuse anything the deleted Force Partial
+    /// Restore runs left behind (the same reason the PosterBoard fetch
+    /// root is its own).
+    static func ios27PartialRestoreRoot(udid: String) -> URL {
+        URL.documents.appendingPathComponent("IOS27PartialRestore", conformingTo: .data)
             .appendingPathComponent(udid, conformingTo: .data)
     }
 
@@ -54,8 +56,7 @@ enum AppPaths {
     ///
     /// Its own root rather than the working backup tree's: a package is a
     /// user-kept artifact that must survive the per-run wipes of
-    /// `<Documents>/<udid>/` and `FPR/`, and it is the picker source for
-    /// Option 3's import. In-flight pulls stage in a dot-prefixed directory
+    /// `<Documents>/<udid>/`. In-flight pulls stage in a dot-prefixed directory
     /// under this same root and are moved into place only when complete.
     static let exportedBackups = URL.documents
         .appendingPathComponent("ExportedBackups", conformingTo: .data)
