@@ -431,7 +431,7 @@ struct ApplyView: View {
         case .normal:
             return "Takes a protective backup on this phone first, then restores it with your tweaks. iOS only allows the backup when free space is larger than the backup's computed size — if it stops over space, free real space (empty Recently Deleted, restart) and try again."
         case .ios27PartialRestore:
-            return "RISKY — iOS 27 Partial Restore builds a legacy partial backup from nothing and restores it WITHOUT pulling a protective backup first. Photos/videos can be lost, and the iPhone can bootloop or brick. Back up the device fully before using this. The original Golden Nugget method is a diagnostic switch, not a fix, and is expected to fail at the restore step on a real iOS 27 device."
+            return "RISKY — iOS 27 Partial Restore builds a legacy partial backup from nothing and restores it WITHOUT pulling a protective backup first. Photos/videos can be lost, and the iPhone can bootloop or brick. Back up the device fully before using this. This method is a diagnostic switch, not a fix, and is expected to fail at the restore step on a real iOS 27 device."
         case .getBackupFile:
             return "Copies a backup package onto this phone as a safety copy you keep outside any restore. It changes nothing on the phone, but it needs free space while it runs and the package stays in WorkSlop's storage until you delete it. After the pull, WorkSlop zips the package and offers it in Files, so you can keep a copy outside the app."
         }

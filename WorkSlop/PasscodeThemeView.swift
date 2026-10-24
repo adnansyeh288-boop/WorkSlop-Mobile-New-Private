@@ -110,7 +110,7 @@ struct PasscodeThemeView: View {
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                     } else {
-                        Text("A .passthm is a zip of key images (Cawabunga/Nugget format also reads). Import one, preview it below, then flash.")
+                        Text("A .passthm is a zip of key images (a format Cawabunga can also read). Import one, preview it below, then flash.")
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                     }

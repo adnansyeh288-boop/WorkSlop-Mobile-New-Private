@@ -1761,28 +1761,6 @@
         }
       }
     },
-    "UI reference: Nugget UI": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "UI reference: Nugget UI"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Referensi UI: Nugget UI"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tham chiếu UI: Nugget UI"
-          }
-        }
-      }
-    },
     "iOS 18 icon pack: catwithabaloon (v2.0)": {
       "localizations": {
         "en": {
@@ -1823,28 +1801,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Giấy phép"
-          }
-        }
-      }
-    },
-    "WorkSlop Mobile is free software, licensed under the GNU General Public License v3.0 or later - the same license as the Nugget project it descends from.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "WorkSlop Mobile is free software, licensed under the GNU General Public License v3.0 or later - the same license as the Nugget project it descends from."
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "WorkSlop Mobile adalah software gratis, berlisensi GNU General Public License v3.0 atau lebih baru - lisensi yang sama dengan proyek Nugget pendahulunya."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "WorkSlop Mobile là phần mềm miễn phí, được cấp phép theo GNU General Public License v3.0 trở lên - cùng giấy phép với dự án Nugget mà nó kế thừa."
           }
         }
       }

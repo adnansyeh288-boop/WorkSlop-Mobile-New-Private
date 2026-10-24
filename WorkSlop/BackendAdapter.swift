@@ -214,7 +214,7 @@ enum GNMapping {
         switch feature.id {
         case "pb-tendies":
             lines.append("Delivered by the engine's PosterBoard stage, from the .tendies files in PosterBoard Files.")
-            lines.append("Delivered only by the PosterBoard page's own Apply, through a protective backup and restore (the original Nugget method). General Apply never carries PosterBoard.")
+            lines.append("Delivered only by the PosterBoard page's own Apply, through a protective backup and restore (the original backup/restore method). General Apply never carries PosterBoard.")
         case "pb-reset":
             lines.append("Clears the Collections, Suggested Photos and gallery-cache descriptor folders; PosterBoard rebuilds them on next use.")
         case "dm-recommended":

@@ -143,7 +143,7 @@ enum Diagnostics {
             throw GoldenNuggetError("""
                 This device has "Encrypt local backup" turned on (lockdown \
                 com.apple.mobile.backup / WillEncrypt = true).
-                GoldenNugget's premise is a plaintext Manifest.db: prune and inject rewrite it \
+                This method's premise is a plaintext Manifest.db: prune and inject rewrite it \
                 through bare sqlite3, and the vendored Rust library has no encrypt/keybag handling \
                 at all (pymobiledevice3's path decrypts first, prunes, then re-encrypts).
                 Turn "Encrypt local backup" off in Settings → [your name] → iCloud → Device \
