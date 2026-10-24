@@ -295,16 +295,37 @@ struct PageHeader: View {
 /// sliders on a switch — the title simply changes. Home passes
 /// `showsHeader: false`: it has its own hero instead of a page
 /// header, and a back-to-Home button on Home itself would be a
-/// control that does nothing. Its sliders are the shared ones here.
+/// control that does nothing — but the header ROW is still reserved
+/// at the same height, so the top slider never jumps vertically
+/// between Home and the tweak pages. Its sliders are the shared ones here.
 struct ShellChrome: View {
     let title: String
     var showsHeader: Bool = true
     @Binding var page: MainPage
+    /// What the header's back button does. The shell passes a closure
+    /// that BOTH returns to Home AND empties the push path: the old
+    /// `{ page = .home }` left a pushed route in `path` alive behind
+    /// the shell, so a later state change could resurface it and the
+    /// custom back did not truly "go back".
+    var onBack: () -> Void
 
     var body: some View {
         VStack(spacing: 10) {
+            // The header row is ALWAYS present at the same height:
+            // on Home it is an empty spacer, on tweak pages the real
+            // PageHeader. The old `if showsHeader` branch made the top
+            // slider sit 54 pt higher on Home (44 pt header + 10 pt
+            // spacing) than on every tweak page, so every Home <->
+            // tweak switch animated the top bar vertically by that
+            // amount under the shell's spring — the bar visibly jumped
+            // down/up on each page change. With the row reserved, the
+            // top slider's y-position is page-invariant; the bar is
+            // also pinned here, in the shell overlay, never inside a
+            // page's ScrollView/List, so page scrolling cannot move it.
             if showsHeader {
-                PageHeader(title: title) { page = .home }
+                PageHeader(title: title, onBack: onBack)
+            } else {
+                Color.clear.frame(height: 44)
             }
             SliderBar(pages: MainPage.topGroup, selection: $page)
             Spacer()

@@ -263,17 +263,40 @@ struct PasscodeThemeView: View {
                     note = "Nothing imported — this table takes .passthm only."
                     return
                 }
+                // Copy FIRST, extract SECOND. The old code started the
+                // security scope here, deferred its stop to the end of
+                // this closure, and read the file later in a Task — so
+                // Rust `al_passthm_extract` opened the path after the
+                // scope was already released ("Could not unpack ...
+                // (code 2)" for File Provider files, deterministically).
+                // This copy runs synchronously while the scope is held,
+                // so the scope is alive for the whole read; the Task
+                // below then extracts from our own temp copy, which
+                // needs no scope at all. Copying also covers a second
+                // failure mode the old path had: a not-yet-downloaded
+                // iCloud file, which the copy materialises (or fails
+                // here, with a note) instead of failing inside Rust.
+                let displayName = url.lastPathComponent
                 let scoped = url.startAccessingSecurityScopedResource()
                 defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+                let stagedURL = FileManager.default.temporaryDirectory
+                    .appendingPathComponent("passthm-import-\(UUID().uuidString).passthm")
+                do {
+                    try FileManager.default.copyItem(at: url, to: stagedURL)
+                } catch {
+                    note = "Import failed: could not copy \(displayName) (\(error.localizedDescription))"
+                    return
+                }
                 Task {
+                    defer { try? FileManager.default.removeItem(at: stagedURL) }
                     do {
-                        let keys = try await PasscodeTheme.readPassthm(url: url)
+                        let keys = try await PasscodeTheme.readPassthm(url: stagedURL)
                         await MainActor.run {
                             loadedKeys = keys
-                            loadedName = url.deletingPathExtension().lastPathComponent
+                            loadedName = (displayName as NSString).deletingPathExtension
                             creatorKeys = [:]
-                            note = "Loaded \(url.lastPathComponent): \(keys.count) key(s)."
-                            log.append("passcode: imported \(url.lastPathComponent) → \(keys.count) key(s).")
+                            note = "Loaded \(displayName): \(keys.count) key(s)."
+                            log.append("passcode: imported \(displayName) → \(keys.count) key(s).")
                         }
                     } catch {
                         await MainActor.run {

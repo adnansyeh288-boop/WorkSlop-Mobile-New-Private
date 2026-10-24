@@ -41,6 +41,23 @@ struct MainMenuView: View {
         NavigationStack(path: $path) {
             shell
             .navigationBarTitleDisplayMode(.inline)
+            // Root of the stack: it must never show a system back
+            // button. The old code never hid it (zero
+            // navigationBarBackButtonHidden in the tree), so any
+            // stale navigation-bar state after a pop could leave a
+            // system back floating over the shell — the second back
+            // in the owner's video frames, above the custom white
+            // circle. Pushed pages keep their own system back: this
+            // modifier belongs to the root view only.
+            .navigationBarBackButtonHidden(true)
+            // Explicit root title: Home previously had no title at
+            // all (not even ""), so after popping a page like
+            // PosterBoard Files, no new title was ever assigned to
+            // the root and the pushed title could linger over Home.
+            // Every shell page now assigns "" (tweak pages already
+            // did when embedded); this root assignment is the
+            // backstop for Home itself.
+            .navigationTitle("")
             .navigationDestination(for: HomeRoute.self) { route in
                 switch route {
                 case .allTweaks: AllTweaksView()
@@ -120,7 +137,12 @@ struct MainMenuView: View {
                     }
                 }
             }
-            ShellChrome(title: chromeTitle, showsHeader: page != .home, page: $page)
+            ShellChrome(title: chromeTitle, showsHeader: page != .home, page: $page) {
+                // True back: Home AND an empty push path. Page-only
+                // back left `path` stale behind the shell.
+                page = .home
+                path.removeAll()
+            }
         }
         .animation(.spring(response: 0.38, dampingFraction: 0.95), value: page)
     }
@@ -177,7 +199,12 @@ struct MainMenuView: View {
                 }
                 .padding()
             }
-            .safeAreaInset(edge: .top) { Color.clear.frame(height: 46) }
+            // Top inset matches the chrome above the scroll content:
+            // the shell now reserves the header row on every page
+            // (44 pt header + 10 pt spacing), so Home needs the old
+            // 46 pt plus that 54 pt = 100 pt, or the hero would slide
+            // under the top slider. Tweak lists already use 108 pt.
+            .safeAreaInset(edge: .top) { Color.clear.frame(height: 100) }
             .onChange(of: wireless.phase) { newPhase in
                 // The library wrote a fresh record to the canonical
                 // path: adopt it through the same validation an
@@ -198,6 +225,12 @@ struct MainMenuView: View {
                 }
             }
         }
+        // Home is a shell page like the tweak pages, so it gets the
+        // same explicit empty title they already set when embedded
+        // (TweakListView, IconThemesView, StatusBarView). Home was
+        // the only shell page without one, which is what let a pushed
+        // page's title linger over Home after a pop.
+        .navigationTitle("")
     }
 
     // MARK: - Hero
