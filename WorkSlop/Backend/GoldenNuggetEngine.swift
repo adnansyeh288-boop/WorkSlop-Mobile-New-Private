@@ -271,11 +271,15 @@ class GoldenNuggetEngine {
         let runStage = StageTimer("RUN apply")
         defer { runStage.done() }
 
+        if let issue = selection.validationIssue() { throw GoldenNuggetError(issue) }
         let compiled = TweakCompiler.compile(selection: selection,
                                              deviceVersion: deviceVersion,
                                              isIPhone: isIPhone)
 
-        let tweakPayloads = compiled.payloads
+        // GoldenNugget (ios-27-engine) payload merge: caller payloads
+        // (WorkSlop extraPayloads, i.e. Icon Themes WebClips) go in as
+        // the community input, built-in payloads overlay them.
+        let tweakPayloads = try TweakCompiler.merging(community: extraPayloads, builtIn: compiled.payloads, deviceVersion: deviceVersion)
 
         // The status bar is built here, on the version the page already read, and
         // for the same reason the plist compile is: a payload that cannot be built
@@ -713,9 +717,13 @@ class GoldenNuggetEngine {
         // same refuse-to-guess rule as every other format fork) — it only
         // chooses the seed, it never gates whether the pull may run.
         let version = try await resolvedDeviceVersion(deviceVersion)
-        let seedIOS27 = Int(version.split(separator: ".").first ?? "") ?? 0 >= 27
-        log("Get Backup File: seeding host manifests as \(seedIOS27 ? "iOS 27" : "iOS 26") format "
-            + "(device version \(version))")
+        // NOTE (normal-gn-engine branch): ProtectiveBackup is now the
+        // GoldenNugget version, which always seeds the iOS 27 manifest
+        // format. The old WorkSlop seed switch (iOS 26 vs 27) is gone, so
+        // a Get Backup File pull on iOS 26 is now seeded as iOS 27 format
+        // until that path is re-checked. Do not claim an iOS 26 seed here.
+        log("Get Backup File: pulling with the GoldenNugget protective backup "
+            + "(iOS 27 manifest seed; device version \(version))")
 
         let root = BackupExportStore.root
         let fm = FileManager.default
@@ -727,7 +735,7 @@ class GoldenNuggetEngine {
                                                       conformingTo: .data)
         try fm.createDirectory(at: stagingRoot, withIntermediateDirectories: true)
         do {
-            try await ProtectiveBackup.run(backupRoot: stagingRoot, udid: udid, ios27: seedIOS27) { overall in
+            try await ProtectiveBackup.run(backupRoot: stagingRoot, udid: udid) { overall in
                 self.logProgress("backup progress", overall)
             }
             log("Protective backup pull complete — packaging it for export.")
@@ -1320,7 +1328,7 @@ class GoldenNuggetEngine {
     private func protectiveBackup(udid: String) async throws -> URL {
         let backupRoot = AppPaths.fullBackupRoot(udid: udid)
         try resetDirectory(backupRoot)
-        try await ProtectiveBackup.run(backupRoot: backupRoot, udid: udid, captureUploadSize: true) { overall in
+        try await ProtectiveBackup.run(backupRoot: backupRoot, udid: udid) { overall in
             self.logProgress("backup progress", overall)
         }
         log("Protective backup complete.")

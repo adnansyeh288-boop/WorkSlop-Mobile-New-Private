@@ -31,11 +31,6 @@ struct TweakPayload: Equatable {
     /// `contents` is set.  The file has to still exist when the injector runs —
     /// the caller owns it, and this type never deletes it.
     let source: URL?
-    /// An explicit row owner for the injected file row, overriding the
-    /// injector profile's default.  Added for the fork `TweakInjector`
-    /// taken in the 2026-10-23 method swap: no WorkSlop producer sets
-    /// it, so it is nil everywhere and the injector falls back to the
-    /// profile owner exactly as before the swap.
     let owner: Int?
 
     init(domain: String, relativePath: String, contents: Data, owner: Int? = nil) {
@@ -137,6 +132,35 @@ struct TweakPayloadUnavailable: Error, LocalizedError {
 /// tweaks write into the same `.GlobalPreferences.plist`, so emitting one file
 /// per tweak would leave only the last one standing.
 enum TweakCompiler {
+    /// Desktop applies community plists first, then merges built-in keys over
+    /// them. Whole-file collisions are rejected rather than sent twice.
+    static func merging(community: [TweakPayload], builtIn: [TweakPayload], deviceVersion: String = "") throws -> [TweakPayload] {
+        var result = community
+        for payload in builtIn {
+            if let index = result.firstIndex(where: { $0.domain == payload.domain && $0.relativePath == payload.relativePath }) {
+                guard var values = try PropertyListSerialization.propertyList(from: result[index].bytes(), options: [], format: nil) as? [String: Any],
+                      let overlay = try PropertyListSerialization.propertyList(from: payload.bytes(), options: [], format: nil) as? [String: Any] else {
+                    throw TweakPayloadUnavailable(payload: payload.label, file: payload.relativePath, reason: "Conflicting community file write")
+                }
+                values.merge(overlay) { _, builtIn in builtIn }
+                let data = try PropertyListSerialization.data(fromPropertyList: values, format: .xml, options: 0)
+                result[index] = TweakPayload(domain: payload.domain, relativePath: payload.relativePath, contents: data, owner: payload.owner)
+            } else { result.append(payload) }
+        }
+        if (TweakVersion.compare(deviceVersion, "27") ?? -1) >= 0 {
+            for payload in result where payload.domain == "ManagedPreferencesDomain" {
+                guard let mirror = TweakDomainMap.managedPreferenceMirror("/var/Managed Preferences/" + payload.relativePath) else { continue }
+                let hasExplicitMirror = community.contains { $0.domain == "HomeDomain" && $0.relativePath == mirror }
+                let hasBuiltIn = builtIn.contains { $0.domain == payload.domain && $0.relativePath == payload.relativePath }
+                if hasExplicitMirror && !hasBuiltIn { continue }
+                let mirrored = TweakPayload(domain: "HomeDomain", relativePath: mirror, contents: try payload.bytes(), owner: 501)
+                if let index = result.firstIndex(where: { $0.domain == "HomeDomain" && $0.relativePath == mirror }) {
+                    result[index] = mirrored
+                } else { result.append(mirrored) }
+            }
+        }
+        return result
+    }
     struct Result {
         let payloads: [TweakPayload]
         /// Locations that produced a file, in write order — for the log.
@@ -154,7 +178,8 @@ enum TweakCompiler {
     static func compile(
         selection: TweakSelection,
         deviceVersion: String,
-        isIPhone: Bool
+        isIPhone: Bool,
+        deviceModel: String = ""
     ) -> Result {
         // Insertion-ordered, like Python's dict: the reference iterates
         // `basic_plists.items()` in first-write order and that is the order the
@@ -166,14 +191,48 @@ enum TweakCompiler {
         // injector writes `contents` verbatim, so an empty payload is it.
         var nullified: [TweakFileLocation] = []
         var skipped: [(label: String, reason: String)] = []
+        var archives: [TweakPayload] = []
+
+        // Write explicit false values too: omitting the last switched-off group
+        // would leave the previous disabled override on the device. Only catalog
+        // labels can reach launchd, even if selection came from a legacy preset.
+        if selection.daemonModificationsEnabled {
+            var disabled: [String: Any] = Dictionary(uniqueKeysWithValues:
+                DaemonGroups.allowedKeys.map { ($0, false) })
+            for group in DaemonGroups.all {
+                guard let spec = TweakCatalog.byID["Daemon.\(group.name)"], selection.isOn(spec) else { continue }
+                let values = selection.multiOverrides[spec.id]
+                for label in group.labels where DaemonGroups.allowedKeys.contains(label) {
+                    disabled[label] = values?[label]?.coerced(to: spec).plistObject ?? true
+                }
+            }
+            order.append(.disabledDaemons)
+            plists[.disabledDaemons] = disabled
+        }
 
         // `allWithDaemons`, not `all`: the daemon group specs are not registry
         // rows, and compiling only the registry would drop the launchd
         // `disabled.plist` entirely.
         for spec in TweakCatalog.allWithDaemons where !spec.disabled {
-            guard selection.isOn(spec) else { continue }
-            guard spec.isCompatible(deviceVersion: deviceVersion, isIPhone: isIPhone) else {
-                skipped.append((spec.id, "not compatible with this device / iOS version"))
+            if spec.location == .disabledDaemons { continue }
+            if spec.section == .daemons && !selection.daemonModificationsEnabled { continue }
+            guard selection.isOn(spec) || spec.reversibleBoolean || (spec.offValue != nil && selection.values[spec.id] != nil) else { continue }
+            guard spec.isCompatible(deviceVersion: deviceVersion, isIPhone: isIPhone, deviceModel: deviceModel) else {
+                if selection.isOn(spec) {
+                    skipped.append((spec.id, "not compatible with this device / iOS version"))
+                }
+                continue
+            }
+
+            // Eligibility overrides are NSKeyedArchives, never preference dictionaries.
+            if spec.factory == "SiriAITweak" {
+                if selection.isOn(spec),
+                   !selection.enabled.contains(spec.exclusiveWith ?? ""),
+                   let data = TweakCatalog.siriAIArchives[spec.id],
+                   let dest = TweakDomainMap.split(path: spec.location.rawValue) {
+                    archives.append(TweakPayload(domain: dest.domain, relativePath: dest.relativePath,
+                                                 contents: data, owner: 0))
+                }
                 continue
             }
 
@@ -213,11 +272,21 @@ enum TweakCompiler {
             }
             if plists[spec.location] == nil { order.append(spec.location) }
             var dict = plists[spec.location] ?? [:]
-            dict[spec.key] = selection.value(for: spec).plistObject
+            if let offValue = spec.offValue {
+                dict[spec.key] = (selection.isOn(spec) ? spec.value : offValue).plistObject
+            } else if spec.reversibleBoolean {
+                dict[spec.key] = spec.integerBoolean ? (selection.isOn(spec) ? 1 : 0) as Any : selection.isOn(spec) as Any
+            } else if spec.factory == "ResettableNumericPreferenceTweak" && selection.value(for: spec).display == "-1.0" {
+                dict.removeValue(forKey: spec.key)
+            } else if spec.factory == "OptionalBundlePreferenceTweak" && selection.value(for: spec).display.isEmpty {
+                dict.removeValue(forKey: spec.key)
+            } else {
+                dict[spec.key] = selection.value(for: spec).plistObject
+            }
             plists[spec.location] = dict
         }
 
-        var payloads: [TweakPayload] = []
+        var payloads: [TweakPayload] = archives
         var emitted: [TweakFileLocation] = []
 
         for location in order {
@@ -245,6 +314,12 @@ enum TweakCompiler {
             payloads.append(TweakPayload(domain: dest.domain,
                                          relativePath: dest.relativePath,
                                          contents: serialisePlist(plist)))
+            if (TweakVersion.compare(deviceVersion, "27") ?? -1) >= 0,
+               location != .globalPreferences,
+               let mirror = TweakDomainMap.managedPreferenceMirror(location.rawValue) {
+                payloads.append(TweakPayload(domain: "HomeDomain", relativePath: mirror,
+                                             contents: serialisePlist(plist), owner: 501))
+            }
             emitted.append(location)
         }
 
