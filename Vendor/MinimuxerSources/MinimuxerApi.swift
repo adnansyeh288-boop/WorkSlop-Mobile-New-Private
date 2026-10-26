@@ -314,6 +314,7 @@ public extension Minimuxer {
         sourceIdentifier: String,
         shouldReboot: Bool = false,
         systemFiles: Bool = true,
+        removeItemsNotRestored: Bool? = nil,
         onProgress: ((Double) -> Void)? = nil,
         delegateLog: ((String) -> Void)? = nil
     ) async throws {
@@ -325,6 +326,7 @@ public extension Minimuxer {
             sourceIdentifier: sourceIdentifier,
             shouldReboot: shouldReboot,
             systemFiles: systemFiles,
+            removeItemsNotRestored: removeItemsNotRestored,
             onProgress: onProgress,
             delegateLog: delegateLog
         )

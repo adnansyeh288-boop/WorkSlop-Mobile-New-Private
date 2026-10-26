@@ -61,6 +61,25 @@ enum AppPaths {
     static let exportedBackups = URL.documents
         .appendingPathComponent("ExportedBackups", conformingTo: .data)
 
+    /// `<Documents>/AllDataBackups/` — the All Data backup packages
+    /// (`AllDataPackage` / `GoldenNuggetEngine.allDataBackup`).
+    ///
+    /// Its own root, never mixed with `exportedBackups`: an All Data
+    /// wrapper (marker + `<udid>/` device directory) and a protective
+    /// package (device directory at the root, no marker) look alike
+    /// as zips, and sharing one directory is how the wrong type gets
+    /// picked for a restore. The marker check is the gate; the
+    /// separate store is the backstop.
+    static let allDataBackups = URL.documents
+        .appendingPathComponent("AllDataBackups", conformingTo: .data)
+
+    /// `<Documents>/AllDataRestoreStaging/` — scratch for one
+    /// Restore All Data run: the picked zip is unzipped here, verified,
+    /// and restored from, then the staging tree is removed. Never a
+    /// kept package — the zip in Files is the kept copy.
+    static let allDataRestoreStaging = URL.documents
+        .appendingPathComponent("AllDataRestoreStaging", conformingTo: .data)
+
     /// `<Documents>/Baseline/<udid>/` — the retained pull the next run diffs
     /// against.
     ///
