@@ -53,6 +53,19 @@ struct ApplyView: View {
     /// when the picker answers (saved or cancelled) — never before.
     @State private var exportZipURL: URL?
     @State private var showExportPicker = false
+    /// All Data only: the directory package the exported zip was
+    /// made from. Set only by the All Data run, so a successful
+    /// Files export can delete the local package + zip (the
+    /// Files copy is the kept copy). Nil for Get Backup File,
+    /// whose local copy this flow never deletes.
+    @State private var exportAllDataPackageURL: URL?
+    /// The zip from the last finished backup run, offered in place
+    /// as a shareable file (both Get Backup File and All Data).
+    /// The button/result becomes this zip item — there is no
+    /// separate backup-list screen. Cleared when an All Data
+    /// local copy is deleted after a successful Files export,
+    /// and at the start of a new backup run.
+    @State private var shareZipURL: URL?
     /// The Restore All Data import picker state. The picked zip is
     /// security-scoped: `importAccessHeld` tracks whether this view
     /// is holding access, so it is always stopped when the run ends.
@@ -65,6 +78,7 @@ struct ApplyView: View {
         case failed(String)
         case cancelled
         case backupExported(name: String, size: Int64)
+        case allDataExportedToFiles(name: String, size: Int64)
         case restoredAllData
     }
 
@@ -238,6 +252,20 @@ struct ApplyView: View {
                         Label("Backup file saved", systemImage: "checkmark.circle")
                             .foregroundStyle(Color.green)
                         Text("\(name) (\(formattedBytes(size))) — saved in WorkSlop's storage on this phone as a safety copy you keep outside any restore. Nothing on the phone was changed or restored, so there is nothing to restart for.")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                        if let shareZipURL, FileManager.default.fileExists(atPath: shareZipURL.path) {
+                            ShareLink(item: shareZipURL) {
+                                Label("Share backup zip", systemImage: "square.and.arrow.up")
+                            }
+                            Text("The zip is the backup itself — share it like any normal file (Save to Files, AirDrop, and more). It is not installed: it is a file you save, and Restore All Data later reads it from Files.")
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                        }
+                    case .allDataExportedToFiles(let name, let size):
+                        Label("All Data saved to Files", systemImage: "checkmark.circle")
+                            .foregroundStyle(Color.green)
+                        Text("\(name) (\(formattedBytes(size))) — saved in Files. The local All Data package and zip were deleted, so this Files copy is the kept backup. Nothing on the phone was changed or restored, so there is nothing to restart for.")
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                     case .restoredAllData:
@@ -459,11 +487,11 @@ struct ApplyView: View {
         case .normal:
             return "Takes a protective backup on this phone first, then restores it with your tweaks. iOS only allows the backup when free space is larger than the backup's computed size — if it stops over space, free real space (empty Recently Deleted, restart) and try again."
         case .ios27PartialRestore:
-            return "RISKY — iOS 27 Partial Restore builds a legacy partial backup from nothing and restores it WITHOUT pulling a protective backup first. Photos/videos can be lost, and the iPhone can bootloop or brick. Back up the device fully before using this. This method is a diagnostic switch, not a fix, and is expected to fail at the restore step on a real iOS 27 device."
+            return "RISKY — iOS 27 Partial Restore builds a legacy partial backup from nothing and restores it WITHOUT pulling a protective backup first. Photos/videos can be lost, and the iPhone can bootloop or brick. Back up the device fully before using this. This method is a diagnostic switch, not a fix, and is expected to fail at the restore step on a real iOS 27 device. It can sign you out of iCloud, and can delete files in your apps and Files. If you lose data, import your All Data Backup zip in Restore All Data to get it back — only what was in that backup will come back."
         case .getBackupFile:
             return "Copies a backup package onto this phone as a safety copy you keep outside any restore. It changes nothing on the phone, but it needs free space while it runs and the package stays in WorkSlop's storage until you delete it. After the pull, WorkSlop zips the package and offers it in Files, so you can keep a copy outside the app."
         case .allDataBackup:
-            return "Copies an UNFILTERED backup of this phone — including photos, videos and app data — as a safety copy you keep outside any restore. It changes nothing on the phone, but it can be tens of gigabytes, takes a long time, and iOS only allows the backup when free space is larger than the backup's computed size. It is UNENCRYPTED, so keychain data is skipped and Health data (encrypted-only) is excluded. After the pull, WorkSlop zips the package and offers it in Files. NOT device-proven yet."
+            return "Copies an UNFILTERED backup of this phone — including photos, videos and app data — as a safety copy you keep outside any restore. It changes nothing on the phone, but it can be tens of gigabytes, takes a long time. This can take minutes, even hours, because this is a full backup of your iPhone. iOS only allows the backup when free space is larger than the backup's computed size. It is UNENCRYPTED, so keychain data is skipped and Health data (encrypted-only) is excluded. After the pull, WorkSlop zips the package and offers it in Files. NOT device-proven yet."
         case .restoreAllData:
             return "Restores a zip made by All Data Backup, picked in Files. The zip is verified first (All Data marker, made from this iPhone, CameraRoll payloads present) — protective Get Backup File zips are rejected. Restoring REPLACES the Photos on this phone with the backup's Photos, and files created after the backup are NOT deleted (RemoveItemsNotRestored is sent as false). Find My must be OFF, the VPN tunnel must be up, and you must not interrupt the restore. NOT device-proven yet."
         }
@@ -520,13 +548,44 @@ struct ApplyView: View {
         refreshFreeSpace()
     }
 
-    /// The Files picker saved the zip. Exporting copies — it does
-    /// not move — so the result is the zip still in WorkSlop's
-    /// storage, and the log line proves a copy left the app.
+    /// The Files picker saved the zip. For Get Backup File,
+    /// exporting copies — it does not move — so the result is
+    /// the zip still in WorkSlop's storage, and the log line
+    /// proves a copy left the app. For All Data only, the Files
+    /// copy is the kept copy: the local package + zip are
+    /// deleted now (the pull staging in AllDataBackups was
+    /// never the kept copy), the freed bytes are logged, and
+    /// the result names the Files destination, not local
+    /// storage. Get Backup File's local copy is never deleted
+    /// by this flow.
     private func exportPickerSaved(to destination: URL) {
         guard let zipURL = exportZipURL else { return }
         exportZipURL = nil
         showExportPicker = false
+        if let packageURL = exportAllDataPackageURL {
+            exportAllDataPackageURL = nil
+            shareZipURL = nil
+            let zipSize = BackupExportStore.size(of: zipURL)
+            var freed: Int64 = 0
+            var failed = false
+            for url in [packageURL, zipURL] {
+                let bytes = BackupExportStore.size(of: url)
+                do {
+                    try FileManager.default.removeItem(at: url)
+                    freed += bytes
+                } catch {
+                    failed = true
+                    logLines.append("[WorkSlop] Could not delete local All Data copy \(url.lastPathComponent): \(error.localizedDescription)")
+                }
+            }
+            if failed {
+                logLines.append("[WorkSlop] Saved to Files: \(destination.lastPathComponent) — local All Data cleanup was partial (\(formattedBytes(freed)) freed; see the deletion error above).")
+            } else {
+                logLines.append("[WorkSlop] Saved to Files: \(destination.lastPathComponent) — deleted local All Data package and zip (\(formattedBytes(freed)) freed).")
+            }
+            result = .allDataExportedToFiles(name: destination.lastPathComponent, size: zipSize)
+            return
+        }
         logLines.append("[WorkSlop] Saved a copy to Files: \(destination.lastPathComponent)")
         result = .backupExported(name: zipURL.lastPathComponent, size: BackupExportStore.size(of: zipURL))
     }
@@ -534,12 +593,20 @@ struct ApplyView: View {
     /// The Files picker was dismissed without saving. The zip stays
     /// in WorkSlop's storage, so the result is the same shape as a
     /// save — the package is saved, only the Files copy did not
-    /// happen — and the log says exactly that.
+    /// happen — and the log says exactly that. For All Data this
+    /// is only a temporary hold: the backup is not in Files yet,
+    /// and a copy left in WorkSlop's storage is lost if the app
+    /// is removed, so the share item stays available.
     private func exportPickerCancelled() {
         guard let zipURL = exportZipURL else { return }
         exportZipURL = nil
         showExportPicker = false
+        let wasAllData = exportAllDataPackageURL != nil
+        exportAllDataPackageURL = nil
         logLines.append("[WorkSlop] Files export cancelled — the zip stays in WorkSlop's storage.")
+        if wasAllData {
+            logLines.append("[WorkSlop] All Data backup is still local only — it is not in Files yet. Share or save it to Files; it will be lost if the app is removed.")
+        }
         result = .backupExported(name: zipURL.lastPathComponent, size: BackupExportStore.size(of: zipURL))
     }
 
@@ -632,6 +699,8 @@ struct ApplyView: View {
         running = true
         cancelling = false
         result = nil
+        shareZipURL = nil
+        exportAllDataPackageURL = nil
         progressPercent = nil
         etaText = ""
         lastLoggedPercent = -1
@@ -655,6 +724,8 @@ struct ApplyView: View {
                         logLines.append("[100%] Done — all data package saved: \(package.lastPathComponent)")
                         logLines.append("[WorkSlop] Zipped package: \(zipURL.lastPathComponent) (\(formattedBytes(zipSize))) — choose where to save it in Files.")
                         exportZipURL = zipURL
+                        exportAllDataPackageURL = package
+                        shareZipURL = zipURL
                         showExportPicker = true
                     }
                 } catch {
@@ -754,6 +825,8 @@ struct ApplyView: View {
         running = true
         cancelling = false
         result = nil
+        shareZipURL = nil
+        exportAllDataPackageURL = nil
         progressPercent = nil
         etaText = ""
         lastLoggedPercent = -1
@@ -785,6 +858,8 @@ struct ApplyView: View {
                         // The result waits for the picker: it is set
                         // by its saved / cancelled callback, never here.
                         exportZipURL = zipURL
+                        exportAllDataPackageURL = nil
+                        shareZipURL = zipURL
                         showExportPicker = true
                     }
                 } catch {

@@ -34,7 +34,7 @@ struct DocumentImportPicker: UIViewControllerRepresentable {
         let onImported: (URL) -> Void
         let onCancelled: () -> Void
 
-        init(onImported: @escaping (URL) -> Void, onCancelled: @escaping (URL) -> Void) {
+        init(onImported: @escaping (URL) -> Void, onCancelled: @escaping () -> Void) {
             self.onImported = onImported
             self.onCancelled = onCancelled
         }
