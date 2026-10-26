@@ -3216,6 +3216,7 @@ public final class IdeviceGateway: BaseDeviceGateway, DeviceGatewayAPI {
         sourceIdentifier: String,
         shouldReboot: Bool,
         systemFiles: Bool,
+        removeItemsNotRestored: Bool? = nil,
         onProgress: (@Sendable (Double) -> Void)?,
         delegateLog: (@Sendable (String) -> Void)? = nil
     ) throws {
@@ -3250,6 +3251,16 @@ public final class IdeviceGateway: BaseDeviceGateway, DeviceGatewayAPI {
             defer { plist_free(options) }
             plist_dict_set_item(options, "RestoreShouldReboot", plist_new_bool(shouldReboot ? 1 : 0))
             plist_dict_set_item(options, "RestoreSystemFiles", plist_new_bool(systemFiles ? 1 : 0))
+            // `RemoveItemsNotRestored` is optional ON PURPOSE: nil omits
+            // the key entirely, which is the historical behaviour every
+            // existing caller relies on. A non-nil value writes it
+            // explicitly — Restore All Data passes false so the device
+            // does not delete files that are not in the backup, and the
+            // wire log line below is the confirmation it was sent.
+            if let removeItemsNotRestored {
+                plist_dict_set_item(options, "RemoveItemsNotRestored", plist_new_bool(removeItemsNotRestored ? 1 : 0))
+                debugLog("[IdeviceGateway] syncRestoreBackup: RemoveItemsNotRestored=\(removeItemsNotRestored) (explicit)")
+            }
 
             let rootC = strdup(backupRoot)
             let sourceC = strdup(sourceIdentifier)
@@ -3612,6 +3623,7 @@ extension IdeviceGateway {
         sourceIdentifier: String,
         shouldReboot: Bool = false,
         systemFiles: Bool = true,
+        removeItemsNotRestored: Bool? = nil,
         onProgress: (@Sendable (Double) -> Void)? = nil,
         delegateLog: (@Sendable (String) -> Void)? = nil
     ) async throws {
@@ -3621,6 +3633,7 @@ extension IdeviceGateway {
                 sourceIdentifier: sourceIdentifier,
                 shouldReboot: shouldReboot,
                 systemFiles: systemFiles,
+                removeItemsNotRestored: removeItemsNotRestored,
                 onProgress: onProgress,
                 delegateLog: delegateLog
             )

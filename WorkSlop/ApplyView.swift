@@ -53,12 +53,19 @@ struct ApplyView: View {
     /// when the picker answers (saved or cancelled) — never before.
     @State private var exportZipURL: URL?
     @State private var showExportPicker = false
+    /// The Restore All Data import picker state. The picked zip is
+    /// security-scoped: `importAccessHeld` tracks whether this view
+    /// is holding access, so it is always stopped when the run ends.
+    @State private var showImportPicker = false
+    @State private var importAccessHeld = false
+    @State private var importZipURL: URL?
 
     private enum ApplyResult {
         case succeeded
         case failed(String)
         case cancelled
         case backupExported(name: String, size: Int64)
+        case restoredAllData
     }
 
     var body: some View {
@@ -130,7 +137,7 @@ struct ApplyView: View {
                 Text("⚠️ Find My iPhone must be OFF before applying. With it on, the device refuses the restore (error 211) after the backup has already run. Turn it off in Settings → your name → Find My → Find My iPhone.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
-                if method == .normal || method == .getBackupFile {
+                if method == .normal || method == .getBackupFile || method == .allDataBackup {
                     Text("Free space on this phone: \(formattedBytes(freeSpaceBytes))")
                     if mediaStoreBytes > 0 {
                         HStack {
@@ -233,6 +240,12 @@ struct ApplyView: View {
                         Text("\(name) (\(formattedBytes(size))) — saved in WorkSlop's storage on this phone as a safety copy you keep outside any restore. Nothing on the phone was changed or restored, so there is nothing to restart for.")
                             .font(.footnote)
                             .foregroundStyle(.secondary)
+                    case .restoredAllData:
+                        Label("All Data restored", systemImage: "checkmark.circle")
+                            .foregroundStyle(Color.green)
+                        Text("The device confirmed the restore. Restart your iPhone manually (Settings → General → Shut Down), then check that your photos, videos and data are back. Files created after the backup was made were not deleted by this restore.")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
                     }
                 }
             }
@@ -311,6 +324,11 @@ struct ApplyView: View {
                     onCancelled: { exportPickerCancelled() })
             }
         }
+        .sheet(isPresented: $showImportPicker) {
+            DocumentImportPicker(
+                onImported: { importPickerPicked($0) },
+                onCancelled: { importPickerCancelled() })
+        }
         .onAppear {
             refreshFreeSpace()
         }
@@ -362,8 +380,10 @@ struct ApplyView: View {
         guard status.unlocked, !running else { return false }
         if statusBarBlockedOnNormal27 { return false }
         switch method {
-        case .getBackupFile:
-            // A standalone copy: no tweaks need to be staged.
+        case .getBackupFile, .allDataBackup, .restoreAllData:
+            // Standalone actions: no tweaks need to be staged.
+            // Restore All Data opens the import picker instead of
+            // running the engine straight away (see beginRun).
             return true
         case .ios27PartialRestore:
             // The card button already disables this method off iOS 27;
@@ -406,7 +426,7 @@ struct ApplyView: View {
             }
         }
         switch method {
-        case .getBackupFile:
+        case .getBackupFile, .allDataBackup, .restoreAllData:
             return nil
         case .normal, .ios27PartialRestore:
             if isPosterBoardOnlyStaged {
@@ -418,9 +438,17 @@ struct ApplyView: View {
 
     private var runButtonTitle: String {
         if running {
-            return method == .getBackupFile ? "Getting backup…" : "Applying…"
+            if method == .getBackupFile { return "Getting backup…" }
+            if method == .allDataBackup { return "Backing up all data…" }
+            if method == .restoreAllData { return "Restoring all data…" }
+            return "Applying…"
         }
-        return method == .getBackupFile ? "Get Backup File" : "Apply now"
+        switch method {
+        case .getBackupFile: return "Get Backup File"
+        case .allDataBackup: return "All Data Backup"
+        case .restoreAllData: return "Restore All Data"
+        default: return "Apply now"
+        }
     }
 
     /// Each card shows its own method's warning text, word for
@@ -434,6 +462,10 @@ struct ApplyView: View {
             return "RISKY — iOS 27 Partial Restore builds a legacy partial backup from nothing and restores it WITHOUT pulling a protective backup first. Photos/videos can be lost, and the iPhone can bootloop or brick. Back up the device fully before using this. This method is a diagnostic switch, not a fix, and is expected to fail at the restore step on a real iOS 27 device."
         case .getBackupFile:
             return "Copies a backup package onto this phone as a safety copy you keep outside any restore. It changes nothing on the phone, but it needs free space while it runs and the package stays in WorkSlop's storage until you delete it. After the pull, WorkSlop zips the package and offers it in Files, so you can keep a copy outside the app."
+        case .allDataBackup:
+            return "Copies an UNFILTERED backup of this phone — including photos, videos and app data — as a safety copy you keep outside any restore. It changes nothing on the phone, but it can be tens of gigabytes, takes a long time, and iOS only allows the backup when free space is larger than the backup's computed size. It is UNENCRYPTED, so keychain data is skipped and Health data (encrypted-only) is excluded. After the pull, WorkSlop zips the package and offers it in Files. NOT device-proven yet."
+        case .restoreAllData:
+            return "Restores a zip made by All Data Backup, picked in Files. The zip is verified first (All Data marker, made from this iPhone, CameraRoll payloads present) — protective Get Backup File zips are rejected. Restoring REPLACES the Photos on this phone with the backup's Photos, and files created after the backup are NOT deleted (RemoveItemsNotRestored is sent as false). Find My must be OFF, the VPN tunnel must be up, and you must not interrupt the restore. NOT device-proven yet."
         }
     }
 
@@ -568,16 +600,150 @@ struct ApplyView: View {
         beginRun()
     }
 
-    /// Dispatch to the selected method's run. Get Backup File is
-    /// a standalone copy, not an apply: it shares the running /
-    /// log / progress machinery but stages nothing, records no
-    /// applied tweaks and never shows the restart sheet.
+    /// Dispatch to the selected method's run. Get Backup File and
+    /// All Data Backup are standalone copies, not applies: they
+    /// share the running / log / progress machinery but stage
+    /// nothing, record no applied tweaks and never show the
+    /// restart sheet. Restore All Data opens the import picker
+    /// instead of running the engine — the engine only runs once
+    /// a zip has been picked.
     private func beginRun() {
         guard canStart, !running else { return }
-        if method == .getBackupFile {
+        switch method {
+        case .getBackupFile:
             beginBackupExportRun()
-        } else {
+        case .allDataBackup:
+            beginAllDataBackupRun()
+        case .restoreAllData:
+            showImportPicker = true
+        default:
             beginApplyRun()
+        }
+    }
+
+    /// All Data Backup run: same shape as
+    /// `beginBackupExportRun` — pull, zip the wrapper, offer it in
+    /// Files — but through `engine.allDataBackup`. The wrapper
+    /// holds the All Data marker plus the `<udid>/` device
+    /// directory, so the zip keeps exactly the shape Restore All
+    /// Data verifies.
+    private func beginAllDataBackupRun() {
+        BackendBootstrap.start()
+        running = true
+        cancelling = false
+        result = nil
+        progressPercent = nil
+        etaText = ""
+        lastLoggedPercent = -1
+        logLines = ["[WorkSlop] All Data Backup started — iOS \(DeviceInfoEx.fullVersion) (\(DeviceInfoEx.buildNumber))",
+                    "[WorkSlop] Method: \(ApplyMethod.allDataBackup.label)"]
+        installEngineCallbacks()
+
+        let engine = GoldenNuggetEngine.shared
+        applyTask = Task {
+            let identity = await DeviceIdentity.read()
+            let version = identity.version.isEmpty ? DeviceInfoEx.fullVersion : identity.version
+            do {
+                let package = try await engine.allDataBackup(deviceVersion: version)
+                let dirSize = BackupExportStore.size(of: package)
+                do {
+                    let zipURL = try BackupExportZip.zip(package: package)
+                    let zipSize = BackupExportStore.size(of: zipURL)
+                    await MainActor.run {
+                        finishRun()
+                        refreshFreeSpace()
+                        logLines.append("[100%] Done — all data package saved: \(package.lastPathComponent)")
+                        logLines.append("[WorkSlop] Zipped package: \(zipURL.lastPathComponent) (\(formattedBytes(zipSize))) — choose where to save it in Files.")
+                        exportZipURL = zipURL
+                        showExportPicker = true
+                    }
+                } catch {
+                    let message = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
+                    await MainActor.run {
+                        finishRun()
+                        refreshFreeSpace()
+                        logLines.append("[100%] Done — all data package saved: \(package.lastPathComponent)")
+                        logLines.append("[WorkSlop] Could not zip the package: \(message). The directory package stays in WorkSlop's storage.")
+                        result = .backupExported(name: package.lastPathComponent, size: dirSize)
+                    }
+                }
+            } catch {
+                let message = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
+                await MainActor.run {
+                    let wasCancelling = cancelling
+                    finishRun()
+                    refreshFreeSpace()
+                    result = wasCancelling ? .cancelled : .failed(message)
+                }
+            }
+        }
+    }
+
+    /// The import picker answered with a zip. The URL is
+    /// security-scoped: hold access for the whole run and stop
+    /// it when the run ends, success or failure — the engine
+    /// reads the zip straight from Files, with no tens-of-
+    /// gigabytes copy first. Keep WorkSlop in the foreground
+    /// for the run.
+    private func importPickerPicked(_ url: URL) {
+        showImportPicker = false
+        importZipURL = url
+        importAccessHeld = url.startAccessingSecurityScopedResource()
+        if !importAccessHeld {
+            logLines.append("[WorkSlop] Restore All Data — could not access the picked file in Files. Pick it again.")
+            result = .failed("Could not access the picked file in Files. Pick it again.")
+            return
+        }
+        beginRestoreAllDataRun(zipURL: url)
+    }
+
+    private func importPickerCancelled() {
+        showImportPicker = false
+        logLines.append("[WorkSlop] Restore All Data — no file picked, nothing was restored.")
+    }
+
+    private func stopImportAccess() {
+        if importAccessHeld, let url = importZipURL {
+            url.stopAccessingSecurityScopedResource()
+        }
+        importAccessHeld = false
+        importZipURL = nil
+    }
+
+    private func beginRestoreAllDataRun(zipURL: URL) {
+        BackendBootstrap.start()
+        running = true
+        cancelling = false
+        result = nil
+        progressPercent = nil
+        etaText = ""
+        lastLoggedPercent = -1
+        logLines = ["[WorkSlop] Restore All Data started — iOS \(DeviceInfoEx.fullVersion) (\(DeviceInfoEx.buildNumber))",
+                    "[WorkSlop] Method: \(ApplyMethod.restoreAllData.label)",
+                    "[WorkSlop] Picked file: \(zipURL.lastPathComponent)"]
+        installEngineCallbacks()
+
+        let engine = GoldenNuggetEngine.shared
+        applyTask = Task {
+            do {
+                try await engine.restoreAllData(zipURL: zipURL)
+                await MainActor.run {
+                    finishRun()
+                    refreshFreeSpace()
+                    stopImportAccess()
+                    logLines.append("[100%] Done — the device confirmed the restore. Restart your iPhone manually.")
+                    result = .restoredAllData
+                }
+            } catch {
+                let message = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
+                await MainActor.run {
+                    let wasCancelling = cancelling
+                    finishRun()
+                    refreshFreeSpace()
+                    stopImportAccess()
+                    result = wasCancelling ? .cancelled : .failed(message)
+                }
+            }
         }
     }
 
@@ -724,6 +890,14 @@ struct ApplyView: View {
                     // Unreachable: beginRun routes Get Backup File
                     // to beginBackupExportRun, never here.
                     throw GoldenNuggetError("Get Backup File does not run through the apply path.")
+                case .allDataBackup:
+                    // Unreachable: beginRun routes All Data Backup
+                    // to beginAllDataBackupRun, never here.
+                    throw GoldenNuggetError("All Data Backup does not run through the apply path.")
+                case .restoreAllData:
+                    // Unreachable: beginRun routes Restore All Data
+                    // to the import picker, never here.
+                    throw GoldenNuggetError("Restore All Data does not run through the apply path.")
                 }
                 await MainActor.run {
                     finishRun()

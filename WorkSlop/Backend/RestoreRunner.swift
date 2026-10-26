@@ -15,10 +15,21 @@ enum RestoreRunner {
     /// `restoreIncomplete` for anything short.  Returning a constant 0 from here
     /// is safe only because of that check — the previous version returned 0
     /// unconditionally, which is how a 55 % restore was reported as a success.
+    /// - Parameter removeItemsNotRestored: nil (the default) omits the
+    ///   `RemoveItemsNotRestored` key entirely — the historical
+    ///   behaviour. A non-nil value sends it explicitly; Restore All
+    ///   Data passes false so files created after the backup are not
+    ///   deleted by the restore.
     @discardableResult
-    static func run(backupRoot: URL, sourceIdentifier: String) async throws -> Int32 {
+    static func run(backupRoot: URL, sourceIdentifier: String,
+                    removeItemsNotRestored: Bool? = nil) async throws -> Int32 {
         let minimuxer = Minimuxer.shared()
-        AppLog.write("Restoring backup at \(backupRoot.path) (source \(sourceIdentifier)) via mobilebackup2…")
+        if let removeItemsNotRestored {
+            AppLog.write("Restoring backup at \(backupRoot.path) (source \(sourceIdentifier)) via mobilebackup2… "
+                + "RemoveItemsNotRestored=\(removeItemsNotRestored) (explicit)")
+        } else {
+            AppLog.write("Restoring backup at \(backupRoot.path) (source \(sourceIdentifier)) via mobilebackup2…")
+        }
 
         let beat = Heartbeat()
         let stage = StageTimer("restore")
@@ -59,6 +70,7 @@ enum RestoreRunner {
                 sourceIdentifier: sourceIdentifier,
                 shouldReboot: false,
                 systemFiles: true,
+                removeItemsNotRestored: removeItemsNotRestored,
                 onProgress: { overall in
                     let pct = overall < 0 ? 0 : min(overall, 100)
                     if let step = progress.step(pct) {

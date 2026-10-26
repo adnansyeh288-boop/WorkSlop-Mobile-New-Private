@@ -641,3 +641,158 @@ struct ManifestStore {
         return removed
     }
 }
+
+// MARK: - All Data prune and verification (separate from the protective prune)
+//
+// `pruneToDiskState()` above is the protective contract: it applies
+// `ProtectiveBackup.keepsRow` first and only then the payload test, so
+// anything outside the protective keep-set is dropped even when its
+// payload is on disk. An All Data package must NOT go through it —
+// running it on a full pull would delete every row the protective
+// keep-set does not name, i.e. exactly the photos, videos and app
+// containers the All Data pull just spent gigabytes fetching.
+//
+// `prunePayloadLessOnly()` is the All Data counterpart and nothing
+// else: it keeps every row except a regular-file row (flags == 1)
+// whose payload is absent from disk. Directory rows (flags == 2) and
+// symlink rows (flags == 4) have no payload by definition and are
+// kept, for the same renameatx/symlink reasons `pruneToDiskState`
+// documents. Dropping a payload-less file row is what keeps the
+// device from answering MBErrorDomain/205 ("Manifest references
+// files not in backup") at restore time. Orphan payloads are swept
+// the same way, so the manifest and the tree agree.
+extension ManifestStore {
+    /// All Data prune: drop only payload-less regular-file rows.
+    ///
+    /// - Returns: nil when there was no Manifest.db to prune.
+    @discardableResult
+    func prunePayloadLessOnly() -> PruneReport? {
+        guard exists else {
+            AppLog.write("All Data prune: no Manifest.db at \(dbPath) — skipped")
+            return nil
+        }
+        guard let db = try? open() else {
+            AppLog.write("All Data prune: could not open \(dbPath) — skipped")
+            return nil
+        }
+        defer { sqlite3_close(db) }
+
+        var stmt: OpaquePointer?
+        var keepIDs: [String] = []
+        var rowCount = 0
+        var payloadLess = 0
+        var payloadLessSample: [String] = []
+        var keptFlags: [Int32: Int] = [:]
+
+        guard sqlite3_exec(db, "BEGIN", nil, nil, nil) == SQLITE_OK else {
+            AppLog.write("All Data prune: could not begin a transaction — skipped")
+            return nil
+        }
+        var committed = false
+        defer {
+            if !committed {
+                sqlite3_exec(db, "ROLLBACK", nil, nil, nil)
+                AppLog.write("All Data prune: rolled back — the manifest is untouched")
+            }
+        }
+
+        if sqlite3_prepare_v2(db, "SELECT fileID, domain, relativePath, flags FROM Files",
+                              -1, &stmt, nil) == SQLITE_OK, let stmt {
+            defer { sqlite3_finalize(stmt) }
+            while sqlite3_step(stmt) == SQLITE_ROW {
+                guard let cID = sqlite3_column_text(stmt, 0) else { continue }
+                rowCount += 1
+                let fileID = String(cString: cID)
+                let domain = sqlite3_column_text(stmt, 1).map { String(cString: $0) } ?? ""
+                let relPath = sqlite3_column_text(stmt, 2).map { String(cString: $0) } ?? ""
+                let flags = sqlite3_column_int(stmt, 3)
+                if flags == 1,
+                   !FileManager.default.fileExists(atPath: payloadURL(forFileID: fileID).path) {
+                    payloadLess += 1
+                    if payloadLessSample.count < 5 {
+                        payloadLessSample.append("\(domain)/\(relPath)")
+                    }
+                    continue
+                }
+                keepIDs.append(fileID)
+                keptFlags[flags, default: 0] += 1
+            }
+        }
+
+        if payloadLess > 0 {
+            AppLog.write("All Data prune: dropping \(payloadLess) payload-less file row(s) "
+                + "(e.g. \(payloadLessSample.joined(separator: ", "))) — a file row "
+                + "without a payload is what the device reports as MBErrorDomain/205")
+        }
+
+        guard sqlite3_exec(db,
+                           "CREATE TEMP TABLE IF NOT EXISTS _keep (fileID TEXT)",
+                           nil, nil, nil) == SQLITE_OK else {
+            AppLog.write("All Data prune: could not create the keep table — skipped")
+            return nil
+        }
+        var insert: OpaquePointer?
+        guard sqlite3_prepare_v2(db, "INSERT INTO _keep (fileID) VALUES (?)", -1, &insert, nil) == SQLITE_OK,
+              let insert else {
+            AppLog.write("All Data prune: could not prepare the keep insert — skipped")
+            return nil
+        }
+        for fid in keepIDs {
+            sqlite3_reset(insert)
+            sqlite3_clear_bindings(insert)
+            _ = fid.withCString { sqlite3_bind_text(insert, 1, $0, -1, ManifestSchema.transient) }
+            sqlite3_step(insert)
+        }
+        sqlite3_finalize(insert)
+
+        guard sqlite3_exec(db, "DELETE FROM Files WHERE fileID NOT IN (SELECT fileID FROM _keep)",
+                           nil, nil, nil) == SQLITE_OK else {
+            AppLog.write("All Data prune: the row rewrite failed — skipped")
+            return nil
+        }
+        sqlite3_exec(db, "DROP TABLE _keep", nil, nil, nil)
+
+        guard sqlite3_exec(db, "COMMIT", nil, nil, nil) == SQLITE_OK else {
+            AppLog.write("All Data prune: commit failed — skipped")
+            return nil
+        }
+        committed = true
+
+        let orphansRemoved = removeOrphanPayloads(keepIDs: Set(keepIDs))
+        let histogram = keptFlags.sorted { $0.key < $1.key }
+            .map { "\($0.key)×\($0.value)" }
+            .joined(separator: " ")
+        let report = PruneReport(rows: rowCount, kept: keepIDs.count,
+                                 missingPayloads: payloadLess,
+                                 orphansRemoved: orphansRemoved,
+                                 keptFlags: histogram.isEmpty ? "(none)" : histogram)
+        AppLog.write("All Data prune: \(report.logLine)")
+        return report
+    }
+
+    /// How many CameraRoll file rows (flags == 1) have a payload on
+    /// disk. This is the check that separates an All Data package
+    /// from a protective one: a protective pull drains CameraRoll
+    /// payloads mid-stream, so its manifest lists CameraRoll rows
+    /// whose payloads are absent — and the protective prune drops
+    /// them. A genuine All Data package must carry at least one.
+    /// Returns 0 when the database is absent or unreadable.
+    func cameraRollFilePayloadCount() -> Int {
+        guard let db = try? open() else { return 0 }
+        defer { sqlite3_close(db) }
+        var stmt: OpaquePointer?
+        defer { sqlite3_finalize(stmt) }
+        guard sqlite3_prepare_v2(db,
+                                 "SELECT fileID FROM Files WHERE domain = 'CameraRollDomain' AND flags = 1",
+                                 -1, &stmt, nil) == SQLITE_OK, let stmt else { return 0 }
+        var count = 0
+        while sqlite3_step(stmt) == SQLITE_ROW {
+            guard let cID = sqlite3_column_text(stmt, 0) else { continue }
+            let fileID = String(cString: cID)
+            if FileManager.default.fileExists(atPath: payloadURL(forFileID: fileID).path) {
+                count += 1
+            }
+        }
+        return count
+    }
+}

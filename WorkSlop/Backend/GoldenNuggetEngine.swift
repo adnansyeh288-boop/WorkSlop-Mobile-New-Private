@@ -784,6 +784,189 @@ class GoldenNuggetEngine {
         }
     }
 
+    // MARK: - Run: All Data Backup / Restore All Data (v4, new menus)
+    //
+    // Two standalone actions, not applies: they stage nothing, record
+    // no applied tweaks and never show the restart sheet.
+    //
+    // All Data Backup pulls an UNFILTERED backup (see
+    // `AllDataBackup.run`) into its own store
+    // (`AllDataPackage.root`, `<Documents>/AllDataBackups/`), prunes
+    // it with the payload-only prune (`ManifestStore
+    // .prunePayloadLessOnly`, never the protective prune), and
+    // wraps it as `ALLDATA-YYYYMMDD-HHmmss-<udid8>/` holding the
+    // type marker plus the `<udid>/` device directory. The wrapper
+    // is what gets zipped by the view (via `BackupExportZip`) and
+    // offered in Files. The protective Get Backup File path is not
+    // touched by any of this: different store, different filter,
+    // different prune, different package shape.
+    //
+    // Restore All Data unzips a picked zip to staging, VERIFIES it
+    // (`AllDataPackage.verifyStagedPackage`) and only then restores
+    // it through the existing `runRestore`, with
+    // `RemoveItemsNotRestored` sent explicitly as false. A zip
+    // without the marker, from another iPhone, or without a
+    // CameraRoll payload is rejected before any restore is
+    // attempted. Neither action is device-proven: the first real
+    // run is the proof, and the UI warnings say so.
+
+    /// Pull an unfiltered All Data backup package and return the
+    /// wrapper directory in the All Data store.
+    ///
+    /// No version gate (works on iOS 26 and 27, like Get Backup
+    /// File), but the manifest seed IS version-aware: the resolved
+    /// major chooses `ios27` for the host seed, and an unreadable
+    /// version stops the run rather than guessing.
+    func allDataBackup(deviceVersion: String) async throws -> URL {
+        try await loggedRun("all data backup") {
+            try await allDataBackupRun(deviceVersion: deviceVersion)
+        }
+    }
+
+    private func allDataBackupRun(deviceVersion: String) async throws -> URL {
+        AppLog.shared.memory.reset()
+        clearCancel()
+        clearProgress()
+        let runStage = StageTimer("RUN all data backup")
+        defer { runStage.done() }
+
+        log("All Data Backup: pulling an unfiltered device backup to keep "
+            + "(reported device version: \(deviceVersion.isEmpty ? "not read by the caller" : deviceVersion)). "
+            + "This can be tens of gigabytes, takes a long time, and is exposed to the device free-space gate. "
+            + "It is UNENCRYPTED: the keychain is skipped and Health (encrypted-only) is excluded. "
+            + "Nothing on the phone is changed by this action.")
+
+        let udid = try await prepareRun()
+        let version = try await resolvedDeviceVersion(deviceVersion)
+        guard let major = version.split(separator: ".").first.flatMap({ Int(String($0)) }) else {
+            throw GoldenNuggetError(
+                "Could not read this device's iOS major version from \"\(version)\", which All Data Backup "
+                + "needs to choose a manifest format. Unlock the device, confirm the tunnel is up, then run again.")
+        }
+        let ios27 = major == 27
+        log("All Data Backup: pulling with an unfiltered backup (iOS 27 manifest seed: \(ios27); device version \(version))")
+
+        let root = AllDataPackage.root
+        let fm = FileManager.default
+        try fm.createDirectory(at: root, withIntermediateDirectories: true)
+        // Stage under the All Data root (dot-prefixed, so it is never
+        // mistaken for a finished package) and move the finished
+        // device directory into its wrapper only when complete: a
+        // failed or interrupted pull must leave no partial package
+        // behind.
+        let stagingRoot = root.appendingPathComponent(".staging-\(UUID().uuidString)",
+                                                      conformingTo: .data)
+        try fm.createDirectory(at: stagingRoot, withIntermediateDirectories: true)
+        do {
+            try await AllDataBackup.run(backupRoot: stagingRoot, udid: udid, ios27: ios27) { overall in
+                self.logProgress("backup progress", overall)
+            }
+            log("All data backup pull complete — pruning and packaging it for export.")
+            clearProgress()
+
+            let pulledDir = AppPaths.deviceDir(backupRoot: stagingRoot, udid: udid)
+            guard fm.fileExists(atPath: pulledDir.appendingPathComponent("Manifest.db").path) else {
+                throw GoldenNuggetError(
+                    "The pull finished but left no Manifest.db in the backup it "
+                    + "produced, so there is no device-authored package to keep. "
+                    + "Nothing was exported.")
+            }
+
+            // Payload-only prune: drop file rows whose payload never
+            // landed (MBErrorDomain/205 otherwise), keep everything
+            // else — including every CameraRoll/Media row whose
+            // payload IS on disk. The protective prune must never
+            // run here: it would delete exactly those rows.
+            if let report = ManifestStore(deviceDir: pulledDir).prunePayloadLessOnly() {
+                log("All Data prune: \(report.kept) of \(report.rows) row(s) kept, "
+                    + "\(report.missingPayloads) payload-less file row(s) dropped.")
+            }
+
+            let formatter = DateFormatter()
+            formatter.locale = Locale(identifier: "en_US_POSIX")
+            formatter.dateFormat = "yyyyMMdd-HHmmss"
+            var packageName = "ALLDATA-\(formatter.string(from: Date()))-\(String(udid.prefix(8)))"
+            var wrapper = root.appendingPathComponent(packageName, conformingTo: .data)
+            var suffix = 2
+            while fm.fileExists(atPath: wrapper.path) {
+                packageName = "ALLDATA-\(formatter.string(from: Date()))-\(String(udid.prefix(8)))-\(suffix)"
+                wrapper = root.appendingPathComponent(packageName, conformingTo: .data)
+                suffix += 1
+            }
+            try fm.createDirectory(at: wrapper, withIntermediateDirectories: true)
+            try fm.moveItem(at: pulledDir, to: wrapper.appendingPathComponent(udid))
+            try AllDataPackage.writeMarker(into: wrapper, udid: udid)
+            try? fm.removeItem(at: stagingRoot)
+
+            let size = BackupExportStore.size(of: wrapper)
+            let store = ManifestStore(deviceDir: wrapper.appendingPathComponent(udid))
+            let rows = store.rowCount()
+            let cameraRollPayloads = store.cameraRollFilePayloadCount()
+            log("All Data package exported: \(wrapper.path)")
+            log("package: \(ByteCountFormatter.string(fromByteCount: size, countStyle: .file)), "
+                + "\(rows) manifest row(s), \(cameraRollPayloads) CameraRoll file payload(s). "
+                + "The wrapper holds the All Data marker plus the <udid>/ device directory; "
+                + "zipping it (see the view) keeps that shape, so Restore All Data can verify it.")
+            return wrapper
+        } catch {
+            try? fm.removeItem(at: stagingRoot)
+            throw error
+        }
+    }
+
+    /// Restore a picked All Data backup zip. The zip is unzipped to
+    /// staging, verified, and only then restored — with
+    /// `RemoveItemsNotRestored` explicitly false, so files created
+    /// after the backup are NOT deleted by this restore. Restoring
+    /// All Data replaces the Photos subtree with the backup's
+    /// Photos (firmware `Domains.plist`: CameraRollDomain is a
+    /// remove-on-restore domain), which is the point of the menu
+    /// and must be understood before running it.
+    func restoreAllData(zipURL: URL) async throws {
+        try await loggedRun("restore all data") {
+            try await restoreAllDataRun(zipURL: zipURL)
+        }
+    }
+
+    private func restoreAllDataRun(zipURL: URL) async throws {
+        AppLog.shared.memory.reset()
+        clearCancel()
+        clearProgress()
+        let runStage = StageTimer("RUN restore all data")
+        defer { runStage.done() }
+
+        log("Restore All Data: verifying the picked zip before any restore is attempted. "
+            + "Find My must be OFF and the VPN tunnel must be up, like a normal apply. "
+            + "Do not interrupt the restore once it starts.")
+
+        // The tunnel/pairing gate comes first, like every other
+        // run: unzipping tens of gigabytes before knowing the
+        // device can be reached wastes the whole wait.
+        let udid = try await prepareRun()
+
+        let fm = FileManager.default
+        let stagingRoot = AppPaths.allDataRestoreStaging
+            .appendingPathComponent(UUID().uuidString, conformingTo: .data)
+        try fm.createDirectory(at: stagingRoot, withIntermediateDirectories: true)
+        // Staging is scratch, not a kept package: it goes on exit,
+        // success or failure. The zip in Files is the kept copy.
+        defer { try? fm.removeItem(at: stagingRoot) }
+
+        try AllDataPackage.unzip(zipURL: zipURL, to: stagingRoot)
+        log("Restore All Data: zip unpacked to staging — verifying it now.")
+        let verification = try AllDataPackage.verifyStagedPackage(stagingRoot: stagingRoot, currentUDID: udid)
+        log("Restore All Data: verified — All Data backup from this iPhone, "
+            + "\(verification.rowCount) manifest row(s), "
+            + "\(verification.cameraRollPayloads) CameraRoll file payload(s). "
+            + "Restoring with RemoveItemsNotRestored=false (explicit): files created after this backup are NOT deleted.")
+
+        try await runRestore(backupRoot: stagingRoot, udid: udid, label: "restore all data",
+                             removeItemsNotRestored: false) {
+            self.log("Restore All Data complete — the device confirmed the restore. Restart the iPhone manually.")
+        }
+        log("Restore All Data staging removed.")
+    }
+
     /// Fetch only the device's PosterBoard database, without applying anything.
     ///
     /// There is deliberately no UI button for this (coordinator ruling D6):
@@ -1417,6 +1600,7 @@ class GoldenNuggetEngine {
         backupRoot: URL,
         udid: String,
         label: String,
+        removeItemsNotRestored: Bool? = nil,
         onSuccess: () -> Void
     ) async throws {
         // Say what is being offered before offering it.  Every recorded "the
@@ -1434,7 +1618,8 @@ class GoldenNuggetEngine {
             attempts: 3,
             diagnostics: { await Diagnostics.report() }
         ) {
-            try await RestoreRunner.run(backupRoot: backupRoot, sourceIdentifier: udid)
+            try await RestoreRunner.run(backupRoot: backupRoot, sourceIdentifier: udid,
+                                        removeItemsNotRestored: removeItemsNotRestored)
         }
 
         if code == 0 {
