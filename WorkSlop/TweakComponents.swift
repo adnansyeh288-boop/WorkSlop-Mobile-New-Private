@@ -65,7 +65,7 @@ struct FeatureToggleRow: View {
     /// the GN spec itself.
     private var explanation: String {
         var lines = GNMapping.explanationLines(for: feature)
-        lines.append("Support: \(supportLabel).")
+        lines.append(String(format: NSLocalizedString("Support: %@.", comment: ""), supportLabel))
         return lines.joined(separator: "\n\n")
     }
 

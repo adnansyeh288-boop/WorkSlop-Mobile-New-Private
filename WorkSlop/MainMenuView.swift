@@ -737,7 +737,7 @@ struct MainMenuView: View {
         }
         status.pairingChanged()
         BackendBootstrap.start()
-        return "Pairing file saved."
+        return NSLocalizedString("Pairing file saved.", comment: "")
     }
 }
 
@@ -745,9 +745,9 @@ struct MainMenuView: View {
 
 /// What the (i) button next to the WorkSlop title opens: the honest
 /// risks, the steps to use the app, and how the iOS 26 and iOS 27
-/// methods differ. Job 4 exception, stated honestly: this sheet's
-/// texts are still hardcoded English (see job 4 report §5) — they
-/// are NOT yet in Localizable.xcstrings.
+/// methods differ. Job 4 fase 3E-fix3 correction of a stale comment:
+/// this sheet's texts ARE in Localizable.xcstrings (verified by the
+/// fix2 audit rescan); the old "still hardcoded" claim was wrong.
 struct AboutInfoView: View {
     @Environment(\.dismiss) private var dismiss
 

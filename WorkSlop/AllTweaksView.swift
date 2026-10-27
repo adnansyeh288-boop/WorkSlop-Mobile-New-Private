@@ -150,8 +150,8 @@ struct TweakListView: View {
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(LocalizedStringKey(feature.title))
                                     Text(footnoteShown.isEmpty
-                                         ? "LockScreenFootnote (tap to set the text)"
-                                         : "LockScreenFootnote = \u{201C}\(footnoteShown)\u{201D}")
+                                         ? NSLocalizedString("LockScreenFootnote (tap to set the text)", comment: "")
+                                         : String(format: NSLocalizedString("LockScreenFootnote = \u{201C}%@\u{201D}", comment: ""), footnoteShown))
                                         .font(.caption)
                                         .foregroundStyle(.secondary)
                                         .lineLimit(2)

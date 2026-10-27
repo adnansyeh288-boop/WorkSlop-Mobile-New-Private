@@ -369,7 +369,7 @@ struct IconThemesView: View {
                         }
                     } header: {
                         HStack {
-                            Text(variant.rawValue)
+                            Text(LocalizedStringKey(variant.rawValue))
                             Spacer()
                             Button("Select All") { iconStage.selectAll(variant: variant) }
                                 .font(.subheadline)
@@ -493,7 +493,7 @@ struct IconVariantListView: View {
                     }
                 } header: {
                     HStack {
-                        Text(variant.rawValue)
+                        Text(LocalizedStringKey(variant.rawValue))
                         Spacer()
                         Button("Select All") { iconStage.selectAll(variant: variant) }
                             .font(.subheadline)

@@ -167,7 +167,7 @@ struct StatusBarView: View {
         }
     }
 
-    private func textRow(_ title: String, _ key: StatusBarOverrides.FieldKey,
+    private func textRow(_ title: LocalizedStringKey, _ key: StatusBarOverrides.FieldKey,
                          prompt: String) -> some View {
         let field = fieldBinding(key)
         return VStack(alignment: .leading, spacing: 6) {
@@ -182,7 +182,7 @@ struct StatusBarView: View {
         }
     }
 
-    private func barsRow(_ title: String, _ key: StatusBarOverrides.FieldKey,
+    private func barsRow(_ title: LocalizedStringKey, _ key: StatusBarOverrides.FieldKey,
                          range: ClosedRange<Int>) -> some View {
         let field = fieldBinding(key)
         return VStack(alignment: .leading, spacing: 6) {
@@ -200,7 +200,7 @@ struct StatusBarView: View {
     /// The named steps are the desktop-verified fake-network values
     /// (11 = 5G, 12 = 5G+, 13 = 5G UW, 14 = 5G UC); the stepper keeps
     /// every other raw value reachable without inventing names for it.
-    private func networkRow(_ title: String, _ key: StatusBarOverrides.FieldKey) -> some View {
+    private func networkRow(_ title: LocalizedStringKey, _ key: StatusBarOverrides.FieldKey) -> some View {
         let field = fieldBinding(key)
         let named: [(String, Int)] = [("5G", 11), ("5G+", 12), ("5G UW", 13), ("5G UC", 14)]
         return VStack(alignment: .leading, spacing: 6) {
@@ -224,7 +224,7 @@ struct StatusBarView: View {
         }
     }
 
-    private func shownRow(_ title: String, _ key: StatusBarOverrides.FieldKey) -> some View {
+    private func shownRow(_ title: LocalizedStringKey, _ key: StatusBarOverrides.FieldKey) -> some View {
         let field = fieldBinding(key)
         return VStack(alignment: .leading, spacing: 6) {
             Toggle(title, isOn: field.set)
@@ -242,7 +242,7 @@ struct StatusBarView: View {
 
     private func itemRow(_ item: StatusBarItem) -> some View {
         let current = selection.overrides.itemShown[item]
-        return Picker(item.title, selection: Binding(
+        return Picker(LocalizedStringKey(item.title), selection: Binding(
             get: { current == nil ? 0 : (current! ? 1 : 2) },
             set: { choice in
                 switch choice {

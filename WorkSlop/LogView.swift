@@ -42,8 +42,8 @@ struct LogView: View {
                 Divider()
                 HStack {
                     Text(fileSize > 0
-                         ? "Saved log — \(lines.count) line(s), \(ByteCountFormatter.string(fromByteCount: Int64(fileSize), countStyle: .file)). Kept across restarts."
-                         : "The log is saved to a file and kept across restarts.")
+                         ? String(format: NSLocalizedString("Saved log — %lld line(s), %@. Kept across restarts.", comment: ""), lines.count, ByteCountFormatter.string(fromByteCount: Int64(fileSize), countStyle: .file))
+                         : NSLocalizedString("The log is saved to a file and kept across restarts.", comment: ""))
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                     Spacer()

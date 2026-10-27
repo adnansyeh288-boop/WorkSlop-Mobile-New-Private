@@ -92,7 +92,7 @@ struct PasscodeThemeView: View {
             Section {
                 Picker("Mode", selection: $mode) {
                     ForEach(Mode.allCases) { m in
-                        Text(m.rawValue).tag(m)
+                        Text(LocalizedStringKey(m.rawValue)).tag(m)
                     }
                 }
                 .pickerStyle(.segmented)
@@ -132,7 +132,7 @@ struct PasscodeThemeView: View {
                     .accessibilityIdentifier("passcode-poster-picker")
                     Picker("Slice style", selection: $sliceMode) {
                         ForEach(SliceMode.allCases) { s in
-                            Text(s.rawValue).tag(s)
+                            Text(LocalizedStringKey(s.rawValue)).tag(s)
                         }
                     }
                     HStack {
