@@ -116,9 +116,9 @@ enum GNMapping {
         "lg-force-dark-shadow": ["SolariumForceDarkShadow"],
         "lg-text-frost": ["SolariumTextFrost"],
         "lg-disable-dock-exterior": ["DisableDockGlassExterior"],
-        "lg-ui-force-fallback": ["UISolariumFallback"],
         "lg-disable-compact-chrome": ["DisableSolariumCompactChrome"],
         "lg-force-enhanced-speculars": ["ForceEnhancedSpeculars"],
+        "lg-force-intelligence": ["ForceSolariumIntelligence"],
         // SpringBoard
         "sb-watchos-pairing": ["WatchOSCompatibility"],
         "sb-dont-lock-crash": ["SBDontLockAfterCrash"],

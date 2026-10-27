@@ -33,6 +33,10 @@ struct LockBanner: View {
 
 struct FeatureToggleRow: View {
     let feature: Feature
+    /// Honesty caption shown under the subtitle, used ONLY by the
+    /// iOS 27 Liquid Glass menu. Nil everywhere else, where the row
+    /// renders exactly as before.
+    var proofNote: String? = nil
     @EnvironmentObject private var selection: SelectionStore
     @EnvironmentObject private var status: StatusStore
     @State private var showInfo = false
@@ -85,6 +89,12 @@ struct FeatureToggleRow: View {
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .lineLimit(2)
+                    if let proofNote {
+                        Text(proofNote)
+                            .font(.caption2)
+                            .foregroundStyle(.orange)
+                            .lineLimit(2)
+                    }
                     if !availability.isEnabled, let chip = availability.chipText {
                         Text(chip)
                             .font(.caption2)

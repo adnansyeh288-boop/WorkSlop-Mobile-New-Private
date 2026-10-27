@@ -80,6 +80,13 @@ struct TweakGroup: Identifiable, Hashable {
 struct TweakListView: View {
     let group: TweakGroup
     var embedded = false
+    /// The separate iOS 27 Liquid Glass menu (step 2): on iOS 27 the
+    /// Liquid Glass page shows ONLY the explicit 27 set, never the
+    /// iOS 26 list. On iOS 26 this is false, so the page below
+    /// renders exactly as before.
+    private var isLiquidGlass27: Bool {
+        group.id == "Liquid Glass" && DeviceInfo.iosVersion.major >= 27
+    }
     @EnvironmentObject private var selection: SelectionStore
     /// The corner-radius number the Flat Square Corners row shows.
     /// The store is UserDefaults, which nothing observes, so a body
@@ -106,7 +113,7 @@ struct TweakListView: View {
                             .listRowBackground(Color.clear)
                             .listRowSeparator(.hidden)
                     } header: {
-                        Text("Liquid Glass Enable/Disable")
+                        Text(isLiquidGlass27 ? "Liquid Glass (iOS 27)" : "Liquid Glass Enable/Disable")
                             .textCase(nil)
                             .foregroundStyle(
                                 LiquidGlassPreviewCard.isDisabled(selection)
@@ -114,7 +121,7 @@ struct TweakListView: View {
                     }
                 }
                 Section {
-                    ForEach(FeatureCatalog.features(in: group.catalogSection)) { feature in
+                    ForEach(isLiquidGlass27 ? FeatureCatalog.liquidGlass27Features() : FeatureCatalog.features(in: group.catalogSection)) { feature in
                         if feature.id == "lg-corner-radius" {
                             // The corner tweak is a number the user
                             // types by hand (as on the desktop), so its
@@ -166,11 +173,17 @@ struct TweakListView: View {
                                         .font(.caption)
                                         .foregroundStyle(.secondary)
                                         .lineLimit(2)
+                                    if isLiquidGlass27 {
+                                        Text("Not device-proven on iOS 27.")
+                                            .font(.caption2)
+                                            .foregroundStyle(.orange)
+                                            .lineLimit(2)
+                                    }
                                 }
                             }
                             .accessibilityIdentifier("nav-highlight-white")
                         } else {
-                            FeatureToggleRow(feature: feature)
+                            FeatureToggleRow(feature: feature, proofNote: isLiquidGlass27 ? "Not device-proven on iOS 27." : nil)
                         }
                     }
                     if group.id == "PosterBoard" {
@@ -186,7 +199,9 @@ struct TweakListView: View {
                         .accessibilityIdentifier("nav-posterboard-files")
                     }
                 } footer: {
-                    if let footer = group.footer { Text(footer) }
+                    if isLiquidGlass27 {
+                        Text("iOS 27 method only: per-component material keys, not a system-wide Liquid Glass off switch. Control Center does not necessarily follow these keys. Nothing in this menu is device-proven on iOS 27 yet.")
+                    } else if let footer = group.footer { Text(footer) }
                 }
                 if group.id == "PosterBoard" {
                     // PosterBoard's own Apply and Remove live here and on

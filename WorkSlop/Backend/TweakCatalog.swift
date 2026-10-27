@@ -75,7 +75,7 @@ enum TweakCatalog {
             iphoneOnly: false,
             ipadOnly: false,
             disabled: false,
-            detail: "Forces the older Solarium rendering path instead of the newer one. Useful for troubleshooting or for devices where the current Solarium engine misbehaves on iOS 26.",
+            detail: "Requests the DesignLibrary legacy material spec for the components that honour it. This is a per-component fallback, not a system-wide Liquid Glass off switch: Control Center does not necessarily follow it. Not device-proven on iOS 27.",
             multiValues: nil
         ),
         TweakSpec(
@@ -113,7 +113,7 @@ enum TweakCatalog {
             iphoneOnly: false,
             ipadOnly: false,
             disabled: false,
-            detail: "Forces the experimental Solarium 'Intelligence' rendering features (adaptive, machine-driven effects) on iOS 27 where they are not enabled by default.",
+            detail: "Forces the experimental Solarium 'Intelligence' rendering features (adaptive, machine-driven effects). New in iOS 27: the key sits in the DesignLibrary recipe table, but its visible effect is not device-proven on iOS 27.",
             multiValues: nil
         ),
         TweakSpec(
@@ -132,7 +132,7 @@ enum TweakCatalog {
             iphoneOnly: false,
             ipadOnly: false,
             disabled: false,
-            detail: "Enables the enhanced specular (highlight and reflection) rendering pass that is normally only used on the most capable devices.",
+            detail: "Enables the enhanced specular (highlight and reflection) rendering pass. New in iOS 27: the key sits in the DesignLibrary recipe table, but its visible effect is not device-proven on iOS 27.",
             multiValues: nil
         ),
         TweakSpec(
@@ -147,11 +147,11 @@ enum TweakCatalog {
             maxValue: 999.0,
             step: 1.0,
             minVersion: "27.0",
-            maxVersion: nil,
+            maxVersion: "26.99",
             iphoneOnly: false,
             ipadOnly: false,
             disabled: false,
-            detail: "Forces UIKit to use the fallback Solarium path when rendering UI. Can fix broken or glitchy system UI on some iOS 27 devices.",
+            detail: "Retired from iOS 27: the key has no proven reader in the iOS 27 firmware (no reader sites in either version), while the DesignLibrary fallback key is the reader-verified one. Kept capped at iOS 26.99 so no 27 device can stage it.",
             multiValues: nil
         ),
         TweakSpec(
@@ -1268,11 +1268,11 @@ enum TweakCatalog {
             maxValue: 999.0,
             step: 1.0,
             minVersion: "26.0",
-            maxVersion: nil,
+            maxVersion: "26.99",
             iphoneOnly: false,
             ipadOnly: false,
             disabled: false,
-            detail: "Asks SwiftUI to skip Solarium (Liquid Glass) rendering. Ported from the WorkSlop Desktop registry.",
+            detail: "Asks SwiftUI to skip Solarium (Liquid Glass) rendering. Not offered on iOS 27: the key has no standalone hit in the iOS 27 firmware.",
             multiValues: nil
         ),
         TweakSpec(
@@ -1306,11 +1306,11 @@ enum TweakCatalog {
             maxValue: 999.0,
             step: 1.0,
             minVersion: "26.0",
-            maxVersion: nil,
+            maxVersion: "26.99",
             iphoneOnly: false,
             ipadOnly: false,
             disabled: false,
-            detail: "Writes SolariumCornerRadius 0 with its companion SolariumInsetsAndCornerRadiusEnabled flag, so glass corners render square. The pair is firmware-verified on iOS 26.6.1 and 27.0.1 (WorkSlop Desktop).",
+            detail: "Writes SolariumCornerRadius 0 with its companion SolariumInsetsAndCornerRadiusEnabled flag, so glass corners render square. Not offered on iOS 27: SolariumCornerRadius has no standalone defaults token in the iOS 27 firmware (only a fragment inside an accessor name).",
             multiValues: [
                 "SolariumCornerRadius": .int(0),
                 "SolariumInsetsAndCornerRadiusEnabled": .bool(true),

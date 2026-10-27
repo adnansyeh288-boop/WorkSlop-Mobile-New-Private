@@ -400,7 +400,7 @@ enum FeatureCatalog {
         // display order only — staging and delivery do not read it.
         Feature(id: "lg-force-fallback", title: "Force Solarium Fallback",
                 subtitle: "SolariumForceFallback", section: "Liquid Glass",
-                route: .partialRestore, window: ios26Only),
+                route: .partialRestore, window: gnLine),
         Feature(id: "lg-disallow-clock", title: "Disallow Glass on LS Clock",
                 subtitle: "SBDisallowGlassTime", section: "Liquid Glass",
                 route: .partialRestore, window: gnLine),
@@ -463,13 +463,13 @@ enum FeatureCatalog {
                 route: .partialRestore, window: gnLine),
         Feature(id: "lg-disable-solarium-swiftui", title: "Disable Solarium (SwiftUI)",
                 subtitle: "com.apple.SwiftUI.DisableSolarium", section: "Liquid Glass",
-                route: .partialRestore, window: gnLine),
+                route: .partialRestore, window: ios26Only),
         Feature(id: "lg-legibility-2", title: "Glass Legibility Value 2",
                 subtitle: "UIViewGlassLegibilitySetting = 2 (UIKit)", section: "Liquid Glass",
                 route: .partialRestore, window: gnLine),
         Feature(id: "lg-corner-radius", title: "Flat Square Corners",
                 subtitle: "SolariumCornerRadius — a number you set (0 = square) + InsetsAndCornerRadiusEnabled", section: "Liquid Glass",
-                route: .partialRestore, window: gnLine),
+                route: .partialRestore, window: ios26Only),
         Feature(id: "lg-disable-hs-exterior", title: "Disable Home Screen Glass Exterior",
                 subtitle: "SolariumEnableHomeScreenExteriorEffects = false", section: "Liquid Glass",
                 route: .partialRestore, window: ios26Only),
@@ -488,14 +488,14 @@ enum FeatureCatalog {
         Feature(id: "lg-disable-dock-exterior", title: "Disable Dock Glass Exterior",
                 subtitle: "SolariumEnableDockExteriorEffects = false", section: "Liquid Glass",
                 route: .partialRestore, window: ios26Only),
-        Feature(id: "lg-ui-force-fallback", title: "Force Solarium Fallback (UIKit)",
-                subtitle: "UISolariumForceFallback", section: "Liquid Glass",
-                route: .partialRestore, window: ios27Only),
         Feature(id: "lg-disable-compact-chrome", title: "Disable Compact Chrome",
                 subtitle: "DisableSolariumCompactChrome", section: "Liquid Glass",
                 route: .partialRestore, window: ios27Only),
         Feature(id: "lg-force-enhanced-speculars", title: "Force Enhanced Speculars (iOS 27)",
                 subtitle: "SolariumForceEnhancedSpeculars", section: "Liquid Glass",
+                route: .partialRestore, window: ios27Only),
+        Feature(id: "lg-force-intelligence", title: "Force Solarium Intelligence (iOS 27)",
+                subtitle: "SolariumForceIntelligence", section: "Liquid Glass",
                 route: .partialRestore, window: ios27Only),
 
         // --- SpringBoard (desktop SpringBoard section) ---
@@ -602,6 +602,57 @@ enum FeatureCatalog {
 
     static func features(in section: String) -> [Feature] {
         bySection[section] ?? []
+    }
+
+    /// The SEPARATE iOS 27 Liquid Glass menu (step 2). iOS 27 uses a
+    /// different method from iOS 26 — per-component DesignLibrary /
+    /// SpringBoard material keys, not a global disable — so the 27
+    /// menu is its own explicit set, never the 26 list filtered at
+    /// render time. The iOS 26 menu is untouched: on iOS 26 the page
+    /// still renders `features(in:)` exactly as before. Membership
+    /// rule, applied uniformly: a key is in only when the iOS 27
+    /// firmware gives it a structure-verified home (SpringBoard
+    /// defaults table, DesignLibrary recipe table, UIKit family, or
+    /// IconRendering copy). Keys with no proven reader on 27, and
+    /// keys with no standalone defaults token on 27, are out — they
+    /// are capped at 26.99 in the catalog, so no path (menu,
+    /// compiler, preset import) can stage them on 27. Every row in
+    /// this set still carries the same honesty caption in the UI:
+    /// reader-verified is not device-proven, and no row here is
+    /// device-proven on iOS 27 yet.
+    static let liquidGlass27IDs: [String] = [
+        "lg-force-fallback",
+        "lg-disable-dock",
+        "lg-disallow-lockscreen",
+        "lg-disallow-clock",
+        "lg-ios18-lockscreen-look",
+        "lg-flat-icons",
+        "lg-disable-widget-specular",
+        "lg-disable-dock-specular",
+        "lg-disable-folder-specular",
+        "lg-exclude-clear-shadows",
+        "lg-exclude-search-shadow",
+        "lg-exclude-dock-shadow",
+        "lg-disable-refraction",
+        "lg-disable-hdr",
+        "lg-disable-specular-motion",
+        "lg-disable-specular-everywhere",
+        "lg-blurr-motion",
+        "lg-highlight-white",
+        "lg-background-filter",
+        "lg-display-angle",
+        "lg-floating-bg-fills",
+        "lg-legibility-2",
+        "lg-disable-compact-chrome",
+        "lg-force-enhanced-speculars",
+        "lg-force-intelligence",
+    ]
+
+    /// The 27 menu in catalog order (the explicit id list above is
+    /// the display order; ids missing from `all` would surface here
+    /// as a gap, so this lookup is by id, not by position).
+    static func liquidGlass27Features() -> [Feature] {
+        liquidGlass27IDs.compactMap { feature(id: $0) }
     }
 
     /// Lookup by id (the catalog's `all` list is the source).
