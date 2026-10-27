@@ -293,6 +293,13 @@ struct ApplyView: View {
                         .foregroundStyle(.secondary)
                 }
 
+                if ota27NoteShown {
+                    Text("⚠️ Disable OTA on iOS 27: the app attempts to disable OTA daemons via disabled.plist, but this is NOT device-proven on iOS 27. Disabling daemons is not the same as a permanent block — this is NOT a permanent OTA block, and there is no permanent unsupervised OTA block that an app can deliver on iOS 27. What can only delay updates: turn off Automatic Updates in Settings (delay only, not a block) and, on a supervised device with MDM, a deferral of up to 90 days (delay only).")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .accessibilityIdentifier("ota27-note")
+                }
+
                 if running {
                     Button(cancelling ? "Cancelling…" : "Cancel", role: .destructive) {
                         cancelApply()
@@ -402,6 +409,19 @@ struct ApplyView: View {
     /// the engine's run-layer gate decides on the resolved version.
     private var statusBarBlockedOnNormal27: Bool {
         method == .normal && detectedMajor == 27 && statusBarSelection.isActive
+    }
+
+    /// Step 3 (OTA iOS 27, surfacing only): true exactly when the
+    /// selected run would carry Disable OTA on a device detected as
+    /// iOS 27, through Normal or iOS 27 Partial Restore. Display
+    /// only — it gates no run, changes no gate, and says nothing
+    /// about whether the daemons end up disabled (not device-proven
+    /// on iOS 27; see the note text itself). `selection.staged`
+    /// holds feature ids, and "dm-ota" is the Disable OTA feature.
+    private var ota27NoteShown: Bool {
+        detectedMajor == 27
+            && (method == .normal || method == .ios27PartialRestore)
+            && selection.staged.contains("dm-ota")
     }
 
     private var canStart: Bool {
