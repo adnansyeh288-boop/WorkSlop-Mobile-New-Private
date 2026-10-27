@@ -131,7 +131,7 @@ struct TweakListView: View {
                                 CornerRadiusView()
                             } label: {
                                 VStack(alignment: .leading, spacing: 2) {
-                                    Text(feature.title)
+                                    Text(LocalizedStringKey(feature.title))
                                     Text("SolariumCornerRadius = \(cornerRadiusShown) (tap to set the number)")
                                         .font(.caption)
                                         .foregroundStyle(.secondary)
@@ -148,7 +148,7 @@ struct TweakListView: View {
                                 FootnoteView()
                             } label: {
                                 VStack(alignment: .leading, spacing: 2) {
-                                    Text(feature.title)
+                                    Text(LocalizedStringKey(feature.title))
                                     Text(footnoteShown.isEmpty
                                          ? "LockScreenFootnote (tap to set the text)"
                                          : "LockScreenFootnote = \u{201C}\(footnoteShown)\u{201D}")
@@ -168,7 +168,7 @@ struct TweakListView: View {
                                 HighlightWhiteView()
                             } label: {
                                 VStack(alignment: .leading, spacing: 2) {
-                                    Text(feature.title)
+                                    Text(LocalizedStringKey(feature.title))
                                     Text("SolariumHighlightWhite = \(String(format: "%.2f", highlightWhiteShown)) (tap to set the number)")
                                         .font(.caption)
                                         .foregroundStyle(.secondary)

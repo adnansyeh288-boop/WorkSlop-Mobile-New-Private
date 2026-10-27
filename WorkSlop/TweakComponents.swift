@@ -83,7 +83,10 @@ struct FeatureToggleRow: View {
                 set: { selection.set(feature.id, $0) })
             ) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(feature.title)
+                    // Job 4 phase 2: the English title IS the xcstrings
+                    // key, so it localises; the subtitle (plist key)
+                    // stays untranslated, keeping log/tester correspondence.
+                    Text(LocalizedStringKey(feature.title))
                         .lineLimit(2)
                     Text(feature.subtitle)
                         .font(.caption)
@@ -123,7 +126,7 @@ struct FeatureToggleRow: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding()
                 }
-                .navigationTitle(feature.title)
+                .navigationTitle(LocalizedStringKey(feature.title))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     Button("Done") { showInfo = false }
