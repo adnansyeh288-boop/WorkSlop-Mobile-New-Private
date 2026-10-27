@@ -1,9 +1,8 @@
 import SwiftUI
 
 /// Settings: version/device info, credits, license.
-/// English only (user order 2026-10-13): the in-app language picker
-/// was removed and the app pins AppleLanguages to English at launch
-/// (see WorkSlopApp). Localizable.xcstrings is left untouched.
+/// Language lives on Home (job 4, user order 2026-10-27), not here:
+/// see AppLanguage. Localizable.xcstrings carries the translations.
 struct SettingsView: View {
     /// Mirrors `SkipSetupSettings.shared` (an @AppStorage flag with no
     /// observable publisher the row could bind to); the toggle writes

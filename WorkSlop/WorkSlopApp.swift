@@ -6,10 +6,11 @@ struct WorkSlopApp: App {
     @State private var showIntro = false
 
     init() {
-        // English only (user order 2026-10-13): the in-app language
-        // picker is gone, so pin AppleLanguages to English at launch
-        // (also clears any language a previous version had set).
-        UserDefaults.standard.set(["en"], forKey: "AppleLanguages")
+        // Language (job 4, user order 2026-10-27): the Home language
+        // menu supersedes the 2026-10-13 English-only pin — the
+        // stored choice wins, English is the default when nothing
+        // was chosen (see AppLanguage.applyAtLaunch).
+        AppLanguage.applyAtLaunch()
         // PosterBoard fix (D8): the deleted apply-mode and AirLift
         // container keys are orphans now — no code reads them any
         // more. Clear them once (idempotent) so a stale stored mode

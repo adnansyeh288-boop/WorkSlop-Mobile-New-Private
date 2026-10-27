@@ -31,6 +31,7 @@ struct MainMenuView: View {
     @State private var pairingNote: String?
     @State private var showTunnelInfo = false
     @State private var showAbout = false
+    @State private var showLanguage = false
     @ObservedObject private var wireless = WirelessPairing.shared
 
     init(demoScreen: String? = nil) {
@@ -95,6 +96,7 @@ struct MainMenuView: View {
         }
         .sheet(isPresented: $showTunnelInfo) { TunnelInfoView() }
         .sheet(isPresented: $showAbout) { AboutInfoView() }
+        .sheet(isPresented: $showLanguage) { LanguagePickerView() }
     }
 
     // MARK: - Shell (two sliders)
@@ -255,6 +257,22 @@ struct MainMenuView: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("about-info")
+                // Job 4 (user order 2026-10-27): the language menu
+                // sits here, beside the (i) button next to the
+                // WorkSlop title — an additional round button with
+                // a language logo. It did NOT exist in the code
+                // before this job (the old picker was removed in
+                // 2026-10-13 and the app pinned English); this
+                // button is the menu the order describes, built new.
+                Button {
+                    showLanguage = true
+                } label: {
+                    Image(systemName: "globe")
+                        .font(.title3)
+                        .foregroundStyle(.secondary)
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("language-picker")
             }
             Text("\(DeviceStatus.modelOrDash) • \(DeviceInfoEx.versionWithBuild)")
                 .font(.footnote)
@@ -721,8 +739,9 @@ struct MainMenuView: View {
 
 /// What the (i) button next to the WorkSlop title opens: the honest
 /// risks, the steps to use the app, and how the iOS 26 and iOS 27
-/// methods differ. English only - translations live in
-/// Localizable.xcstrings and are handled separately.
+/// methods differ. Job 4 exception, stated honestly: this sheet's
+/// texts are still hardcoded English (see job 4 report §5) — they
+/// are NOT yet in Localizable.xcstrings.
 struct AboutInfoView: View {
     @Environment(\.dismiss) private var dismiss
 
