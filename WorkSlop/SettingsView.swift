@@ -22,7 +22,7 @@ struct SettingsView: View {
                 LabeledContent("Version", value: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "—")
                 LabeledContent("This device's iOS", value: DeviceInfoEx.fullVersion)
                 LabeledContent("Build", value: DeviceInfoEx.buildNumber)
-                LabeledContent("Build support", value: BuildSupport.current.displayText)
+                LabeledContent("Build support", value: NSLocalizedString(BuildSupport.current.displayText, comment: ""))
                 Text("iOS 26: Partial restore (sparse restore, no wipe). iOS 27: a protective backup of all data is taken first, the tweaks are injected into it, and the modified backup is restored.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)

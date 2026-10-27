@@ -482,7 +482,7 @@ struct RemoveTweaksView: View {
                     await MainActor.run {
                         running = false
                         record = AppliedTweaksStore.load()
-                        outcome = "Icon removal restore succeeded. Restart your iPhone and verify the bookmarks are gone and do not come back — folder deletion on the device is NOT device-proven yet."
+                        outcome = NSLocalizedString("Icon removal restore succeeded. Restart your iPhone and verify the bookmarks are gone and do not come back — folder deletion on the device is NOT device-proven yet.", comment: "")
                     }
                     return
                 }
@@ -509,14 +509,14 @@ struct RemoveTweaksView: View {
                         featureIDs: fullyRemoved, statusBar: target.includeStatusBar)
                     for id in fullyRemoved { selection.set(id, false) }
                     record = AppliedTweaksStore.load()
-                    outcome = "Removed. Restart your iPhone so the change takes effect."
+                    outcome = NSLocalizedString("Removed. Restart your iPhone so the change takes effect.", comment: "")
                 }
             } catch {
                 let message = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
                 await MainActor.run {
                     running = false
                     failed = true
-                    outcome = cancelling ? "Remove cancelled — re-run to complete it." : message
+                    outcome = cancelling ? NSLocalizedString("Remove cancelled — re-run to complete it.", comment: "") : message
                 }
             }
         }

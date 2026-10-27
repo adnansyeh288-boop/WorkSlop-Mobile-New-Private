@@ -26560,6 +26560,726 @@
           }
         }
       }
+    },
+    "Passcode theme applied to %@. Lock your iPhone to see it.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passcode theme applied to %@. Lock your iPhone to see it."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tema passcode diterapkan ke %@. Kunci iPhone untuk melihatnya."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chủ đề mật mã đã được áp dụng cho %@. Khóa iPhone để xem."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "密码主题已应用到 %@。锁定 iPhone 即可查看。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тема пароля применена к %@. Заблокируйте iPhone, чтобы увидеть результат."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "パスコードテーマを %@ に適用しました。確認するには iPhone をロックしてください。"
+          }
+        }
+      }
+    },
+    "Import a pairing file first — the pairing controls are on Home.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import a pairing file first — the pairing controls are on Home."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impor file pairing dulu — kontrol pairing ada di Home."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hãy nhập tệp ghép nối trước — các điều khiển ghép nối nằm trên màn hình chính."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请先导入配对文件——配对控件在主屏幕上。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сначала импортируйте файл сопряжения — элементы управления сопряжением находятся на главном экране."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "まずペアリングファイルをインポートしてください——ペアリング操作はホーム画面にあります。"
+          }
+        }
+      }
+    },
+    "Connect the VPN tunnel first — the tunnel status is on Home.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect the VPN tunnel first — the tunnel status is on Home."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hubungkan tunnel VPN dulu — status tunnel ada di Home."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hãy kết nối đường hầm VPN trước — trạng thái đường hầm nằm trên màn hình chính."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请先连接 VPN 隧道——隧道状态在主屏幕上。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сначала подключите VPN-туннель — его состояние показано на главном экране."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "まずVPNトンネルに接続してください——トンネル状態はホーム画面にあります。"
+          }
+        }
+      }
+    },
+    "Status Bar tweaks on iOS 27 can only be applied with iOS 27 Partial Restore — switch the method above to iOS 27 Partial Restore.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status Bar tweaks on iOS 27 can only be applied with iOS 27 Partial Restore — switch the method above to iOS 27 Partial Restore."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tweak Status Bar di iOS 27 hanya bisa di-apply dengan iOS 27 Partial Restore — ubah metode di atas ke iOS 27 Partial Restore."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Các tinh chỉnh Status Bar trên iOS 27 chỉ có thể áp dụng bằng iOS 27 Partial Restore — hãy chuyển phương pháp ở trên sang iOS 27 Partial Restore."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27 上的状态栏微调只能通过 iOS 27 Partial Restore 应用——请将上方的方法切换为 iOS 27 Partial Restore。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Твики строки состояния на iOS 27 можно применить только через iOS 27 Partial Restore — переключите метод выше на iOS 27 Partial Restore."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27 のステータスバーの微調整は iOS 27 Partial Restore でのみ適用できます——上の方法を iOS 27 Partial Restore に切り替えてください。"
+          }
+        }
+      }
+    },
+    "Could not read this device's iOS version — reconnect the tunnel and try again.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not read this device's iOS version — reconnect the tunnel and try again."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak bisa membaca versi iOS perangkat ini — sambungkan ulang tunnel dan coba lagi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể đọc phiên bản iOS của thiết bị này — hãy kết nối lại đường hầm và thử lại."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法读取此设备的 iOS 版本——请重新连接隧道并重试。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось прочитать версию iOS этого устройства — переподключите туннель и попробуйте снова."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このデバイスの iOS バージョンを読み取れませんでした——トンネルを再接続して再試行してください。"
+          }
+        }
+      }
+    },
+    "This method needs iOS 27 — this device reports iOS %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This method needs iOS 27 — this device reports iOS %@."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metode ini butuh iOS 27 — perangkat ini melaporkan iOS %@."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phương pháp này cần iOS 27 — thiết bị này báo cáo iOS %@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此方法需要 iOS 27——此设备报告为 iOS %@。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Этому методу требуется iOS 27 — устройство сообщает iOS %@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この方法には iOS 27 が必要です——このデバイスは iOS %@ を報告しています。"
+          }
+        }
+      }
+    },
+    "PosterBoard does not run through iOS 27 Partial Restore — use the PosterBoard page's own Apply for PosterBoard.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PosterBoard does not run through iOS 27 Partial Restore — use the PosterBoard page's own Apply for PosterBoard."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PosterBoard tidak berjalan lewat iOS 27 Partial Restore — pakai Apply di halaman PosterBoard sendiri untuk PosterBoard."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PosterBoard không chạy qua iOS 27 Partial Restore — hãy dùng nút Apply trên trang PosterBoard cho PosterBoard."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PosterBoard 不通过 iOS 27 Partial Restore 运行——请使用 PosterBoard 页面自己的 Apply 来应用 PosterBoard。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PosterBoard не работает через iOS 27 Partial Restore — используйте собственный Apply на странице PosterBoard для PosterBoard."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PosterBoard は iOS 27 Partial Restore 経由では実行されません——PosterBoard には PosterBoard ページ独自の Apply を使ってください。"
+          }
+        }
+      }
+    },
+    "Stage tweaks first — or use the PosterBoard page's own Apply for PosterBoard.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stage tweaks first — or use the PosterBoard page's own Apply for PosterBoard."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stage tweak dulu — atau pakai Apply di halaman PosterBoard sendiri untuk PosterBoard."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hãy chuẩn bị các tinh chỉnh trước — hoặc dùng nút Apply trên trang PosterBoard cho PosterBoard."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请先暂存微调——或使用 PosterBoard 页面自己的 Apply 来应用 PosterBoard。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сначала подготовьте твики — или используйте собственный Apply на странице PosterBoard для PosterBoard."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "まず微調整をステージしてください——または PosterBoard ページ独自の Apply を使ってください。"
+          }
+        }
+      }
+    },
+    "Stage tweaks first — pick tweaks, icon themes, or status bar overrides on Home, then come back here.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stage tweaks first — pick tweaks, icon themes, or status bar overrides on Home, then come back here."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stage tweak dulu — pilih tweak, tema ikon, atau override status bar di Home, lalu kembali ke sini."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hãy chuẩn bị các tinh chỉnh trước — chọn tinh chỉnh, chủ đề biểu tượng hoặc ghi đè thanh trạng thái trên màn hình chính, rồi quay lại đây."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请先暂存微调——在主屏幕上选择微调、图标主题或状态栏覆盖，然后回到这里。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сначала подготовьте твики — выберите твики, темы значков или переопределения строки состояния на главном экране, затем вернитесь сюда."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "まず微調整をステージしてください——ホーム画面で微調整、アイコンテーマ、またはステータスバーの上書きを選び、ここに戻ってください。"
+          }
+        }
+      }
+    },
+    "Getting backup…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Getting backup…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mengambil backup…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang lấy bản sao lưu…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在获取备份…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Получение резервной копии…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バックアップを取得中…"
+          }
+        }
+      }
+    },
+    "Backing up all data…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backing up all data…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mencadangkan semua data…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang sao lưu toàn bộ dữ liệu…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在备份全部数据…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Резервное копирование всех данных…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべてのデータをバックアップ中…"
+          }
+        }
+      }
+    },
+    "Restoring all data…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restoring all data…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memulihkan semua data…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang khôi phục toàn bộ dữ liệu…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在恢复全部数据…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Восстановление всех данных…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべてのデータを復元中…"
+          }
+        }
+      }
+    },
+    "Icon removal restore succeeded. Restart your iPhone and verify the bookmarks are gone and do not come back — folder deletion on the device is NOT device-proven yet.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Icon removal restore succeeded. Restart your iPhone and verify the bookmarks are gone and do not come back — folder deletion on the device is NOT device-proven yet."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Penghapusan ikon berhasil. Restart iPhone dan pastikan bookmark hilang dan tidak kembali — penghapusan folder di perangkat BELUM device-proven."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã xóa biểu tượng thành công. Khởi động lại iPhone và xác minh các bookmark đã biến mất và không quay lại — việc xóa thư mục trên thiết bị CHƯA được device-proven."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "图标移除成功。请重启 iPhone 并确认书签已消失且不再出现——设备上的文件夹删除尚未经过 device-proven。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удаление значков выполнено. Перезагрузите iPhone и убедитесь, что закладки исчезли и не возвращаются — удаление папок на устройстве пока НЕ device-proven."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アイコンの削除に成功しました。iPhone を再起動し、ブックマークが消えて戻ってこないことを確認してください——デバイス上のフォルダ削除はまだ device-proven ではありません。"
+          }
+        }
+      }
+    },
+    "Removed. Restart your iPhone so the change takes effect.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removed. Restart your iPhone so the change takes effect."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dihapus. Restart iPhone agar perubahan berlaku."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã xóa. Khởi động lại iPhone để thay đổi có hiệu lực."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已移除。请重启 iPhone 以使更改生效。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удалено. Перезагрузите iPhone, чтобы изменения вступили в силу."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "削除しました。変更を反映するには iPhone を再起動してください。"
+          }
+        }
+      }
+    },
+    "Remove cancelled — re-run to complete it.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove cancelled — re-run to complete it."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Penghapusan dibatalkan — jalankan lagi untuk menyelesaikannya."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã hủy việc xóa — hãy chạy lại để hoàn tất."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除已取消——请重新运行以完成。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удаление отменено — запустите повторно, чтобы завершить."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "削除はキャンセルされました——完了するには再実行してください。"
+          }
+        }
+      }
+    },
+    "Could not determine the device iOS version, so AirCard features are blocked rather than attempted blindly. Refresh the device status and try again.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not determine the device iOS version, so AirCard features are blocked rather than attempted blindly. Refresh the device status and try again."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak bisa menentukan versi iOS perangkat, jadi fitur AirCard diblokir daripada dicoba tanpa kepastian. Perbarui status perangkat dan coba lagi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể xác định phiên bản iOS của thiết bị, vì vậy các tính năng AirCard bị chặn thay vì thử một cách mù quáng. Hãy làm mới trạng thái thiết bị và thử lại."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法确定设备 iOS 版本，因此 AirCard 功能被阻止，而不是盲目尝试。请刷新设备状态并重试。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось определить версию iOS устройства, поэтому функции AirCard заблокированы, а не запускаются вслепую. Обновите состояние устройства и попробуйте снова."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "デバイスの iOS バージョンを特定できないため、AirCard 機能は盲目的に試すのではなくブロックされます。デバイス状態を更新して再試行してください。"
+          }
+        }
+      }
+    },
+    "Could not parse the device iOS version (%@), so AirCard features are blocked rather than attempted blindly.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not parse the device iOS version (%@), so AirCard features are blocked rather than attempted blindly."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak bisa mengurai versi iOS perangkat (%@), jadi fitur AirCard diblokir daripada dicoba tanpa kepastian."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể phân tích phiên bản iOS của thiết bị (%@), vì vậy các tính năng AirCard bị chặn thay vì thử một cách mù quáng."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法解析设备 iOS 版本（%@），因此 AirCard 功能被阻止，而不是盲目尝试。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось разобрать версию iOS устройства (%@), поэтому функции AirCard заблокированы, а не запускаются вслепую."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "デバイスの iOS バージョン（%@）を解析できないため、AirCard 機能は盲目的に試すのではなくブロックされます。"
+          }
+        }
+      }
+    },
+    "iOS %@ is past the AirTraffic patch boundary (27.2 beta 3+). Apple closed the exploit these features write through, so Wallet skins and passcode themes cannot be applied on this version.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS %@ is past the AirTraffic patch boundary (27.2 beta 3+). Apple closed the exploit these features write through, so Wallet skins and passcode themes cannot be applied on this version."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS %@ sudah melewati batas patch AirTraffic (27.2 beta 3+). Apple menutup celah yang dipakai fitur ini untuk menulis, jadi skin Wallet dan tema passcode tidak bisa diterapkan di versi ini."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS %@ đã vượt qua ranh giới bản vá AirTraffic (27.2 beta 3+). Apple đã đóng lỗ hổng mà các tính năng này ghi qua, vì vậy giao diện Wallet và chủ đề mật mã không thể áp dụng trên phiên bản này."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS %@ 已超过 AirTraffic 补丁边界（27.2 beta 3+）。Apple 已关闭这些功能写入所利用的漏洞，因此钱包皮肤和密码主题无法在此版本上应用。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS %@ находится за границей исправления AirTraffic (27.2 beta 3+). Apple закрыла уязвимость, через которую эти функции записывают данные, поэтому скины Wallet и темы пароля нельзя применить на этой версии."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS %@ は AirTraffic パッチ境界（27.2 beta 3+）を超えています。Apple はこれらの機能が書き込みに利用していた脆弱性を閉じたため、Wallet スキンとパスコードテーマはこのバージョンでは適用できません。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

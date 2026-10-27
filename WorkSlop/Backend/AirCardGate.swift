@@ -56,17 +56,13 @@ enum AirCardGate {
     /// The reason the AirCard pages must refuse, or nil when allowed.
     static func blockedReason(deviceVersion: String) -> String? {
         if deviceVersion.isEmpty {
-            return "Could not determine the device iOS version, so AirCard features are "
-                + "blocked rather than attempted blindly. Refresh the device status and try again."
+            return NSLocalizedString("Could not determine the device iOS version, so AirCard features are blocked rather than attempted blindly. Refresh the device status and try again.", comment: "")
         }
         guard TweakVersion.compare(deviceVersion, patchedFloor) != nil else {
-            return "Could not parse the device iOS version (\(deviceVersion)), so AirCard "
-                + "features are blocked rather than attempted blindly."
+            return String(format: NSLocalizedString("Could not parse the device iOS version (%@), so AirCard features are blocked rather than attempted blindly.", comment: ""), deviceVersion)
         }
         if isPatched(deviceVersion: deviceVersion) {
-            return "iOS \(deviceVersion) is past the AirTraffic patch boundary (27.2 beta 3+). "
-                + "Apple closed the exploit these features write through, so Wallet skins and "
-                + "passcode themes cannot be applied on this version."
+            return String(format: NSLocalizedString("iOS %@ is past the AirTraffic patch boundary (27.2 beta 3+). Apple closed the exploit these features write through, so Wallet skins and passcode themes cannot be applied on this version.", comment: ""), deviceVersion)
         }
         return nil
     }

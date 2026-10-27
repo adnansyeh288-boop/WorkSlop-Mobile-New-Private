@@ -454,7 +454,9 @@ struct ApplyView: View {
     /// Why the run button is disabled, in plain terms, shown under
     /// the button so a first-time user is never left guessing.
     /// Mirrors `canStart` exactly — display only.
-    private var blockerText: String? {
+    /// Job 4 fase 3E-fix2: LocalizedStringKey (was String) so the
+    /// blocker lines go through xcstrings lookup.
+    private var blockerText: LocalizedStringKey? {
         guard !canStart, !running else { return nil }
         if !status.unlocked {
             if !status.pairingImported {
@@ -487,7 +489,9 @@ struct ApplyView: View {
         }
     }
 
-    private var runButtonTitle: String {
+    /// Job 4 fase 3E-fix2: LocalizedStringKey (was String) so the
+    /// run button title goes through xcstrings lookup.
+    private var runButtonTitle: LocalizedStringKey {
         if running {
             if method == .getBackupFile { return "Getting backup…" }
             if method == .allDataBackup { return "Backing up all data…" }
