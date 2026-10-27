@@ -35,7 +35,7 @@ struct AllTweaksView: View {
                     } label: {
                         HStack {
                             Label {
-                                Text(group.id)
+                                Text(LocalizedStringKey(group.id))
                             } icon: {
                                 RowIcon(name: group.icon)
                             }

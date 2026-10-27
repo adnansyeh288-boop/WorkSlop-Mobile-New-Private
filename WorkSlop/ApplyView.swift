@@ -148,7 +148,7 @@ struct ApplyView: View {
                                      : "off — not delivered")
                 }
                 preflightRow("Build support", ok: BuildSupport.current != .unsupported,
-                             detail: BuildSupport.current.displayText)
+                             detail: LocalizedStringKey(BuildSupport.current.displayText))
                 preflightRow("Pairing file imported", ok: status.pairingImported, detail: nil)
                 preflightRow("VPN tunnel detected", ok: status.vpnDetected, detail: nil)
                 Text("⚠️ Find My iPhone must be OFF before applying. With it on, the device refuses the restore (error 211) after the backup has already run. Turn it off in Settings → your name → Find My → Find My iPhone.")
@@ -700,7 +700,11 @@ struct ApplyView: View {
         return "This device runs iOS \(major): partial (sparse) restore, no wipe."
     }
 
-    private func preflightRow(_ title: String, ok: Bool, detail: String?) -> some View {
+    /// Job 4 fase 3E-fix: title/detail are LocalizedStringKey (were
+    /// String), so preflight rows go through xcstrings lookup.
+    /// Numeric details are interpolated keys that fall back to
+    /// themselves; BuildSupport display values are existing keys.
+    private func preflightRow(_ title: LocalizedStringKey, ok: Bool, detail: LocalizedStringKey?) -> some View {
         HStack {
             Label(title, systemImage: ok ? "checkmark.circle" : "xmark.circle")
                 .foregroundStyle(ok ? Color.green : Color.red)

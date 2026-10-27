@@ -420,7 +420,7 @@ struct IconBeforeAfterCarousel: View {
             Image(name)
                 .resizable()
                 .scaledToFill()
-            Text(label)
+            Text(LocalizedStringKey(label))
                 .font(.caption.weight(.bold))
                 .foregroundStyle(.white)
                 .padding(.horizontal, 10)

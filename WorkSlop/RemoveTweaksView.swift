@@ -242,7 +242,7 @@ struct RemoveTweaksView: View {
     private func fileGroupSection(_ group: (location: TweakFileLocation, featureIDs: [String])) -> some View {
         Section {
             ForEach(group.featureIDs, id: \.self) { id in
-                Text(FeatureCatalog.feature(id: id)?.title ?? id)
+                Text(LocalizedStringKey(FeatureCatalog.feature(id: id)?.title ?? id))
             }
             Button(role: .destructive) {
                 confirmTarget = RemoveTarget(

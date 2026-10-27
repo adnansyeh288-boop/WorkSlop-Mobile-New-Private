@@ -323,8 +323,7 @@ struct WalletCardView: View {
                 }
                 await MainActor.run {
                     for line in cacheLines { log.append(line) }
-                    note = String(format: NSLocalizedString("Skin flashed to %@. Force-close Wallet to see it. ", comment: ""), card.title)
-                        + "Cache invalidation is best-effort — see the log."
+                    note = String(format: NSLocalizedString("Skin flashed to %@. Force-close Wallet to see it. Cache invalidation is best-effort — see the log.", comment: ""), card.title)
                     flashing = false
                 }
             } catch {

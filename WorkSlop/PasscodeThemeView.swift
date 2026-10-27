@@ -260,7 +260,7 @@ struct PasscodeThemeView: View {
             switch result {
             case .success(let url):
                 guard url.pathExtension.lowercased() == "passthm" else {
-                    note = "Nothing imported — this table takes .passthm only."
+                    note = NSLocalizedString("Nothing imported — this table takes .passthm only.", comment: "")
                     return
                 }
                 // Copy FIRST, extract SECOND. The old code started the
@@ -295,7 +295,7 @@ struct PasscodeThemeView: View {
                             loadedKeys = keys
                             loadedName = (displayName as NSString).deletingPathExtension
                             creatorKeys = [:]
-                            note = "Loaded \(displayName): \(keys.count) key(s)."
+                            note = String(format: NSLocalizedString("Loaded %@: %lld key(s).", comment: ""), displayName, keys.count)
                             log.append("passcode: imported \(displayName) → \(keys.count) key(s).")
                         }
                     } catch {
@@ -305,7 +305,7 @@ struct PasscodeThemeView: View {
                     }
                 }
             case .failure:
-                note = "Import cancelled."
+                note = NSLocalizedString("Import cancelled.", comment: "")
             }
         }
         .onChange(of: posterItem) { _, item in
@@ -334,7 +334,7 @@ struct PasscodeThemeView: View {
             if let exportURL {
                 DocumentExportPicker(url: exportURL) { _ in
                     exporting = false
-                    note = "Theme exported."
+                    note = NSLocalizedString("Theme exported.", comment: "")
                 } onCancelled: {
                     exporting = false
                 }
@@ -366,7 +366,7 @@ struct PasscodeThemeView: View {
                     Task { @MainActor in log.append(line) }
                 }
                 await MainActor.run {
-                    note = "Passcode theme applied to \(version.title). Lock your iPhone to see it."
+                    note = String(format: NSLocalizedString("Passcode theme applied to %@. Lock your iPhone to see it.", comment: ""), version.title)
                     log.append("passcode: theme applied (\(keys.count) key(s)).")
                     flashing = false
                 }

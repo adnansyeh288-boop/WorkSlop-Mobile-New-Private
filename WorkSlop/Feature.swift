@@ -152,7 +152,10 @@ enum ActivationGate {
     static var tunnelReady: Bool { probe().tunnel }
     static var unlocked: Bool { let s = probe(); return s.pairing && s.tunnel }
 
-    static var message: String {
+    /// Job 4 fase 3E-fix: LocalizedStringKey (was String) so the
+    /// lock banner goes through xcstrings lookup; the LocalDevVPN
+    /// token stays verbatim inside each translated sentence.
+    static var message: LocalizedStringKey {
         if !pairingReady && !tunnelReady {
             return "Locked: import the pairing file and start your VPN tunnel first."
         }
