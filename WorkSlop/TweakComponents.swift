@@ -36,7 +36,9 @@ struct FeatureToggleRow: View {
     /// Honesty caption shown under the subtitle, used ONLY by the
     /// iOS 27 Liquid Glass menu. Nil everywhere else, where the row
     /// renders exactly as before.
-    var proofNote: String? = nil
+    // Job 4 fase 3E: LocalizedStringKey (was String) — the key already
+    // existed, but Text(String) never looked it up.
+    var proofNote: LocalizedStringKey? = nil
     @EnvironmentObject private var selection: SelectionStore
     @EnvironmentObject private var status: StatusStore
     @State private var showInfo = false

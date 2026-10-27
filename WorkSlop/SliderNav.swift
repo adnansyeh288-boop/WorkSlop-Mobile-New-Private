@@ -131,7 +131,7 @@ struct SliderBar: View {
                             HStack(spacing: 4) {
                                 Image(systemName: page.icon)
                                     .font(.footnote.weight(.semibold))
-                                Text(page.title)
+                                Text(LocalizedStringKey(page.title))
                                     .font(.footnote.weight(.semibold))
                                     .lineLimit(1)
                                     .minimumScaleFactor(0.8)
@@ -262,7 +262,7 @@ struct PageHeader: View {
 
     var body: some View {
         ZStack {
-            Text(title)
+            Text(LocalizedStringKey(title))
                 .font(.title3.weight(.bold))
             HStack {
                 Button(action: onBack) {

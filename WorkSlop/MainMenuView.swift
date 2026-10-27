@@ -90,8 +90,8 @@ struct MainMenuView: View {
             allowedContentTypes: PairingRecord.types + [.propertyList, .data]
         ) { result in
             switch result {
-            case .success(let url): flashNote(importPairing(from: url) ?? "Pairing file saved.")
-            case .failure: flashNote("Import cancelled.")
+            case .success(let url): flashNote(importPairing(from: url) ?? NSLocalizedString("Pairing file saved.", comment: ""))
+            case .failure: flashNote(NSLocalizedString("Import cancelled.", comment: ""))
             }
         }
         .sheet(isPresented: $showTunnelInfo) { TunnelInfoView() }
@@ -311,7 +311,10 @@ struct MainMenuView: View {
         }
     }
 
-    private var statusWord: String {
+    // Job 4 fase 3E: LocalizedStringKey (was String) so the status
+    // values go through xcstrings lookup; Text(String) never did.
+    // The "Status : " label itself stays as-is (fase 2 decision).
+    private var statusWord: LocalizedStringKey {
         switch BuildSupport.current {
         case .supported: return "Supported"
         case .partial: return "Potential Supported"
@@ -370,7 +373,7 @@ struct MainMenuView: View {
                     Button("Delete", role: .destructive) {
                         PairingStore.delete()
                         status.pairingChanged()
-                        flashNote("Pairing file deleted from the app container.")
+                        flashNote(NSLocalizedString("Pairing file deleted from the app container.", comment: ""))
                     }
                 }
             }
@@ -531,7 +534,7 @@ struct MainMenuView: View {
             _ = try PairingRecord.adoptFromDisk()
             status.pairingChanged()
             BackendBootstrap.start()
-            flashNote("Pairing file generated on this iPhone and saved.")
+            flashNote(NSLocalizedString("Pairing file generated on this iPhone and saved.", comment: ""))
         } catch {
             flashNote(error.localizedDescription)
         }
@@ -553,7 +556,10 @@ struct MainMenuView: View {
         .accessibilityIdentifier("apply-button")
     }
 
-    private var applyLabel: String {
+    // Job 4 fase 3E: LocalizedStringKey (was String) so the apply
+    // button label goes through xcstrings lookup; Text(String) never
+    // did, even for the three static branches that already had keys.
+    private var applyLabel: LocalizedStringKey {
         // The REAL deliverable count: every spec of every staged
         // feature (one daemon-group toggle can be dozens of tweaks),
         // plus icon themes and the status bar overrides when active —

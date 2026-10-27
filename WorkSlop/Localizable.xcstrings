@@ -24200,6 +24200,1886 @@
           }
         }
       }
+    },
+    "Normal Method": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normal Method"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metode Normal"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phương pháp Normal"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "普通方法"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обычный метод"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通常の方法"
+          }
+        }
+      }
+    },
+    "Get Backup File": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get Backup File"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ambil File Backup"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lấy Tệp Sao lưu"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "获取备份文件"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Получить файл резервной копии"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バックアップファイルを取得"
+          }
+        }
+      }
+    },
+    "All Data Backup": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All Data Backup"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup Semua Data"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sao lưu Tất cả Dữ liệu"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部数据备份"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Резервная копия всех данных"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全データバックアップ"
+          }
+        }
+      }
+    },
+    "Restore All Data": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore All Data"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulihkan Semua Data"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khôi phục Tất cả Dữ liệu"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢复全部数据"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Восстановить все данные"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全データを復元"
+          }
+        }
+      }
+    },
+    "Apply (%lld staged)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apply (%lld staged)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apply (%lld disiapkan)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Áp dụng (%lld đã chuẩn bị)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "应用（%lld 个已暂存）"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Применить (%lld подготовлено)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "適用（%lld 件ステージ済み）"
+          }
+        }
+      }
+    },
+    "Takes a protective backup on this phone first, then restores it with your tweaks. iOS only allows the backup when free space is larger than the backup's computed size — if it stops over space, free real space (empty Recently Deleted, restart) and try again.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Takes a protective backup on this phone first, then restores it with your tweaks. iOS only allows the backup when free space is larger than the backup's computed size — if it stops over space, free real space (empty Recently Deleted, restart) and try again."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ambil backup pelindung di iPhone ini dulu, lalu pulihkan bersama tweak kamu. iOS hanya mengizinkan backup kalau ruang kosong lebih besar dari ukuran backup yang dihitung — kalau berhenti karena ruang, kosongkan ruang sungguhan (kosongkan Recently Deleted, restart) lalu coba lagi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trước tiên, tạo một bản sao lưu bảo vệ trên iPhone này, rồi khôi phục nó cùng với các tweak của bạn. iOS chỉ cho phép sao lưu khi dung lượng trống lớn hơn kích thước sao lưu đã tính — nếu dừng vì hết chỗ, hãy giải phóng dung lượng thật (dọn Recently Deleted, khởi động lại) rồi thử lại."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "先在这部 iPhone 上做一份保护性备份，然后连同你的 tweak 一起恢复。只有当可用空间大于计算出的备份大小时，iOS 才允许备份——如果因空间不足而停止，请释放真实空间（清空 Recently Deleted，重启）后再试。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сначала создаётся защитная резервная копия на этом iPhone, затем она восстанавливается вместе с вашими твиками. iOS разрешает резервное копирование, только если свободного места больше вычисленного размера копии — если процесс остановился из-за места, освободите реальное место (очистите Recently Deleted, перезагрузите устройство) и попробуйте снова."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "まずこの iPhone で保護バックアップを作成し、それを tweak と一緒に復元します。iOS は、空き容量が計算上のバックアップサイズより大きい場合にのみバックアップを許可します。容量不足で止まった場合は、実際の空き容量を確保して（Recently Deleted を空にして再起動して）から再試行してください。"
+          }
+        }
+      }
+    },
+    "RISKY — iOS 27 Partial Restore builds a legacy partial backup from nothing and restores it WITHOUT pulling a protective backup first. Photos/videos can be lost, and the iPhone can bootloop or brick. Back up the device fully before using this. This method is a diagnostic switch, not a fix, and is expected to fail at the restore step on a real iOS 27 device. It can sign you out of iCloud, and can delete files in your apps and Files. If you lose data, import your All Data Backup zip in Restore All Data to get it back — only what was in that backup will come back.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RISKY — iOS 27 Partial Restore builds a legacy partial backup from nothing and restores it WITHOUT pulling a protective backup first. Photos/videos can be lost, and the iPhone can bootloop or brick. Back up the device fully before using this. This method is a diagnostic switch, not a fix, and is expected to fail at the restore step on a real iOS 27 device. It can sign you out of iCloud, and can delete files in your apps and Files. If you lose data, import your All Data Backup zip in Restore All Data to get it back — only what was in that backup will come back."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BERISIKO — iOS 27 Partial Restore membuat backup parsial lawas dari nol dan memulihkannya TANPA mengambil backup pelindung dulu. Foto/video bisa hilang, dan iPhone bisa bootloop atau brick. Backup perangkat sepenuhnya sebelum memakai ini. Metode ini sakelar diagnostik, bukan perbaikan, dan diperkirakan gagal di langkah restore pada perangkat iOS 27 sungguhan. Ini bisa mengeluarkan kamu dari iCloud, dan bisa menghapus file di app dan Files kamu. Kalau kamu kehilangan data, impor zip All Data Backup di Restore All Data untuk mengembalikannya — hanya yang ada di backup itu yang akan kembali."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RỦI RO — iOS 27 Partial Restore tạo một bản sao lưu từng phần cũ từ con số không và khôi phục nó mà KHÔNG tạo bản sao lưu bảo vệ trước. Ảnh/video có thể bị mất, và iPhone có thể bị bootloop hoặc brick. Hãy sao lưu đầy đủ thiết bị trước khi dùng. Phương pháp này là một công tắc chẩn đoán, không phải bản sửa, và dự kiến sẽ thất bại ở bước khôi phục trên thiết bị iOS 27 thật. Nó có thể đăng xuất bạn khỏi iCloud, và có thể xóa tệp trong các ứng dụng và Files của bạn. Nếu bạn mất dữ liệu, hãy nhập tệp zip All Data Backup trong Restore All Data để lấy lại — chỉ những gì có trong bản sao lưu đó mới quay lại."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有风险——iOS 27 Partial Restore 会凭空构建一份旧式部分备份，并在不先做保护性备份的情况下恢复它。照片/视频可能会丢失，iPhone 可能会 bootloop 或变砖。使用前请完整备份设备。此方法是一个诊断开关，不是修复手段，在真实 iOS 27 设备上预计会在恢复步骤失败。它可能会将你登出 iCloud，并删除你的应用和 Files 中的文件。如果你丢失了数据，请在 Restore All Data 中导入你的 All Data Backup zip 来找回——只有备份中有的内容才会回来。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "РИСКОВАННО — iOS 27 Partial Restore создаёт устаревшую частичную резервную копию с нуля и восстанавливает её БЕЗ предварительного создания защитной копии. Фото/видео могут быть потеряны, а iPhone может попасть в bootloop или превратиться в «кирпич». Полностью создайте резервную копию устройства перед использованием. Этот метод — диагностический переключатель, а не исправление, и ожидается, что он завершится ошибкой на шаге восстановления на реальном устройстве iOS 27. Он может выйти из iCloud и удалить файлы в ваших приложениях и в Files. Если вы потеряете данные, импортируйте zip-файл All Data Backup в Restore All Data, чтобы вернуть их — вернётся только то, что было в этой копии."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "リスクあり——iOS 27 Partial Restore は、保護バックアップを先に取得せずに、旧式の部分バックアップをゼロから構築して復元します。写真/ビデオが失われたり、iPhone が bootloop や brick になったりする可能性があります。使用前にデバイスを完全にバックアップしてください。この方法は修正ではなく診断用のスイッチであり、実際の iOS 27 デバイスでは復元ステップで失敗することが予想されます。iCloud からサインアウトされたり、アプリや Files 内のファイルが削除されたりする可能性があります。データを失った場合は、Restore All Data で All Data Backup の zip をインポートして取り戻してください——戻るのはそのバックアップに含まれていたものだけです。"
+          }
+        }
+      }
+    },
+    "Copies a backup package onto this phone as a safety copy you keep outside any restore. It changes nothing on the phone, but it needs free space while it runs and the package stays in WorkSlop's storage until you delete it. After the pull, WorkSlop zips the package and offers it in Files, so you can keep a copy outside the app.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copies a backup package onto this phone as a safety copy you keep outside any restore. It changes nothing on the phone, but it needs free space while it runs and the package stays in WorkSlop's storage until you delete it. After the pull, WorkSlop zips the package and offers it in Files, so you can keep a copy outside the app."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menyalin paket backup ke iPhone ini sebagai salinan pengaman yang kamu simpan di luar restore apa pun. Ini tidak mengubah apa pun di iPhone, tapi butuh ruang kosong saat berjalan dan paketnya tetap di penyimpanan WorkSlop sampai kamu hapus. Setelah penarikan, WorkSlop men-zip paketnya dan menawarkannya di Files, jadi kamu bisa menyimpan salinan di luar app."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sao chép một gói sao lưu vào iPhone này làm bản sao an toàn mà bạn giữ ngoài mọi lần khôi phục. Nó không thay đổi gì trên iPhone, nhưng cần dung lượng trống khi chạy và gói sẽ ở trong bộ nhớ của WorkSlop cho đến khi bạn xóa. Sau khi lấy, WorkSlop nén gói thành zip và đưa ra trong Files, để bạn có thể giữ một bản sao ngoài ứng dụng."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将备份包复制到这部 iPhone 上，作为保存在任何恢复之外的安全副本。它不会改变 iPhone 上的任何内容，但运行时需要可用空间，并且该包会一直留在 WorkSlop 的存储中，直到你删除它。拉取完成后，WorkSlop 会将该包压缩为 zip 并在 Files 中提供，这样你可以在应用之外保留一份副本。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Копирует пакет резервной копии на этот iPhone как безопасную копию, которую вы храните вне любого восстановления. Он ничего не меняет на iPhone, но во время работы ему нужно свободное место, а пакет остаётся в хранилище WorkSlop, пока вы его не удалите. После скачивания WorkSlop архивирует пакет в zip и предлагает его в Files, чтобы вы могли хранить копию вне приложения."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バックアップパッケージをこの iPhone にコピーし、復元とは別に保管する安全コピーとします。iPhone 上の内容は一切変更されませんが、実行中は空き容量が必要で、パッケージは削除するまで WorkSlop のストレージに残ります。取得後、WorkSlop はパッケージを zip 化して Files で提供するため、アプリの外にコピーを保管できます。"
+          }
+        }
+      }
+    },
+    "Copies an UNFILTERED backup of this phone — including photos, videos and app data — as a safety copy you keep outside any restore. It changes nothing on the phone, but it can be tens of gigabytes, takes a long time. This can take minutes, even hours, because this is a full backup of your iPhone. iOS only allows the backup when free space is larger than the backup's computed size. It is UNENCRYPTED, so keychain data is skipped and Health data (encrypted-only) is excluded. After the pull, WorkSlop zips the package and offers it in Files. NOT device-proven yet.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copies an UNFILTERED backup of this phone — including photos, videos and app data — as a safety copy you keep outside any restore. It changes nothing on the phone, but it can be tens of gigabytes, takes a long time. This can take minutes, even hours, because this is a full backup of your iPhone. iOS only allows the backup when free space is larger than the backup's computed size. It is UNENCRYPTED, so keychain data is skipped and Health data (encrypted-only) is excluded. After the pull, WorkSlop zips the package and offers it in Files. NOT device-proven yet."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menyalin backup TANPA FILTER dari iPhone ini — termasuk foto, video, dan data app — sebagai salinan pengaman yang kamu simpan di luar restore apa pun. Ini tidak mengubah apa pun di iPhone, tapi bisa puluhan gigabyte dan memakan waktu lama. Ini bisa memakan waktu menit, bahkan jam, karena ini backup penuh iPhone kamu. iOS hanya mengizinkan backup kalau ruang kosong lebih besar dari ukuran backup yang dihitung. Ini TIDAK TERENKRIPSI, jadi data keychain dilewati dan data Health (hanya-terenkripsi) dikecualikan. Setelah penarikan, WorkSlop men-zip paketnya dan menawarkannya di Files. BELUM device-proven."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sao chép một bản sao lưu KHÔNG LỌC của iPhone này — bao gồm ảnh, video và dữ liệu ứng dụng — làm bản sao an toàn mà bạn giữ ngoài mọi lần khôi phục. Nó không thay đổi gì trên iPhone, nhưng có thể lên tới hàng chục gigabyte và mất nhiều thời gian. Việc này có thể mất vài phút, thậm chí vài giờ, vì đây là bản sao lưu đầy đủ của iPhone của bạn. iOS chỉ cho phép sao lưu khi dung lượng trống lớn hơn kích thước sao lưu đã tính. Nó KHÔNG ĐƯỢC MÃ HÓA, nên dữ liệu keychain bị bỏ qua và dữ liệu Health (chỉ-mã-hóa) bị loại trừ. Sau khi lấy, WorkSlop nén gói thành zip và đưa ra trong Files. CHƯA được device-proven."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "复制这部 iPhone 的一份不过滤备份——包括照片、视频和应用数据——作为保存在任何恢复之外的安全副本。它不会改变 iPhone 上的任何内容，但可能有几十 GB，需要很长时间。因为这是你 iPhone 的完整备份，所以可能需要几分钟甚至几小时。只有当可用空间大于计算出的备份大小时，iOS 才允许备份。它是未加密的，因此会跳过 keychain 数据，并排除 Health 数据（仅加密）。拉取完成后，WorkSlop 会将该包压缩为 zip 并在 Files 中提供。尚未经过 device-proven。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Копирует НЕОТФИЛЬТРОВАННУЮ резервную копию этого iPhone — включая фото, видео и данные приложений — как безопасную копию, которую вы храните вне любого восстановления. Он ничего не меняет на iPhone, но может занимать десятки гигабайт и выполняться долго. Это может занять минуты и даже часы, потому что это полная резервная копия вашего iPhone. iOS разрешает резервное копирование, только если свободного места больше вычисленного размера копии. Она НЕ ЗАШИФРОВАНА, поэтому данные keychain пропускаются, а данные Health (только зашифрованные) исключаются. После скачивания WorkSlop архивирует пакет в zip и предлагает его в Files. Пока НЕ device-proven."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この iPhone のフィルターなしバックアップ——写真、ビデオ、アプリデータを含む——を、復元とは別に保管する安全コピーとしてコピーします。iPhone 上の内容は一切変更されませんが、数十 GB になることもあり、時間がかかります。これは iPhone の完全バックアップのため、数分、場合によっては数時間かかることがあります。iOS は、空き容量が計算上のバックアップサイズより大きい場合にのみバックアップを許可します。暗号化されていないため、keychain データはスキップされ、Health データ（暗号化のみ）は除外されます。取得後、WorkSlop はパッケージを zip 化して Files で提供します。まだ device-proven ではありません。"
+          }
+        }
+      }
+    },
+    "Restores a zip made by All Data Backup, picked in Files. The zip is verified first (All Data marker, made from this iPhone, CameraRoll payloads present) — protective Get Backup File zips are rejected. Restoring REPLACES the Photos on this phone with the backup's Photos, and files created after the backup are NOT deleted (RemoveItemsNotRestored is sent as false). Find My must be OFF, the VPN tunnel must be up, and you must not interrupt the restore. NOT device-proven yet.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restores a zip made by All Data Backup, picked in Files. The zip is verified first (All Data marker, made from this iPhone, CameraRoll payloads present) — protective Get Backup File zips are rejected. Restoring REPLACES the Photos on this phone with the backup's Photos, and files created after the backup are NOT deleted (RemoveItemsNotRestored is sent as false). Find My must be OFF, the VPN tunnel must be up, and you must not interrupt the restore. NOT device-proven yet."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memulihkan zip yang dibuat All Data Backup, dipilih di Files. Zip diverifikasi dulu (marker All Data, dibuat dari iPhone ini, payload CameraRoll ada) — zip Get Backup File pelindung ditolak. Pemulihan MENGGANTI Foto di iPhone ini dengan Foto dari backup, dan file yang dibuat setelah backup TIDAK dihapus (RemoveItemsNotRestored dikirim sebagai false). Find My harus OFF, terowongan VPN harus aktif, dan kamu tidak boleh menghentikan pemulihan. BELUM device-proven."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khôi phục một tệp zip do All Data Backup tạo, được chọn trong Files. Tệp zip được xác minh trước (marker All Data, tạo từ iPhone này, có payload CameraRoll) — các tệp zip Get Backup File bảo vệ bị từ chối. Việc khôi phục sẽ THAY THẾ Ảnh trên iPhone này bằng Ảnh của bản sao lưu, và các tệp tạo sau bản sao lưu sẽ KHÔNG bị xóa (RemoveItemsNotRestored được gửi dưới dạng false). Find My phải TẮT, đường hầm VPN phải hoạt động, và bạn không được ngắt quá trình khôi phục. CHƯA được device-proven."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢复在 Files 中选取的、由 All Data Backup 生成的 zip。会先验证该 zip（All Data marker、由这部 iPhone 生成、包含 CameraRoll payload）——保护性的 Get Backup File zip 会被拒绝。恢复会用备份中的照片替换这部 iPhone 上的照片，而备份之后创建的文件不会被删除（RemoveItemsNotRestored 以 false 发送）。Find My 必须关闭，VPN 隧道必须畅通，且不得中断恢复。尚未经过 device-proven。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Восстанавливает zip-файл, созданный All Data Backup и выбранный в Files. Zip-файл сначала проверяется (маркер All Data, создан на этом iPhone, присутствуют полезные данные CameraRoll) — защитные zip-файлы Get Backup File отклоняются. Восстановление ЗАМЕНЯЕТ Фото на этом iPhone на Фото из резервной копии, а файлы, созданные после резервного копирования, НЕ удаляются (RemoveItemsNotRestored отправляется как false). Find My должен быть ВЫКЛЮЧЕН, VPN-туннель должен работать, и нельзя прерывать восстановление. Пока НЕ device-proven."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Files で選択した、All Data Backup が作成した zip を復元します。zip は先に検証されます（All Data marker、この iPhone で作成されたもの、CameraRoll payload が存在すること）——保護用の Get Backup File zip は拒否されます。復元すると、この iPhone 上の写真がバックアップの写真に置き換えられ、バックアップ後に作成されたファイルは削除されません（RemoveItemsNotRestored は false として送信されます）。Find My は OFF、VPN トンネルは有効で、復元を中断してはいけません。まだ device-proven ではありません。"
+          }
+        }
+      }
+    },
+    "Supported": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supported"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Didukung"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Được hỗ trợ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "受支持"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поддерживается"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サポート対象"
+          }
+        }
+      }
+    },
+    "Potential Supported": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Potential Supported"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berpotensi Didukung"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Có thể được hỗ trợ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可能受支持"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Потенциально поддерживается"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サポート対象の可能性あり"
+          }
+        }
+      }
+    },
+    "Not Supported!!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not Supported!!"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak Didukung!!"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không được hỗ trợ!!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不受支持！！"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не поддерживается!!"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サポート対象外！！"
+          }
+        }
+      }
+    },
+    "Requires %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Requires %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memerlukan %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yêu cầu %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要 %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Требуется %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ が必要"
+          }
+        }
+      }
+    },
+    "Not for this iOS": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not for this iOS"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bukan untuk iOS ini"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không dành cho iOS này"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不适用于此 iOS"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не для этой iOS"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この iOS には対応していません"
+          }
+        }
+      }
+    },
+    "Home": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beranda"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trang chủ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "主页"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Главная"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ホーム"
+          }
+        }
+      }
+    },
+    "Recommend": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recommend"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rekomendasi"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đề xuất"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "推荐"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Рекомендации"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "おすすめ"
+          }
+        }
+      }
+    },
+    "%lld imported .tendies file(s)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld imported .tendies file(s)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld file .tendies diimpor"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld tệp .tendies đã nhập"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已导入 %lld 个 .tendies 文件"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Импортировано файлов .tendies: %lld"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ".tendies ファイル %lld 件をインポート済み"
+          }
+        }
+      }
+    },
+    "Reset PosterBoard (all three areas)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset PosterBoard (all three areas)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset PosterBoard (ketiga area)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đặt lại PosterBoard (cả ba khu vực)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重置 PosterBoard（全部三个区域）"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сбросить PosterBoard (все три области)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PosterBoard をリセット（3 エリアすべて）"
+          }
+        }
+      }
+    },
+    "Nothing staged. Stage Tendies wallpapers and/or Reset PosterBoard above first.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing staged. Stage Tendies wallpapers and/or Reset PosterBoard above first."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak ada yang disiapkan. Siapkan wallpaper Tendies dan/atau Reset PosterBoard di atas dulu."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa có gì được chuẩn bị. Hãy chuẩn bị hình nền Tendies và/hoặc Đặt lại PosterBoard ở trên trước."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚未暂存任何内容。请先在上方暂存 Tendies 壁纸和/或重置 PosterBoard。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ничего не подготовлено. Сначала подготовьте обои Tendies и/или сброс PosterBoard выше."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "何もステージされていません。先に上記の Tendies 壁紙や PosterBoard のリセットをステージしてください。"
+          }
+        }
+      }
+    },
+    "Staged: %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Staged: %@."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disiapkan: %@."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã chuẩn bị: %@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已暂存：%@。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подготовлено: %@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ステージ済み：%@。"
+          }
+        }
+      }
+    },
+    "Imported %lld .tendies file(s). Stage the Tendies toggle, then use Apply PosterBoard above.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imported %lld .tendies file(s). Stage the Tendies toggle, then use Apply PosterBoard above."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld file .tendies diimpor. Aktifkan toggle Tendies, lalu pakai Apply PosterBoard di atas."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã nhập %lld tệp .tendies. Bật nút Tendies, rồi dùng Apply PosterBoard ở trên."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已导入 %lld 个 .tendies 文件。请打开 Tendies 开关，然后使用上方的 Apply PosterBoard。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Импортировано файлов .tendies: %lld. Включите переключатель Tendies, затем используйте Apply PosterBoard выше."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ".tendies ファイル %lld 件をインポートしました。Tendies トグルをオンにしてから、上記の Apply PosterBoard を使ってください。"
+          }
+        }
+      }
+    },
+    "Nothing imported - this table takes .tendies only.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing imported - this table takes .tendies only."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak ada yang diimpor - tabel ini hanya menerima .tendies."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không có gì được nhập - bảng này chỉ nhận .tendies."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未导入任何内容——此表仅接受 .tendies。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ничего не импортировано — эта таблица принимает только .tendies."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "何もインポートされませんでした——この表は .tendies のみ受け付けます。"
+          }
+        }
+      }
+    },
+    "Nothing staged to apply — stage Tendies wallpapers and/or Reset PosterBoard first.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing staged to apply — stage Tendies wallpapers and/or Reset PosterBoard first."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak ada yang disiapkan untuk diterapkan — siapkan wallpaper Tendies dan/atau Reset PosterBoard dulu."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không có gì được chuẩn bị để áp dụng — hãy chuẩn bị hình nền Tendies và/hoặc Đặt lại PosterBoard trước."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有可应用的暂存内容——请先暂存 Tendies 壁纸和/或重置 PosterBoard。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нечего применять — сначала подготовьте обои Tendies и/или сброс PosterBoard."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "適用するステージ内容がありません——先に Tendies 壁紙や PosterBoard のリセットをステージしてください。"
+          }
+        }
+      }
+    },
+    "PosterBoard areas cleared — reboot the device, then PosterBoard rebuilds from what remains.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PosterBoard areas cleared — reboot the device, then PosterBoard rebuilds from what remains."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Area PosterBoard dibersihkan — reboot perangkat, lalu PosterBoard membangun ulang dari yang tersisa."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Các khu vực PosterBoard đã được dọn — khởi động lại thiết bị, rồi PosterBoard sẽ xây dựng lại từ những gì còn lại."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PosterBoard 区域已清除——请重启设备，然后 PosterBoard 会根据剩余内容重建。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Области PosterBoard очищены — перезагрузите устройство, затем PosterBoard перестроится из того, что осталось."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PosterBoard エリアをクリアしました——デバイスを再起動すると、PosterBoard は残っている内容から再構築されます。"
+          }
+        }
+      }
+    },
+    "PosterBoard applied — reboot the device so the store picks the new wallpapers up.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PosterBoard applied — reboot the device so the store picks the new wallpapers up."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PosterBoard diterapkan — reboot perangkat agar store mengambil wallpaper baru."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PosterBoard đã được áp dụng — khởi động lại thiết bị để store nhận các hình nền mới."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PosterBoard 已应用——请重启设备，以便 store 采用新壁纸。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PosterBoard применён — перезагрузите устройство, чтобы хранилище подхватило новые обои."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PosterBoard を適用しました——store が新しい壁紙を取り込むよう、デバイスを再起動してください。"
+          }
+        }
+      }
+    },
+    "Reset takes precedence: the tendies in this run are not delivered — run Apply again with Reset unstaged to deliver them.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset takes precedence: the tendies in this run are not delivered — run Apply again with Reset unstaged to deliver them."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset didahulukan: tendies di run ini tidak dikirim — jalankan Apply lagi dengan Reset tidak disiapkan untuk mengirimnya."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đặt lại được ưu tiên: các tendies trong lần chạy này không được gửi — hãy chạy Apply lại với Đặt lại chưa được chuẩn bị để gửi chúng."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重置优先：本次运行中的 tendies 不会被传送——请在取消暂存重置后再次运行 Apply 来传送它们。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сброс имеет приоритет: tendies в этом запуске не доставляются — запустите Apply ещё раз, сняв подготовку сброса, чтобы доставить их."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "リセットが優先されます：今回の実行では tendies は配信されません——リセットのステージを外して Apply を再度実行すると配信されます。"
+          }
+        }
+      }
+    },
+    "Skipped unreadable .tendies file: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skipped unreadable .tendies file: %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File .tendies yang tidak bisa dibaca dilewati: %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã bỏ qua tệp .tendies không đọc được: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已跳过无法读取的 .tendies 文件：%@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пропущен нечитаемый файл .tendies: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "読み取れない .tendies ファイルをスキップしました：%@"
+          }
+        }
+      }
+    },
+    "Skipped .tendies file: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skipped .tendies file: %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File .tendies dilewati: %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã bỏ qua tệp .tendies: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已跳过 .tendies 文件：%@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пропущен файл .tendies: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ".tendies ファイルをスキップしました：%@"
+          }
+        }
+      }
+    },
+    "Freed %@ of media copies.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Freed %@ of media copies."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Membebaskan %@ salinan media."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã giải phóng %@ bản sao phương tiện."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已释放 %@ 的媒体副本。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Освобождено копий медиа: %@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メディアコピー %@ を解放しました。"
+          }
+        }
+      }
+    },
+    "Could not clear the media copies: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not clear the media copies: %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak bisa menghapus salinan media: %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể xóa các bản sao phương tiện: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法清除媒体副本：%@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось очистить копии медиа: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メディアコピーをクリアできませんでした：%@"
+          }
+        }
+      }
+    },
+    "Pairing file generated on this iPhone and saved.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pairing file generated on this iPhone and saved."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File pairing dibuat di iPhone ini dan disimpan."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tệp pairing đã được tạo trên iPhone này và đã lưu."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "配对文件已在此 iPhone 上生成并保存。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Файл сопряжения создан на этом iPhone и сохранён."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ペアリングファイルはこの iPhone で生成され、保存されました。"
+          }
+        }
+      }
+    },
+    "AirLift needs a pairing record and none is stored. Import one on the home page first.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirLift needs a pairing record and none is stored. Import one on the home page first."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirLift butuh rekaman pairing dan tidak ada yang tersimpan. Impor dulu di halaman utama."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirLift cần một bản ghi pairing và hiện không có bản ghi nào được lưu. Hãy nhập một bản ghi trên trang chủ trước."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirLift 需要一条配对记录，但目前没有存储任何记录。请先在主页导入一条。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirLift требуется запись сопряжения, но ни одна не сохранена. Сначала импортируйте одну на главной странице."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirLift にはペアリング記録が必要ですが、保存されているものがありません。まずホームページでインポートしてください。"
+          }
+        }
+      }
+    },
+    "AirCard is blocked on this iOS version.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirCard is blocked on this iOS version."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirCard diblokir di versi iOS ini."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirCard bị chặn trên phiên bản iOS này."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirCard 在此 iOS 版本上被阻止。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirCard заблокирован в этой версии iOS."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirCard はこの iOS バージョンではブロックされています。"
+          }
+        }
+      }
+    },
+    "Card scan failed: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Card scan failed: %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pemindaian kartu gagal: %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quét thẻ thất bại: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "卡片扫描失败：%@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сканирование карты не удалось: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カードのスキャンに失敗しました：%@"
+          }
+        }
+      }
+    },
+    "Could not prepare the skin from this photo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not prepare the skin from this photo."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak bisa menyiapkan skin dari foto ini."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể chuẩn bị skin từ ảnh này."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法从此照片准备皮肤。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось подготовить скин из этого фото."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この写真からスキンを準備できませんでした。"
+          }
+        }
+      }
+    },
+    "Skin saved for %@. Flash it to write it to the card.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skin saved for %@. Flash it to write it to the card."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skin disimpan untuk %@. Flash untuk menulisnya ke kartu."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skin đã lưu cho %@. Flash nó để ghi vào thẻ."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已为 %@ 保存皮肤。请刷写以将其写入卡片。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скин сохранён для %@. Прошейте его, чтобы записать на карту."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 用のスキンを保存しました。カードに書き込むにはフラッシュしてください。"
+          }
+        }
+      }
+    },
+    "No skin image saved for this card.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No skin image saved for this card."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak ada gambar skin yang disimpan untuk kartu ini."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không có hình ảnh skin nào được lưu cho thẻ này."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此卡片未保存任何皮肤图片。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для этой карты не сохранено изображение скина."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このカード用のスキン画像は保存されていません。"
+          }
+        }
+      }
+    },
+    "Skin flashed to %@. Force-close Wallet to see it. ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skin flashed to %@. Force-close Wallet to see it. "
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skin di-flash ke %@. Tutup paksa Wallet untuk melihatnya."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skin đã flash vào %@. Buộc đóng Wallet để xem nó."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "皮肤已刷写到 %@。请强制关闭 Wallet 以查看。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скин прошит на %@. Принудительно закройте Wallet, чтобы увидеть его."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スキンを %@ にフラッシュしました。確認するには Wallet を強制終了してください。"
+          }
+        }
+      }
+    },
+    "Flash failed: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flash failed: %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flash gagal: %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flash thất bại: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "刷写失败：%@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прошивка не удалась: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "フラッシュに失敗しました：%@"
+          }
+        }
+      }
+    },
+    "Sliced poster into %lld key(s) (poster grid 915×1148).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sliced poster into %lld key(s) (poster grid 915×1148)."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poster dipotong menjadi %lld kunci (grid poster 915×1148)."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poster đã được cắt thành %lld khóa (lưới poster 915×1148)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "海报已切分为 %lld 个键（海报网格 915×1148）。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Постер нарезан на ключей: %lld (сетка постера 915×1148)."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ポスターを %lld 個のキーに分割しました（ポスターグリッド 915×1148）。"
+          }
+        }
+      }
+    },
+    "Collections": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collections"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koleksi"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bộ sưu tập"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "精选集"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Коллекции"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コレクション"
+          }
+        }
+      }
+    },
+    "Suggested Photos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggested Photos"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foto yang Disarankan"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ảnh đề xuất"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "建议照片"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Предложенные фото"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "おすすめの写真"
+          }
+        }
+      }
+    },
+    "Gallery Cache": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gallery Cache"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cache Galeri"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bộ nhớ đệm Thư viện"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "图库缓存"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кэш галереи"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ギャラリーキャッシュ"
+          }
+        }
+      }
+    },
+    "Clears the Collections and MercuryPoster descriptor folders.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clears the Collections and MercuryPoster descriptor folders."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menghapus folder deskriptor Collections dan MercuryPoster."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xóa các thư mục mô tả Collections và MercuryPoster."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清除 Collections 和 MercuryPoster 描述符文件夹。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Очищает папки дескрипторов Collections и MercuryPoster."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collections と MercuryPoster の記述子フォルダをクリアします。"
+          }
+        }
+      }
+    },
+    "Clears the Photos poster provider's descriptor folder.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clears the Photos poster provider's descriptor folder."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menghapus folder deskriptor penyedia poster Photos."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xóa thư mục mô tả của nhà cung cấp poster Photos."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清除 Photos 海报提供方的描述符文件夹。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Очищает папку дескрипторов поставщика постеров Photos."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos ポスタープロバイダーの記述子フォルダをクリアします。"
+          }
+        }
+      }
+    },
+    "Clears the gallery cache.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clears the gallery cache."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menghapus cache galeri."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xóa bộ nhớ đệm thư viện."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清除图库缓存。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Очищает кэш галереи."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ギャラリーキャッシュをクリアします。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

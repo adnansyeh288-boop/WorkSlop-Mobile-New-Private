@@ -223,7 +223,7 @@ struct WalletCardView: View {
     private func startScanning() {
         guard blockedReason == nil else { return }
         guard FileManager.default.fileExists(atPath: AppPaths.pairingFile.path) else {
-            note = "AirLift needs a pairing record and none is stored. Import one on the home page first."
+            note = NSLocalizedString("AirLift needs a pairing record and none is stored. Import one on the home page first.", comment: "")
             return
         }
         scanning = true
@@ -236,7 +236,7 @@ struct WalletCardView: View {
                 guard AirCardGate.blockedReason(deviceVersion: version) == nil else {
                     await MainActor.run {
                         scanning = false
-                        note = "AirCard is blocked on this iOS version."
+                        note = NSLocalizedString("AirCard is blocked on this iOS version.", comment: "")
                     }
                     return
                 }
@@ -268,7 +268,7 @@ struct WalletCardView: View {
             } catch {
                 await MainActor.run {
                     scanning = false
-                    note = "Card scan failed: \(error.localizedDescription)"
+                    note = String(format: NSLocalizedString("Card scan failed: %@", comment: ""), error.localizedDescription)
                     log.append("wallet: scan failed: \(error.localizedDescription)")
                 }
             }
@@ -291,7 +291,7 @@ struct WalletCardView: View {
     private func assignSkin(image: UIImage, to card: WalletCardSkin.StoredCard) {
         guard let png = WalletCardSkin.prepareCardImage(from: image),
               let file = WalletCardSkin.saveSkin(png, for: card.id) else {
-            note = "Could not prepare the skin from this photo."
+            note = NSLocalizedString("Could not prepare the skin from this photo.", comment: "")
             return
         }
         if let idx = cards.firstIndex(where: { $0.id == card.id }) {
@@ -299,13 +299,13 @@ struct WalletCardView: View {
             WalletCardSkin.saveCards(cards)
         }
         pickedImage = nil
-        note = "Skin saved for \(card.title). Flash it to write it to the card."
+        note = String(format: NSLocalizedString("Skin saved for %@. Flash it to write it to the card.", comment: ""), card.title)
         log.append("wallet: skin staged for \(card.id) (\(png.count) bytes, 1536×969).")
     }
 
     private func flash(card: WalletCardSkin.StoredCard) {
         guard let image = WalletCardSkin.skinImage(for: card) else {
-            note = "No skin image saved for this card."
+            note = NSLocalizedString("No skin image saved for this card.", comment: "")
             return
         }
         flashing = true
@@ -323,13 +323,13 @@ struct WalletCardView: View {
                 }
                 await MainActor.run {
                     for line in cacheLines { log.append(line) }
-                    note = "Skin flashed to \(card.title). Force-close Wallet to see it. "
+                    note = String(format: NSLocalizedString("Skin flashed to %@. Force-close Wallet to see it. ", comment: ""), card.title)
                         + "Cache invalidation is best-effort — see the log."
                     flashing = false
                 }
             } catch {
                 await MainActor.run {
-                    note = "Flash failed: \(error.localizedDescription)"
+                    note = String(format: NSLocalizedString("Flash failed: %@", comment: ""), error.localizedDescription)
                     log.append("wallet: flash failed: \(error.localizedDescription)")
                     flashing = false
                 }

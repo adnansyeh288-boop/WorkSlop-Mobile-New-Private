@@ -44,10 +44,20 @@ enum Availability: Equatable {
         return false
     }
 
-    var chipText: String? {
+    // Job 4 fase 3E: LocalizedStringKey (was String). The two known
+    // reason shapes (Feature.swift:79 "Requires <window.label>" and
+    // BackendAdapter.swift:207 "Not for this iOS" / "Requires <bounds>")
+    // are mapped to templated keys; the window/bounds label itself
+    // stays verbatim as the %@ argument.
+    var chipText: LocalizedStringKey? {
         switch self {
         case .supported: return nil
-        case .unsupported(let reason): return reason
+        case .unsupported(let reason):
+            if reason == "Not for this iOS" { return "Not for this iOS" }
+            if let rest = reason.stripPrefix("Requires ") {
+                return "Requires \(String(rest))"
+            }
+            return LocalizedStringKey(reason)
         }
     }
 }

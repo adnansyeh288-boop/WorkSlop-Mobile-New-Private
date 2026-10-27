@@ -126,10 +126,10 @@ struct SettingsView: View {
     private func performClearMediaStore() {
         do {
             let freed = try FreeSpaceGuard.clearMediaStore()
-            lastFreedText = "Freed \(formatBytes(freed)) of media copies."
+            lastFreedText = String(format: NSLocalizedString("Freed %@ of media copies.", comment: ""), formatBytes(freed))
             clearErrorText = nil
         } catch {
-            clearErrorText = "Could not clear the media copies: \(error.localizedDescription)"
+            clearErrorText = String(format: NSLocalizedString("Could not clear the media copies: %@", comment: ""), error.localizedDescription)
             lastFreedText = nil
         }
         refreshMediaStore()

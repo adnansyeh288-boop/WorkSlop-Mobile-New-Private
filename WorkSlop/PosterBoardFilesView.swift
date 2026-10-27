@@ -68,10 +68,10 @@ struct PosterBoardFilesView: View {
                 }
                 files = TendiesStore.list(kind: "Tendies")
                 note = imported > 0
-                    ? "Imported \(imported) .tendies file(s). Stage the Tendies toggle, then use Apply PosterBoard above."
-                    : "Nothing imported - this table takes .tendies only."
+                    ? String(format: NSLocalizedString("Imported %lld .tendies file(s). Stage the Tendies toggle, then use Apply PosterBoard above.", comment: ""), imported)
+                    : NSLocalizedString("Nothing imported - this table takes .tendies only.", comment: "")
             case .failure:
-                note = "Import cancelled."
+                note = NSLocalizedString("Import cancelled.", comment: "")
             }
         }
     }
@@ -153,20 +153,27 @@ struct PosterBoardActionsView: View {
     private var resetStaged: Bool { selection.isOn("pb-reset") }
     private var posterBoardStaged: Bool { tendiesStaged || resetStaged }
 
-    private var applySummary: String {
+    // Job 4 fase 3E: LocalizedStringKey (was String). Each part is
+    // localised first via NSLocalizedString, then joined as the %@
+    // argument of the "Staged: %@." template.
+    private var applySummary: LocalizedStringKey {
         var parts: [String] = []
         if tendiesStaged {
-            parts.append("\(TendiesStore.list(kind: "Tendies").count) imported .tendies file(s)")
+            parts.append(String(format: NSLocalizedString("%lld imported .tendies file(s)", comment: ""), TendiesStore.list(kind: "Tendies").count))
         }
-        if resetStaged { parts.append("Reset PosterBoard (all three areas)") }
-        return parts.isEmpty
-            ? "Nothing staged. Stage Tendies wallpapers and/or Reset PosterBoard above first."
-            : "Staged: " + parts.joined(separator: "; ") + "."
+        if resetStaged { parts.append(NSLocalizedString("Reset PosterBoard (all three areas)", comment: "")) }
+        if parts.isEmpty {
+            return "Nothing staged. Stage Tendies wallpapers and/or Reset PosterBoard above first."
+        }
+        return "Staged: \(parts.joined(separator: "; "))."
     }
 
+    // Job 4 fase 3E: mode names/details localised at build time, so
+    // the alert template that embeds resetDetail shows them translated.
+    // rawValue/detail themselves are NOT renamed (they stay the mode ids).
     private var resetDetail: String {
         resetModes.sorted(by: { $0.rawValue < $1.rawValue })
-            .map { "\($0.rawValue) — \($0.detail)" }
+            .map { "\(NSLocalizedString($0.rawValue, comment: "")) — \(NSLocalizedString($0.detail, comment: ""))" }
             .joined(separator: "\n")
     }
 
@@ -207,8 +214,8 @@ struct PosterBoardActionsView: View {
                     }
                 )) {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(mode.rawValue)
-                        Text(mode.detail)
+                        Text(LocalizedStringKey(mode.rawValue))
+                        Text(LocalizedStringKey(mode.detail))
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
@@ -254,24 +261,24 @@ struct PosterBoardActionsView: View {
     private func runApply() {
         let build = GNSelectionBuilder.buildPosterBoard(staged: selection.staged)
         guard build.selection.isActive else {
-            outcome = "Nothing staged to apply — stage Tendies wallpapers and/or Reset PosterBoard first."
+            outcome = NSLocalizedString("Nothing staged to apply — stage Tendies wallpapers and/or Reset PosterBoard first.", comment: "")
             outcomeIsError = true
             return
         }
         var notes: [String] = []
-        for name in build.tendieFailures { notes.append("Skipped unreadable .tendies file: \(name)") }
-        for skip in build.tendieLimitSkips { notes.append("Skipped .tendies file: \(skip)") }
+        for name in build.tendieFailures { notes.append(String(format: NSLocalizedString("Skipped unreadable .tendies file: %@", comment: ""), name)) }
+        for skip in build.tendieLimitSkips { notes.append(String(format: NSLocalizedString("Skipped .tendies file: %@", comment: ""), skip)) }
         // Reset takes precedence in `PosterBoard.compile` (reset modes
         // return before tendies are compiled), so a combined staged
         // selection delivers the reset only — say so up front rather
         // than letting the success note imply new wallpapers landed.
         let hasReset = !build.selection.resetModes.isEmpty
         if hasReset && !build.selection.tendies.isEmpty {
-            notes.insert("Reset takes precedence: the tendies in this run are not delivered — run Apply again with Reset unstaged to deliver them.", at: 0)
+            notes.insert(NSLocalizedString("Reset takes precedence: the tendies in this run are not delivered — run Apply again with Reset unstaged to deliver them.", comment: ""), at: 0)
         }
         let successNote = hasReset
-            ? "PosterBoard areas cleared — reboot the device, then PosterBoard rebuilds from what remains."
-            : "PosterBoard applied — reboot the device so the store picks the new wallpapers up."
+            ? NSLocalizedString("PosterBoard areas cleared — reboot the device, then PosterBoard rebuilds from what remains.", comment: "")
+            : NSLocalizedString("PosterBoard applied — reboot the device so the store picks the new wallpapers up.", comment: "")
         startRun(build.selection, successNote: successNote,
                  notes: notes)
     }
@@ -279,7 +286,7 @@ struct PosterBoardActionsView: View {
     private func runReset() {
         var reset = PosterBoardSelection()
         reset.resetModes = resetModes
-        startRun(reset, successNote: "PosterBoard areas cleared — reboot the device, then PosterBoard rebuilds from what remains.",
+        startRun(reset, successNote: NSLocalizedString("PosterBoard areas cleared — reboot the device, then PosterBoard rebuilds from what remains.", comment: ""),
                  notes: [])
     }
 

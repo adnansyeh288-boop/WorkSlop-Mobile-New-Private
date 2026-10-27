@@ -96,7 +96,7 @@ struct ApplyView: View {
                 ForEach(ApplyMethod.allCases) { candidate in
                     VStack(alignment: .leading, spacing: 8) {
                         HStack {
-                            Text(candidate.label)
+                            Text(LocalizedStringKey(candidate.label))
                                 .font(.headline)
                             Spacer()
                             if candidate == method {
@@ -505,7 +505,9 @@ struct ApplyView: View {
     /// Each card shows its own method's warning text, word for
     /// word as the picker section did. Factual only — what the
     /// method does and what it costs.
-    private func methodWarning(for candidate: ApplyMethod) -> String {
+    // Job 4 fase 3E: LocalizedStringKey (was String) so the five method
+    // warning paragraphs go through xcstrings lookup; Text(String) never did.
+    private func methodWarning(for candidate: ApplyMethod) -> LocalizedStringKey {
         switch candidate {
         case .normal:
             return "Takes a protective backup on this phone first, then restores it with your tweaks. iOS only allows the backup when free space is larger than the backup's computed size — if it stops over space, free real space (empty Recently Deleted, restart) and try again."

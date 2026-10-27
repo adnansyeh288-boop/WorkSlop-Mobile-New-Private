@@ -183,7 +183,7 @@ struct TweakListView: View {
                             }
                             .accessibilityIdentifier("nav-highlight-white")
                         } else {
-                            FeatureToggleRow(feature: feature, proofNote: isLiquidGlass27 ? "Not device-proven on iOS 27." : nil)
+                            FeatureToggleRow(feature: feature, proofNote: isLiquidGlass27 ? LocalizedStringKey("Not device-proven on iOS 27.") : nil)
                         }
                     }
                     if group.id == "PosterBoard" {

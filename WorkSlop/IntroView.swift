@@ -66,8 +66,11 @@ struct IntroView: View {
                 Text(title)
                     .font(.title.weight(.bold))
                     .padding(.top, 32)
-                ForEach(lines, id: \.self) { line in
-                    Text(line)
+                // Job 4 fase 3E (fix dari log CI user): LocalizedStringKey
+                // tidak Hashable, jadi ForEach(lines, id: \.self) gagal
+                // compile — iterasi berbasis indeks, urutan dan styling sama.
+                ForEach(lines.indices, id: \.self) { index in
+                    Text(lines[index])
                         .font(.callout)
                         .foregroundStyle(.secondary)
                 }

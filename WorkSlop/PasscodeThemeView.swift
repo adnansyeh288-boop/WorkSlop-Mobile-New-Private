@@ -148,7 +148,7 @@ struct PasscodeThemeView: View {
                                 image: posterImage, zoom: sliceZoom,
                                 maskToCircles: sliceMode == .circles)
                             loadedName = nil
-                            note = "Sliced poster into \(creatorKeys.count) key(s) (poster grid 915×1148)."
+                            note = String(format: NSLocalizedString("Sliced poster into %lld key(s) (poster grid 915×1148).", comment: ""), creatorKeys.count)
                             log.append("passcode: sliced poster (\(sliceMode.rawValue), zoom \(sliceZoom)) → \(creatorKeys.count) keys.")
                         }
                     }
