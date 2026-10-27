@@ -127,7 +127,7 @@ struct ApplyView: View {
             }
 
             Section {
-                Text("iOS version detected: \(detectedVersion.isEmpty ? "not read yet" : detectedVersion)")
+                Text("iOS version detected: \(detectedVersionDisplay)")
                 Text(willRunText)
                 preflightRow("Tweaks staged", ok: !selection.staged.isEmpty,
                              detail: "\(ApplyCounter.tweakCount(staged: selection.staged))")
@@ -155,7 +155,7 @@ struct ApplyView: View {
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                 if method == .normal || method == .getBackupFile || method == .allDataBackup {
-                    Text("Free space on this phone: \(freeSpaceBytes.map { formattedBytes($0) } ?? "unknown")")
+                    Text("Free space on this phone: \(freeSpaceDisplay)")
                     if mediaStoreBytes > 0 {
                         HStack {
                             Text("Media copies held by WorkSlop: \(formattedBytes(mediaStoreBytes))")
@@ -541,12 +541,35 @@ struct ApplyView: View {
     /// selected method's label, plus — for `.normal` — the branch
     /// the version resolves to when it is readable. Display only;
     /// the engine re-checks before running.
-    private var willRunText: String {
-        var text = "Will run: \(method.label)"
+    /// Job 4 fase 3D: LocalizedStringKey (was String) so the
+    /// template goes through xcstrings lookup; the method label
+    /// itself is localised via NSLocalizedString, the branch
+    /// suffixes are part of the template keys.
+    private var willRunText: LocalizedStringKey {
+        let label = NSLocalizedString(method.label, comment: "")
         if method == .normal, let major = detectedMajor {
-            text += major >= 27 ? " (protective backup)" : " (partial restore)"
+            return major >= 27
+                ? "Will run: \(label) (protective backup)"
+                : "Will run: \(label) (partial restore)"
         }
-        return text
+        return "Will run: \(label)"
+    }
+
+    /// Job 4 fase 3D: display text for the lockdown-read version,
+    /// with the "not read yet" fallback localised (was a hard-coded
+    /// English literal inside the Text interpolation).
+    private var detectedVersionDisplay: String {
+        detectedVersion.isEmpty
+            ? NSLocalizedString("not read yet", comment: "")
+            : detectedVersion
+    }
+
+    /// Job 4 fase 3D: display text for the free-space probe, with
+    /// the "unknown" fallback localised (was a hard-coded English
+    /// literal inside the Text interpolation).
+    private var freeSpaceDisplay: String {
+        freeSpaceBytes.map { formattedBytes($0) }
+            ?? NSLocalizedString("unknown", comment: "")
     }
 
     private func formattedBytes(_ bytes: Int64) -> String {
@@ -661,7 +684,13 @@ struct ApplyView: View {
         return loaded
     }
 
-    private var routeText: String {
+    /// Job 4 fase 3D: LocalizedStringKey (was String) so the
+    /// template goes through xcstrings lookup. The 27-branch
+    /// template is new; the 26-branch template already existed.
+    /// (A pre-existing xcstrings key with "full backup" wording
+    /// does NOT match this code's "protective backup" wording and
+    /// was never wired — it stays untouched as an orphan.)
+    private var routeText: LocalizedStringKey {
         let major = DeviceInfo.iosVersion.major
         if major >= 27 {
             return "This device runs iOS \(major): protective backup → modify → restore, then restart manually."

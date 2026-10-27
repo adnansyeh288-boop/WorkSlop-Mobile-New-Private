@@ -23760,6 +23760,446 @@
           }
         }
       }
+    },
+    "SolariumHighlightWhite = %@ (tap to set the number)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SolariumHighlightWhite = %@ (tap to set the number)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SolariumHighlightWhite = %@ (ketuk untuk mengatur angka)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SolariumHighlightWhite = %@ (chạm để đặt số)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SolariumHighlightWhite = %@（轻点以设置数字）"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SolariumHighlightWhite = %@ (нажмите, чтобы задать число)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SolariumHighlightWhite = %@（タップして数値を設定）"
+          }
+        }
+      }
+    },
+    "This device runs %@ (%@). The iOS 27 path works but is not device-proven from this app yet — applying is at your own risk.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This device runs %@ (%@). The iOS 27 path works but is not device-proven from this app yet — applying is at your own risk."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perangkat ini menjalankan %@ (%@). Jalur iOS 27 berfungsi tetapi belum terbukti di perangkat dari app ini — menerapkan adalah risiko Anda sendiri."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thiết bị này chạy %@ (%@). Đường dẫn iOS 27 hoạt động nhưng chưa được chứng minh trên thiết bị từ app này — áp dụng là rủi ro của bạn."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此设备运行 %@（%@）。iOS 27 路径可用，但尚未经此 App 在设备上验证——应用风险自担。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Это устройство работает на %@ (%@). Путь iOS 27 работает, но ещё не подтверждён на устройстве из этого приложения — применение на ваш риск."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このデバイスは %@（%@）を実行しています。iOS 27 の経路は動作しますが、このアプリではまだデバイスで実証されていません——適用は自己責任です。"
+          }
+        }
+      }
+    },
+    "iOS version detected: %@. The Partial Restore method needs iOS 27 exactly.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS version detected: %@. The Partial Restore method needs iOS 27 exactly."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versi iOS terdeteksi: %@. Metode Partial Restore membutuhkan iOS 27 persis."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã phát hiện phiên bản iOS: %@. Phương pháp Partial Restore yêu cầu chính xác iOS 27."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检测到的 iOS 版本：%@。Partial Restore 方法需要恰好 iOS 27。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обнаруженная версия iOS: %@. Метод Partial Restore требует именно iOS 27."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "検出された iOS バージョン：%@。Partial Restore 方式には正確に iOS 27 が必要です。"
+          }
+        }
+      }
+    },
+    "iOS version detected: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS version detected: %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versi iOS terdeteksi: %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã phát hiện phiên bản iOS: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检测到的 iOS 版本：%@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обнаруженная версия iOS: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "検出された iOS バージョン：%@"
+          }
+        }
+      }
+    },
+    "Free space on this phone: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free space on this phone: %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ruang kosong di ponsel ini: %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dung lượng trống trên điện thoại này: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此手机上的可用空间：%@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Свободное место на этом телефоне: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この iPhone の空き容量：%@"
+          }
+        }
+      }
+    },
+    "not read yet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "not read yet"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "belum terbaca"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "chưa đọc được"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚未读取"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ещё не прочитано"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未読取"
+          }
+        }
+      }
+    },
+    "unknown": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "unknown"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tidak diketahui"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "không xác định"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未知"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "неизвестно"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不明"
+          }
+        }
+      }
+    },
+    "Will run: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Will run: %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akan berjalan: %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sẽ chạy: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将运行：%@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Будет выполнено: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "実行予定：%@"
+          }
+        }
+      }
+    },
+    "Will run: %@ (protective backup)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Will run: %@ (protective backup)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akan berjalan: %@ (cadangan protektif)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sẽ chạy: %@ (sao lưu bảo vệ)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将运行：%@（保护性备份）"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Будет выполнено: %@ (защитная резервная копия)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "実行予定：%@（保護バックアップ）"
+          }
+        }
+      }
+    },
+    "Will run: %@ (partial restore)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Will run: %@ (partial restore)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akan berjalan: %@ (pemulihan sebagian)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sẽ chạy: %@ (khôi phục một phần)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将运行：%@（部分恢复）"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Будет выполнено: %@ (частичное восстановление)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "実行予定：%@（部分復元）"
+          }
+        }
+      }
+    },
+    "This device runs iOS %lld: protective backup → modify → restore, then restart manually.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This device runs iOS %lld: protective backup → modify → restore, then restart manually."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perangkat ini menjalankan iOS %lld: cadangan protektif → ubah → pulihkan, lalu mulai ulang secara manual."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thiết bị này chạy iOS %lld: sao lưu bảo vệ → sửa đổi → khôi phục, sau đó khởi động lại thủ công."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此设备运行 iOS %lld：保护性备份 → 修改 → 恢复，然后手动重启。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Это устройство работает на iOS %lld: защитная резервная копия → изменение → восстановление, затем перезагрузка вручную."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このデバイスは iOS %lld を実行しています：保護バックアップ → 変更 → 復元、その後手動で再起動。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

@@ -47,6 +47,15 @@ struct RemoveTweaksView: View {
         return Int(String(first))
     }
 
+    /// Job 4 fase 3D: display text for the lockdown-read version,
+    /// with the "not read yet" fallback localised (same pattern
+    /// as ApplyView).
+    private var detectedVersionDisplay: String {
+        detectedVersion.isEmpty
+            ? NSLocalizedString("not read yet", comment: "")
+            : detectedVersion
+    }
+
     /// The iOS-27-only method is disabled on its card when the version
     /// is readable and is not 27. When it is not yet readable the
     /// option stays enabled — the engine refuses precisely if it still
@@ -174,7 +183,7 @@ struct RemoveTweaksView: View {
         } header: {
             Text("Remove method")
         } footer: {
-            Text("iOS version detected: \(detectedVersion.isEmpty ? "not read yet" : detectedVersion). The Partial Restore method needs iOS 27 exactly.")
+            Text("iOS version detected: \(detectedVersionDisplay). The Partial Restore method needs iOS 27 exactly.")
         }
     }
 
