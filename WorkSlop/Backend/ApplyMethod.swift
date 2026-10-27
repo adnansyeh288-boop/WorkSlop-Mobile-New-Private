@@ -12,7 +12,9 @@ import Foundation
 ///   (`IOS27PartialRestore.swift`) — a legacy MBDB partial backup built
 ///   from nothing and restored with no protective backup phase. RISKY:
 ///   photos/videos can be lost and the iPhone can bootloop or brick.
-///   It has no import variant and never hijacks Reset/Remove.
+///   It has no import variant and never hijacks Reset/Remove: Remove
+///   has its own separate Partial-27 entry (step 5), it is not this
+///   Apply case bent onto Remove.
 /// - `getBackupFile`: a standalone action (not an apply) that pulls a
 ///   device-authored MobileBackup package the user can keep as a safety
 ///   copy outside any restore. Works on iOS 26 and 27.

@@ -59,8 +59,14 @@ import Minimuxer
 ///     not run on 26, where it would be indistinguishable from the
 ///     proven partial restore.
 ///   * NO RESET HIJACK: the clone's switch also bends Reset/Remove onto
-///     this branch. This method is an Apply card only. Reset and Remove
-///     keep their own major-version fork (protective on 27), untouched.
+///     this branch. This file stays an Apply construction only — it does
+///     not bend Reset onto itself. Remove gained its OWN separate
+///     Partial-27 entry in step 5 (2026-10-27, explicit user order
+///     replacing the 2026-10-24 "protective only" decision):
+///     `GoldenNuggetEngine.removeAppliedTweaksPartial27`, which builds
+///     the Remove reset plan and calls `makeBackup`/`validate` here as
+///     a caller. The protective Remove fork is untouched and remains
+///     the default; nothing here reroutes it.
 ///
 /// OPEN QUESTION (carried from the clone mapping, not resolved here):
 /// the status-bar mechanism is still chosen from the device version

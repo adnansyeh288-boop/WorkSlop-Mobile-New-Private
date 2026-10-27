@@ -1454,6 +1454,158 @@ class GoldenNuggetEngine {
         }
     }
 
+    /// Which delivery Remove Tweaks uses on iOS 27.
+    ///
+    /// Step 5 (2026-10-27, explicit user order): this third Remove fork
+    /// sits ALONGSIDE the protective fork, never instead of it. The
+    /// 2026-10-24 "Remove = protective only, partial cancelled" decision
+    /// is replaced by that order, but the protective branch itself is
+    /// untouched — `removeAppliedTweaksRun` above is byte-identical —
+    /// and remains the default choice in the Remove UI.
+    enum RemoveMethod: String, Sendable {
+        case protective
+        case ios27PartialRestore
+    }
+
+    /// Remove Tweaks via iOS 27 Partial Restore: the SAME reset plan
+    /// `removeAppliedTweaksRun` builds (empty-plist nulls, the stock
+    /// daemons dict, the zeroed status-bar archive — `TweakReset.plan`
+    /// with `ios27: true`), delivered through the iOS 27 Partial
+    /// Restore machine (`IOS27PartialRestore`) instead of the
+    /// protective backup + prune pipeline.
+    ///
+    /// Deliberately duplicated from `removeAppliedTweaksRun` (guard,
+    /// plan, logging) rather than refactored out of it, so the
+    /// protective path is not touched to share code. The delivery
+    /// differs in exactly three places, all logged at run time:
+    ///
+    /// * NO protective backup is pulled and NO prune runs — the
+    ///   synthesis replaces both, exactly as the Apply Partial-27
+    ///   path does.
+    /// * The reset plan is validated by `IOS27PartialRestore.validate`
+    ///   before synthesis: no reset payload may target a banned domain
+    ///   (`CameraRollDomain`, `MediaDomain`, `HealthDomain`). Every
+    ///   file `TweakReset` can emit maps to `ManagedPreferencesDomain`,
+    ///   `SystemPreferencesDomain`, `HomeDomain`, `DatabaseDomain` or
+    ///   `SysSharedContainerDomain-*`, so a valid reset plan passes —
+    ///   but the ban is enforced on the payloads actually built, not
+    ///   assumed from that table.
+    /// * `RemoveItemsNotRestored` is sent EXPLICITLY as false to the
+    ///   shared restore stack (unlike Apply Partial-27, where Swift
+    ///   omits the key and the value comes from the vendored Rust
+    ///   default). The reset therefore never depends on the device's
+    ///   default deletion behaviour: the package carries clean files
+    ///   for every file it touches, and files NOT in the package are
+    ///   not deleted by this restore. A reset package is never empty
+    ///   — an empty plan throws before any synthesis — so nothing here
+    ///   relies on "delete what is absent".
+    ///
+    /// NOT device-proven: it inherits every open question of Apply
+    /// Partial-27 (MBDB ingestion on iOS 27 unproven, archive file
+    /// name unpinned, a live SystemStatus process may rewrite the
+    /// status-bar archive after restore). It also does NOT fix data
+    /// loss and does NOT bring back files created after the apply.
+    /// PosterBoard themes, icon themes and AirCard (passcode theme /
+    /// Wallet skins) have no `TweakFileLocation` and never enter this
+    /// plan — see the Remove UI's coverage list, which says so.
+    func removeAppliedTweaksPartial27(locations: Set<TweakFileLocation>,
+                                      includeStatusBar: Bool) async throws {
+        try await loggedRun("remove tweaks (iOS 27 partial restore)") {
+            try await removeAppliedTweaksPartial27Run(locations: locations,
+                                                      includeStatusBar: includeStatusBar)
+        }
+    }
+
+    private func removeAppliedTweaksPartial27Run(locations: Set<TweakFileLocation>,
+                                                 includeStatusBar: Bool) async throws {
+        AppLog.shared.memory.reset()
+        clearCancel()
+        clearProgress()
+        let runStage = StageTimer("RUN remove tweaks (iOS 27 partial restore)")
+        defer { runStage.done() }
+
+        var locations = locations
+        if includeStatusBar { locations.remove(.statusBarOverridesArchive) }
+        guard !locations.isEmpty || includeStatusBar else {
+            throw GoldenNuggetError("Nothing to remove — the recorded tweaks resolve to no file.")
+        }
+
+        let udid = try await prepareRun()
+        let version = try await resolvedDeviceVersion("")
+        let major = Int(version.split(separator: ".").first ?? "0") ?? 0
+
+        // Same branch-integrity re-read as the protective remove fork:
+        // stop before any synthesis or restore when the two reads
+        // disagree on the major component, or the re-read is unreadable.
+        let branchReread = await DeviceIdentity.read()
+        let branchRereadMajor = Int(branchReread.version.split(separator: ".").first ?? "0") ?? 0
+        log("[BRANCH] initial read: \(version) (major \(major)); "
+            + "pre-fork re-read: \(branchReread.version.isEmpty ? "unreadable" : branchReread.version) "
+            + "(major \(branchRereadMajor)); fork: ios27-partial-remove")
+        guard !branchReread.version.isEmpty, branchRereadMajor == major else {
+            throw GoldenNuggetError(
+                "Device version read changed during setup (was \(version), now "
+                + "\(branchReread.version.isEmpty ? "unreadable" : branchReread.version)) "
+                + "— run stopped before any backup or restore. Reconnect the tunnel and retry.")
+        }
+
+        // Exact gate, like the Apply Partial-27 entry: this fork is
+        // iOS 27 only and must refuse — never silently fall back to
+        // the protective fork — on any other major version.
+        guard major == 27 else {
+            throw GoldenNuggetError("Remove via iOS 27 Partial Restore is iOS 27 only — "
+                + "this device reports iOS \(version). Use the Protective method instead.")
+        }
+
+        log("[iOS27PartialRestore] Remove via iOS 27 Partial Restore — a legacy "
+            + "MBDB partial backup built from nothing. No protective backup "
+            + "will be pulled and no prune will run in this method. Back up "
+            + "the device fully before using this. NOT device-proven.")
+
+        // The same plan the protective fork on iOS 27 builds: empty
+        // plist nulls, the stock daemons dict, the zeroed archive.
+        let plan = TweakReset.plan(locations: locations,
+                                   includeStatusBar: includeStatusBar, ios27: true)
+        guard !plan.payloads.isEmpty else {
+            throw GoldenNuggetError("Every recorded file was skipped — nothing to remove.")
+        }
+        log("Remove (iOS 27 Partial Restore): \(plan.targets.count) file(s) on iOS \(version)")
+        for target in plan.targets {
+            log("  → \(target.path) [\(target.kind.rawValue), "
+                + "\(target.contents.count) bytes]")
+        }
+        for item in plan.skipped { log("  ⚠️ skipped \(item.label): \(item.reason)") }
+        log("A nulled file is written as a valid empty plist — "
+            + "not 0 bytes (a truncated plist is a SpringBoard boot loop on "
+            + "iOS 26.2+). Readers fall back to their defaults.")
+
+        // Domain ban, enforced on the payloads actually built, before
+        // synthesis and before any restore work.
+        try IOS27PartialRestore.validate(plan.payloads)
+        log("Reset package is not empty: \(plan.payloads.count) clean file(s) — "
+            + "nothing here relies on the device deleting files absent from the package.")
+
+        // No `protectiveBackup()` call and no prune exist on this path
+        // — the synthesis replaces both.
+        let backupRoot = try await IOS27PartialRestore.makeBackup(
+            udid: udid,
+            payloads: plan.payloads,
+            log: { AppLog.write($0) })
+
+        // Explicit false: files not in the reset package are NOT
+        // deleted by this restore. This is the answer to the empty-
+        // package question that Apply Partial-27 leaves to the Rust
+        // default — here it is on the wire, in the run log.
+        try await runRestore(backupRoot: backupRoot, udid: udid,
+                             label: "remove tweaks (iOS 27 partial restore)",
+                             removeItemsNotRestored: false) {
+            log("Remove succeeded (iOS 27 Partial Restore): the device confirmed it finished.")
+            log("The files above are back to their defaults. Reboot the device "
+                + "manually so the change takes effect, then verify each area "
+                + "and check the log — this method is NOT device-proven.")
+        }
+    }
+
     /// The AFC media stage, as a stage rather than a separate button so the run
     /// log tells the whole story in one place.
     private func mediaBackup(deletingOriginals: Bool) async {
