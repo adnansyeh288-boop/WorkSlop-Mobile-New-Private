@@ -55,7 +55,7 @@ struct FootnoteView: View {
             }
             .scrollContentBackground(.hidden)
         }
-        .navigationTitle("Lock Screen Footnote")
+        .navigationTitle(LocalizedStringKey("Lock Screen Footnote"))
         .navigationBarTitleDisplayMode(.inline)
     }
 

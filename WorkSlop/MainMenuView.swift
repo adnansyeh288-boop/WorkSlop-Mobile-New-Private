@@ -773,7 +773,7 @@ struct AboutInfoView: View {
                     Text("iOS 26 vs iOS 27")
                 }
             }
-            .navigationTitle("About WorkSlop")
+            .navigationTitle(LocalizedStringKey("About WorkSlop"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {

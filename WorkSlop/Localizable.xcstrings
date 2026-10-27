@@ -16760,6 +16760,3886 @@
           }
         }
       }
+    },
+    "1. Get a pairing file on this screen: import one from a computer (iDevice Pair / Apple Configurator) or a pairing app — or, on iOS 27, use the Get pairing file palette below the menus and generate it on this iPhone. Without a pairing file nothing can be delivered.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1. Get a pairing file on this screen: import one from a computer (iDevice Pair / Apple Configurator) or a pairing app — or, on iOS 27, use the Get pairing file palette below the menus and generate it on this iPhone. Without a pairing file nothing can be delivered."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1. Dapatkan file pairing di layar ini: impor dari komputer (iDevice Pair / Apple Configurator) atau aplikasi pairing — atau, di iOS 27, gunakan palet Get pairing file di bawah menu dan buat di iPhone ini. Tanpa file pairing, tidak ada yang bisa dikirim."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1. Lấy tệp ghép nối trên màn hình này: nhập từ máy tính (iDevice Pair / Apple Configurator) hoặc ứng dụng ghép nối — hoặc, trên iOS 27, dùng bảng Get pairing file bên dưới các menu và tạo trên iPhone này. Không có tệp ghép nối thì không thể gửi gì."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1. 在此屏幕上获取配对文件：从电脑（iDevice Pair / Apple Configurator）或配对应用导入——或者，在 iOS 27 上，使用菜单下方的 Get pairing file 面板并在这台 iPhone 上生成。没有配对文件就无法发送任何内容。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1. Получите файл сопряжения на этом экране: импортируйте с компьютера (iDevice Pair / Apple Configurator) или из приложения для сопряжения — либо, на iOS 27, используйте панель Get pairing file под меню и создайте его на этом iPhone. Без файла сопряжения ничего нельзя доставить."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1. この画面でペアリングファイルを取得します：コンピュータ（iDevice Pair / Apple Configurator）やペアリングアプリから読み込むか、iOS 27 ではメニュー下の Get pairing file パネルを使ってこの iPhone で生成します。ペアリングファイルがないと何も送信できません。"
+          }
+        }
+      }
+    },
+    "2. Start a loopback VPN tunnel using LocalDevVPN until the VPN tunnel row above says DETECTED. This is not an internet VPN - no traffic leaves your iPhone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2. Start a loopback VPN tunnel using LocalDevVPN until the VPN tunnel row above says DETECTED. This is not an internet VPN - no traffic leaves your iPhone."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2. Mulai terowongan VPN loopback dengan LocalDevVPN sampai baris terowongan VPN di atas bertuliskan DETECTED. Ini bukan VPN internet — tidak ada traffic yang keluar dari iPhone kamu."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2. Khởi động đường hầm VPN loopback bằng LocalDevVPN cho đến khi hàng đường hầm VPN ở trên hiển thị DETECTED. Đây không phải VPN internet — không có lưu lượng nào rời khỏi iPhone của bạn."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2. 使用 LocalDevVPN 启动回环 VPN 隧道，直到上方的 VPN 隧道行显示 DETECTED。这不是互联网 VPN——没有任何流量离开你的 iPhone。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2. Запустите петлевой VPN-туннель с помощью LocalDevVPN, пока строка VPN-туннеля выше не покажет DETECTED. Это не интернет-VPN — никакой трафик не покидает ваш iPhone."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2. LocalDevVPN を使ってループバック VPN トンネルを開始し、上の VPN トンネル行が DETECTED と表示されるまで待ちます。これはインターネット VPN ではありません——トラフィックが iPhone の外に出ることはありません。"
+          }
+        }
+      }
+    },
+    "3. Pick a category from the sliders at the top and bottom of the Home screen, and stage the tweaks you want with the toggles.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3. Pick a category from the sliders at the top and bottom of the Home screen, and stage the tweaks you want with the toggles."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3. Pilih kategori dari slider di atas dan bawah layar Home, lalu stage tweak yang kamu mau dengan toggle."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3. Chọn một danh mục từ các thanh trượt ở trên và dưới màn hình Home, và chuẩn bị các tweak bạn muốn bằng các công tắc."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3. 从主屏幕顶部和底部的滑块中选择一个类别，并用开关暂存你想要的调整。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3. Выберите категорию с помощью ползунков вверху и внизу главного экрана и подготовьте нужные твики переключателями."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3. ホーム画面の上下のスライダーからカテゴリを選び、トグルで適用したい tweak をステージします。"
+          }
+        }
+      }
+    },
+    "4. Back on Home, tap Apply and follow the progress. When it finishes, restart your iPhone manually and check the tweaks.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4. Back on Home, tap Apply and follow the progress. When it finishes, restart your iPhone manually and check the tweaks."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4. Kembali ke Home, ketuk Apply dan ikuti progresnya. Setelah selesai, restart iPhone kamu secara manual dan periksa tweak-nya."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4. Quay lại Home, nhấn Apply và theo dõi tiến trình. Khi hoàn tất, tự khởi động lại iPhone và kiểm tra các tweak."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4. 回到主屏幕，点按 Apply 并关注进度。完成后，手动重启 iPhone 并检查调整。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4. Вернитесь на главный экран, нажмите Apply и следите за прогрессом. Когда всё закончится, вручную перезагрузите iPhone и проверьте твики."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4. ホームに戻り、Apply をタップして進行状況を確認します。完了したら iPhone を手動で再起動し、tweak を確認してください。"
+          }
+        }
+      }
+    },
+    "A .passthm is a zip of key images (a format Cawabunga can also read). Import one, preview it below, then flash.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A .passthm is a zip of key images (a format Cawabunga can also read). Import one, preview it below, then flash."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File .passthm adalah zip berisi gambar tombol (format yang juga bisa dibaca Cawabunga). Impor satu, pratinjau di bawah, lalu flash."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File .passthm là một tệp zip chứa hình ảnh phím (định dạng mà Cawabunga cũng đọc được). Nhập một tệp, xem trước bên dưới, rồi flash."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ".passthm 文件是按键图片的压缩包（Cawabunga 也能读取的格式）。导入一个，在下方预览，然后刷入。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Файл .passthm — это zip-архив с изображениями клавиш (формат, который также читает Cawabunga). Импортируйте один, просмотрите ниже, затем прошейте."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ".passthm はキー画像の zip です（Cawabunga でも読める形式）。1 つ読み込み、下でプレビューしてからフラッシュします。"
+          }
+        }
+      }
+    },
+    "Apple Books must be installed and opened at least once, or AirLift writes fail with a misleading error. A pairing file must be imported on the home page first.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Books must be installed and opened at least once, or AirLift writes fail with a misleading error. A pairing file must be imported on the home page first."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Books harus terinstal dan dibuka setidaknya sekali, atau penulisan AirLift gagal dengan error yang menyesatkan. File pairing harus diimpor di halaman utama dulu."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Books phải được cài đặt và mở ít nhất một lần, nếu không quá trình ghi AirLift sẽ thất bại với lỗi gây hiểu lầm. Tệp ghép nối phải được nhập trên trang chính trước."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Books 必须已安装并至少打开过一次，否则 AirLift 写入会以误导性错误失败。必须先在主页上导入配对文件。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Books должен быть установлен и открыт хотя бы один раз, иначе записи AirLift завершатся ошибкой, вводящей в заблуждение. Сначала импортируйте файл сопряжения на главной странице."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Books をインストールして少なくとも1回開いておかないと、AirLift の書き込みが誤解を招くエラーで失敗します。まずホームページでペアリングファイルを読み込んでください。"
+          }
+        }
+      }
+    },
+    "Apple Card cannot be skinned: it uses dynamic Metal rendering, not static artwork. Force-close the Wallet app from the App Switcher (or reboot) after flashing to see the new artwork.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Card cannot be skinned: it uses dynamic Metal rendering, not static artwork. Force-close the Wallet app from the App Switcher (or reboot) after flashing to see the new artwork."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Card tidak bisa di-skin: ia memakai rendering Metal dinamis, bukan artwork statis. Tutup paksa aplikasi Wallet dari App Switcher (atau reboot) setelah flashing untuk melihat artwork baru."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Card không thể thay skin: nó dùng kết xuất Metal động, không phải artwork tĩnh. Buộc đóng ứng dụng Wallet từ App Switcher (hoặc khởi động lại) sau khi flash để thấy artwork mới."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Card 无法换肤：它使用动态 Metal 渲染，而不是静态图片。刷入后请从 App Switcher 强制关闭 Wallet 应用（或重启）以查看新图片。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Card нельзя перекрасить: она использует динамический рендеринг Metal, а не статичное изображение. После прошивки принудительно закройте приложение Wallet из переключателя приложений (или перезагрузитесь), чтобы увидеть новое изображение."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Card はスキン変更できません：静止画ではなく動的な Metal レンダリングを使っています。フラッシュ後、新しいアートワークを見るには App Switcher から Wallet アプリを強制終了（または再起動）してください。"
+          }
+        }
+      }
+    },
+    "Applying tweaks on iOS 27 is experimental and risky. iOS 27 can put your iPhone into a BOOTLOOP (stuck on the Apple logo, will not start).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Applying tweaks on iOS 27 is experimental and risky. iOS 27 can put your iPhone into a BOOTLOOP (stuck on the Apple logo, will not start)."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menerapkan tweak di iOS 27 bersifat eksperimental dan berisiko. iOS 27 bisa membuat iPhone kamu BOOTLOOP (macet di logo Apple, tidak mau menyala)."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Áp dụng tweak trên iOS 27 mang tính thử nghiệm và rủi ro. iOS 27 có thể khiến iPhone của bạn bị BOOTLOOP (kẹt ở logo Apple, không khởi động được)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 iOS 27 上应用调整属于实验性质且有风险。iOS 27 可能导致你的 iPhone 陷入 BOOTLOOP（卡在 Apple 标志，无法启动）。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Применение твиков на iOS 27 — экспериментально и рискованно. iOS 27 может ввести ваш iPhone в BOOTLOOP (зависание на логотипе Apple, устройство не запускается)."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27 での tweak 適用は実験的でリスクがあります。iOS 27 により iPhone が BOOTLOOP（Apple ロゴで止まり、起動しない状態）になる可能性があります。"
+          }
+        }
+      }
+    },
+    "Beta testers: Charlie, rfrz1d_, Davy, uggtx, Fayaz, alfndv1": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beta testers: Charlie, rfrz1d_, Davy, uggtx, Fayaz, alfndv1"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beta tester: Charlie, rfrz1d_, Davy, uggtx, Fayaz, alfndv1"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Người thử nghiệm beta: Charlie, rfrz1d_, Davy, uggtx, Fayaz, alfndv1"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beta 测试者：Charlie, rfrz1d_, Davy, uggtx, Fayaz, alfndv1"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Бета-тестеры: Charlie, rfrz1d_, Davy, uggtx, Fayaz, alfndv1"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ベータテスター：Charlie, rfrz1d_, Davy, uggtx, Fayaz, alfndv1"
+          }
+        }
+      }
+    },
+    "Builds a legacy partial backup from nothing and restores the stock files WITHOUT pulling a protective backup first. NOT device-proven.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Builds a legacy partial backup from nothing and restores the stock files WITHOUT pulling a protective backup first. NOT device-proven."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Membangun partial backup lawas dari nol dan mengembalikan file stock TANPA menarik protective backup dulu. NOT device-proven."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tạo một bản sao lưu từng phần cũ từ con số không và khôi phục các tệp gốc mà KHÔNG lấy bản sao lưu bảo vệ trước. NOT device-proven."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从零构建旧版部分备份，并在不先拉取保护性备份的情况下恢复原厂文件。NOT device-proven。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Создаёт устаревшую частичную резервную копию с нуля и восстанавливает стандартные файлы БЕЗ предварительного создания защитной резервной копии. NOT device-proven。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "何もないところからレガシーな部分バックアップを構築し、保護バックアップを先に取得せずに純正ファイルを復元します。NOT device-proven。"
+          }
+        }
+      }
+    },
+    "Cancel asks the engine to stop at its next checkpoint. If cancelled while a restore is in flight, re-run Apply to complete the changes.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel asks the engine to stop at its next checkpoint. If cancelled while a restore is in flight, re-run Apply to complete the changes."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel meminta engine berhenti di checkpoint berikutnya. Jika dibatalkan saat restore sedang berjalan, jalankan ulang Apply untuk menyelesaikan perubahan."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel yêu cầu engine dừng ở điểm kiểm tra tiếp theo. Nếu bị hủy trong khi quá trình khôi phục đang chạy, hãy chạy lại Apply để hoàn tất các thay đổi."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel 会要求引擎在下一个检查点停止。如果在恢复进行中取消，请重新运行 Apply 以完成更改。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel просит движок остановиться на следующей контрольной точке. Если отмена произошла во время восстановления, повторно запустите Apply, чтобы завершить изменения."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel はエンジンに次のチェックポイントで停止するよう求めます。復元中にキャンセルした場合は、Apply を再実行して変更を完了してください。"
+          }
+        }
+      }
+    },
+    "Changing artwork means flashing another skin. WorkSlop does not restore the card's original artwork — there is no Remove for Wallet skins.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changing artwork means flashing another skin. WorkSlop does not restore the card's original artwork — there is no Remove for Wallet skins."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mengubah artwork berarti mem-flash skin lain. WorkSlop tidak mengembalikan artwork asli kartu — tidak ada Remove untuk skin Wallet."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thay đổi artwork nghĩa là flash một skin khác. WorkSlop không khôi phục artwork gốc của thẻ — không có Remove cho skin Wallet."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更换图片意味着刷入另一个皮肤。WorkSlop 不会恢复卡片的原始图片——Wallet 皮肤没有 Remove 功能。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Смена изображения означает прошивку другого скина. WorkSlop не восстанавливает исходное изображение карты — для скинов Wallet нет функции Remove."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アートワークを変更するとは、別のスキンをフラッシュすることです。WorkSlop はカードの元の artwork を復元しません——Wallet スキンに Remove はありません。"
+          }
+        }
+      }
+    },
+    "Changing the theme means flashing another theme. WorkSlop does not restore the original keypad artwork — there is no Remove for passcode themes. Lock your iPhone (or restart) to see the new keypad.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changing the theme means flashing another theme. WorkSlop does not restore the original keypad artwork — there is no Remove for passcode themes. Lock your iPhone (or restart) to see the new keypad."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mengubah tema berarti mem-flash tema lain. WorkSlop tidak mengembalikan artwork keypad asli — tidak ada Remove untuk tema passcode. Kunci iPhone kamu (atau restart) untuk melihat keypad baru."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thay đổi chủ đề nghĩa là flash một chủ đề khác. WorkSlop không khôi phục artwork bàn phím gốc — không có Remove cho chủ đề passcode. Khóa iPhone của bạn (hoặc khởi động lại) để thấy bàn phím mới."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更换主题意味着刷入另一个主题。WorkSlop 不会恢复原始键盘图片——密码主题没有 Remove 功能。锁定你的 iPhone（或重启）以查看新键盘。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Смена темы означает прошивку другой темы. WorkSlop не восстанавливает исходное изображение клавиатуры — для тем пароля нет функции Remove. Заблокируйте iPhone (или перезагрузитесь), чтобы увидеть новую клавиатуру."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "テーマを変更するとは、別のテーマをフラッシュすることです。WorkSlop は元のキーパッド artwork を復元しません——パスコードテーマに Remove はありません。新しいキーパッドを見るには iPhone をロック（または再起動）してください。"
+          }
+        }
+      }
+    },
+    "Choose a photo first — the skin is the cropped 1536×969 image, not the raw photo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a photo first — the skin is the cropped 1536×969 image, not the raw photo."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pilih foto dulu — skin-nya adalah gambar hasil crop 1536×969, bukan foto mentahnya."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chọn ảnh trước — skin là ảnh đã cắt 1536×969, không phải ảnh gốc."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "先选择一张照片——皮肤是裁剪后的 1536×969 图片，而不是原始照片。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сначала выберите фото — скин представляет собой обрезанное изображение 1536×969, а не исходное фото."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "まず写真を選んでください——スキンは元写真ではなく、切り抜かれた 1536×969 の画像です。"
+          }
+        }
+      }
+    },
+    "Clears the areas below from the PosterBoard store. This is a reset, not per-wallpaper removal: it clears all descriptors in the selected areas, including stock wallpapers, and PosterBoard rebuilds its index from what remains after a reboot.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clears the areas below from the PosterBoard store. This is a reset, not per-wallpaper removal: it clears all descriptors in the selected areas, including stock wallpapers, and PosterBoard rebuilds its index from what remains after a reboot."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menghapus area di bawah dari store PosterBoard. Ini reset, bukan penghapusan per-wallpaper: ia menghapus semua descriptor di area yang dipilih, termasuk wallpaper bawaan, dan PosterBoard membangun ulang indeksnya dari yang tersisa setelah reboot."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xóa các khu vực bên dưới khỏi kho PosterBoard. Đây là reset, không phải xóa từng hình nền: nó xóa mọi descriptor trong các khu vực đã chọn, kể cả hình nền gốc, và PosterBoard xây dựng lại chỉ mục từ những gì còn lại sau khi khởi động lại."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清除 PosterBoard 存储中的以下区域。这是一次重置，而不是逐张壁纸删除：它会清除所选区域中的所有描述符，包括自带壁纸，重启后 PosterBoard 会根据剩余内容重建索引。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Очищает указанные ниже области из хранилища PosterBoard. Это сброс, а не удаление по отдельным обоям: удаляются все дескрипторы в выбранных областях, включая штатные обои, а PosterBoard после перезагрузки перестроит индекс из того, что осталось."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下の領域を PosterBoard ストアから消去します。これは壁紙ごとの削除ではなくリセットです：選択した領域の descriptor をすべて消去します（純正壁紙を含む）。再起動後、PosterBoard は残ったものからインデックスを再構築します。"
+          }
+        }
+      }
+    },
+    "Connect first: import the pairing file and open the VPN tunnel (same gate as Apply).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect first: import the pairing file and open the VPN tunnel (same gate as Apply)."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hubungkan dulu: impor file pairing dan buka terowongan VPN (gate yang sama seperti Apply)."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kết nối trước: nhập tệp ghép nối và mở đường hầm VPN (cùng cổng kiểm tra như Apply)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "先连接：导入配对文件并打开 VPN 隧道（与 Apply 相同的门禁）。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сначала подключитесь: импортируйте файл сопряжения и откройте VPN-туннель (тот же шлюз, что и у Apply)。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "まず接続してください：ペアリングファイルを読み込み、VPN トンネルを開きます（Apply と同じゲートです）。"
+          }
+        }
+      }
+    },
+    "Covered (per file, not per key): every catalog plist file — Liquid Glass and SpringBoard keys in .GlobalPreferences (managed + HomeDomain mirror), SpringBoard, UIKit, FeatureFlags, Footnote, AirDrop, NanoRegistry, App Store, Backboardd, CoreMotion, Pasteboard, Notes, ScreenTime — plus the Daemons stock disabled.plist and the zeroed Status Bar archive. Removing one file turns off every tweak in that file together.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Covered (per file, not per key): every catalog plist file — Liquid Glass and SpringBoard keys in .GlobalPreferences (managed + HomeDomain mirror), SpringBoard, UIKit, FeatureFlags, Footnote, AirDrop, NanoRegistry, App Store, Backboardd, CoreMotion, Pasteboard, Notes, ScreenTime — plus the Daemons stock disabled.plist and the zeroed Status Bar archive. Removing one file turns off every tweak in that file together."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ter-cover (per file, bukan per key): setiap file plist katalog — key Liquid Glass dan SpringBoard di .GlobalPreferences (managed + mirror HomeDomain), SpringBoard, UIKit, FeatureFlags, Footnote, AirDrop, NanoRegistry, App Store, Backboardd, CoreMotion, Pasteboard, Notes, ScreenTime — plus disabled.plist bawaan Daemons dan archive Status Bar yang di-nol-kan. Menghapus satu file mematikan semua tweak di file itu sekaligus."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Được bao phủ (theo tệp, không theo key): mọi tệp plist trong catalog — các key Liquid Glass và SpringBoard trong .GlobalPreferences (managed + mirror HomeDomain), SpringBoard, UIKit, FeatureFlags, Footnote, AirDrop, NanoRegistry, App Store, Backboardd, CoreMotion, Pasteboard, Notes, ScreenTime — cộng với disabled.plist gốc của Daemons và archive Status Bar đã bị xóa trắng. Xóa một tệp sẽ tắt mọi tweak trong tệp đó cùng lúc."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已覆盖（按文件，而非按键）：所有目录 plist 文件——.GlobalPreferences 中的 Liquid Glass 和 SpringBoard 键（managed + HomeDomain 镜像）、SpringBoard、UIKit、FeatureFlags、Footnote、AirDrop、NanoRegistry、App Store、Backboardd、CoreMotion、Pasteboard、Notes、ScreenTime——以及 Daemons 的原厂 disabled.plist 和已清零的 Status Bar 归档。删除一个文件会同时关闭该文件中的所有调整。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Покрыто (по файлам, а не по ключам): все файлы plist каталога — ключи Liquid Glass и SpringBoard в .GlobalPreferences (managed + зеркало HomeDomain), SpringBoard, UIKit, FeatureFlags, Footnote, AirDrop, NanoRegistry, App Store, Backboardd, CoreMotion, Pasteboard, Notes, ScreenTime — плюс штатный disabled.plist демонов и обнулённый архив Status Bar. Удаление одного файла отключает все твики в этом файле сразу."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カバー範囲（キー単位ではなくファイル単位）：カタログの plist ファイルすべて——.GlobalPreferences 内の Liquid Glass と SpringBoard のキー（managed + HomeDomain ミラー）、SpringBoard、UIKit、FeatureFlags、Footnote、AirDrop、NanoRegistry、App Store、Backboardd、CoreMotion、Pasteboard、Notes、ScreenTime——さらに Daemons の純正 disabled.plist とゼロ化された Status Bar アーカイブ。1 つのファイルを削除すると、そのファイル内の tweak がすべて同時にオフになります。"
+          }
+        }
+      }
+    },
+    "Delivers what is staged, through a protective backup and restore. Reboot the device when it finishes.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delivers what is staged, through a protective backup and restore. Reboot the device when it finishes."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mengirim apa yang sudah di-stage, lewat protective backup dan restore. Reboot perangkat setelah selesai."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gửi những gì đã được chuẩn bị, qua bản sao lưu bảo vệ và khôi phục. Khởi động lại thiết bị khi hoàn tất."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通过保护性备份和恢复发送已暂存的内容。完成后重启设备。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Доставляет подготовленное содержимое через защитную резервную копию и восстановление. Перезагрузите устройство после завершения."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ステージ済みのものを、保護バックアップと復元を経て送信します。完了したらデバイスを再起動してください。"
+          }
+        }
+      }
+    },
+    "Enter this PIN in the device prompt in Settings.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter this PIN in the device prompt in Settings."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masukkan PIN ini di prompt perangkat di Settings."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhập PIN này vào lời nhắc trên thiết bị trong Settings."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 Settings 的设备提示中输入此 PIN。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Введите этот PIN в запрос на устройстве в Settings."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings のデバイスプロンプトにこの PIN を入力してください。"
+          }
+        }
+      }
+    },
+    "Generate a pairing file on this iPhone — no computer needed. This iPhone pairs with this app over your local network, and the finished file is saved here.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Generate a pairing file on this iPhone — no computer needed. This iPhone pairs with this app over your local network, and the finished file is saved here."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buat file pairing di iPhone ini — tidak perlu komputer. iPhone ini berpasangan dengan app ini lewat jaringan lokal kamu, dan file jadinya disimpan di sini."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tạo tệp ghép nối trên iPhone này — không cần máy tính. iPhone này ghép nối với ứng dụng này qua mạng cục bộ của bạn, và tệp hoàn thành được lưu tại đây."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在这台 iPhone 上生成配对文件——不需要电脑。这台 iPhone 通过你的本地网络与本应用配对，生成的文件保存在这里。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Создайте файл сопряжения на этом iPhone — компьютер не нужен. Этот iPhone сопрягается с приложением через вашу локальную сеть, а готовый файл сохраняется здесь."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この iPhone でペアリングファイルを生成します——コンピュータは不要です。この iPhone はローカルネットワーク経由でこのアプリとペアリングされ、完成したファイルはここに保存されます。"
+          }
+        }
+      }
+    },
+    "IMPORTANT: if Cancel does not respond or the app hangs, you MUST fully close WorkSlop (swipe it away from the app switcher). If the problem persists, restart your iPhone manually (Settings → General → Shut Down). This is required to keep your device safe.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IMPORTANT: if Cancel does not respond or the app hangs, you MUST fully close WorkSlop (swipe it away from the app switcher). If the problem persists, restart your iPhone manually (Settings → General → Shut Down). This is required to keep your device safe."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PENTING: jika Cancel tidak merespons atau app macet, kamu WAJIB menutup WorkSlop sepenuhnya (geser dari app switcher). Jika masalah berlanjut, restart iPhone kamu secara manual (Settings → General → Shut Down). Ini wajib demi keamanan perangkatmu."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QUAN TRỌNG: nếu Cancel không phản hồi hoặc ứng dụng bị treo, bạn PHẢI đóng hoàn toàn WorkSlop (vuốt khỏi app switcher). Nếu sự cố vẫn tiếp diễn, hãy tự khởi động lại iPhone (Settings → General → Shut Down). Điều này là bắt buộc để giữ thiết bị của bạn an toàn."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重要提示：如果 Cancel 没有响应或应用卡住，你必须完全关闭 WorkSlop（从应用切换器中滑掉）。如果问题仍然存在，请手动重启你的 iPhone（Settings → General → Shut Down）。这是保障设备安全所必需的。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ВАЖНО: если Cancel не отвечает или приложение зависло, вы ДОЛЖНЫ полностью закрыть WorkSlop (смахнуть его из переключателя приложений). Если проблема сохраняется, вручную перезагрузите iPhone (Settings → General → Shut Down). Это необходимо для безопасности вашего устройства."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重要：Cancel が反応しない、またはアプリがフリーズした場合は、WorkSlop を完全に終了する必要があります（アプリスイッチャーからスワイプして消す）。問題が続く場合は、iPhone を手動で再起動してください（Settings → General → Shut Down）。これはデバイスを安全に保つために必要です。"
+          }
+        }
+      }
+    },
+    "If a tweak didn't take effect, re-run Apply — it sends the full staged set again.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If a tweak didn't take effect, re-run Apply — it sends the full staged set again."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jika sebuah tweak tidak berefek, jalankan ulang Apply — ia mengirim ulang seluruh set yang di-stage."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nếu một tweak không có hiệu lực, hãy chạy lại Apply — nó sẽ gửi lại toàn bộ tập đã chuẩn bị."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果某个调整没有生效，请重新运行 Apply——它会再次发送全部已暂存的内容。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Если твик не подействовал, повторно запустите Apply — он снова отправит весь подготовленный набор."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tweak が反映されなかった場合は、Apply を再実行してください——ステージ済みのセット全体が再送されます。"
+          }
+        }
+      }
+    },
+    "Imported files ride the PosterBoard page's own Apply when the Tendies toggle is staged. One apply carries at most 5 files and 10 descriptors in total — files past the limit stay here for a later apply and are named in the apply log.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imported files ride the PosterBoard page's own Apply when the Tendies toggle is staged. One apply carries at most 5 files and 10 descriptors in total — files past the limit stay here for a later apply and are named in the apply log."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File yang diimpor ikut Apply milik halaman PosterBoard sendiri saat toggle Tendies di-stage. Satu apply membawa maksimal 5 file dan 10 descriptor total — file yang melewati batas tetap di sini untuk apply berikutnya dan dinamai di log apply."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Các tệp đã nhập sẽ đi theo Apply riêng của trang PosterBoard khi công tắc Tendies được chuẩn bị. Một lần apply mang tối đa 5 tệp và 10 descriptor tổng cộng — các tệp vượt giới hạn sẽ ở lại đây cho lần apply sau và được nêu tên trong nhật ký apply."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导入的文件会在 Tendies 开关已暂存时，随 PosterBoard 页面自己的 Apply 一起发送。一次 Apply 最多携带 5 个文件和总计 10 个描述符——超出限制的文件会留在这里等待下一次 Apply，并在 Apply 日志中具名。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Импортированные файлы отправляются собственным Apply страницы PosterBoard, когда подготовлен переключатель Tendies. Одно применение несёт максимум 5 файлов и 10 дескрипторов всего — файлы сверх лимита остаются здесь для следующего применения и называются в журнале применения."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "読み込んだファイルは、Tendies トグルがステージされている場合、PosterBoard ページ独自の Apply で送信されます。1 回の Apply で運べるのは最大 5 ファイル、合計 10 descriptor までです——制限を超えたファイルは次回の Apply のためにここに残り、Apply ログに名前が記載されます。"
+          }
+        }
+      }
+    },
+    "Loaded: %@ — %@ key(s).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loaded: %@ — %@ key(s)."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dimuat: %@ — %@ key."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã tải: %@ — %@ phím."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已加载：%@——%@ 个按键。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Загружено: %@ — %@ клавиш(и)."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "読み込み済み：%@——%@ キー。"
+          }
+        }
+      }
+    },
+    "LocalDevVPN": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LocalDevVPN"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LocalDevVPN"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LocalDevVPN"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LocalDevVPN"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LocalDevVPN"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LocalDevVPN"
+          }
+        }
+      }
+    },
+    "Media copies held by WorkSlop: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Media copies held by WorkSlop: %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salinan media yang dipegang WorkSlop: %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Các bản sao media do WorkSlop giữ: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WorkSlop 持有的媒体副本：%@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Медиакопии, хранимые WorkSlop: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WorkSlop が保持しているメディアコピー：%@"
+          }
+        }
+      }
+    },
+    "NOT covered by Remove via iOS 27 Partial Restore: PosterBoard themes (use the PosterBoard page's own reset), icon themes (this method sends RemoveItemsNotRestored=false, so files omitted from the package are kept — use the Protective method for icon removal, iOS 27 only), AirCard passcode themes and Wallet skins (delivered outside backup files, so no backup-file inverse exists — neither Remove method removes them), and eligibility/Siri overrides (no file location in the Remove plan). Nothing here claims all tweaks are removed.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NOT covered by Remove via iOS 27 Partial Restore: PosterBoard themes (use the PosterBoard page's own reset), icon themes (this method sends RemoveItemsNotRestored=false, so files omitted from the package are kept — use the Protective method for icon removal, iOS 27 only), AirCard passcode themes and Wallet skins (delivered outside backup files, so no backup-file inverse exists — neither Remove method removes them), and eligibility/Siri overrides (no file location in the Remove plan). Nothing here claims all tweaks are removed."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TIDAK ter-cover oleh Remove via iOS 27 Partial Restore: tema PosterBoard (pakai reset milik halaman PosterBoard sendiri), tema ikon (metode ini mengirim RemoveItemsNotRestored=false, jadi file yang tidak ada di paket tetap dipertahankan — pakai metode Protective untuk penghapusan ikon, hanya iOS 27), tema passcode AirCard dan skin Wallet (dikirim di luar file backup, jadi tidak ada inverse file backup — tidak ada metode Remove yang menghapusnya), dan override eligibility/Siri (tidak ada lokasi file di rencana Remove). Tidak ada di sini yang mengklaim semua tweak terhapus."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KHÔNG được bao phủ bởi Remove qua iOS 27 Partial Restore: chủ đề PosterBoard (dùng reset riêng của trang PosterBoard), chủ đề biểu tượng (phương pháp này gửi RemoveItemsNotRestored=false, nên các tệp không có trong gói sẽ được giữ lại — dùng phương pháp Protective để xóa biểu tượng, chỉ iOS 27), chủ đề passcode AirCard và skin Wallet (được gửi ngoài các tệp sao lưu, nên không tồn tại nghịch đảo tệp sao lưu — không phương pháp Remove nào xóa chúng), và các ghi đè eligibility/Siri (không có vị trí tệp trong kế hoạch Remove). Không có gì ở đây khẳng định mọi tweak đều bị xóa."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不受通过 iOS 27 Partial Restore 的 Remove 覆盖：PosterBoard 主题（使用 PosterBoard 页面自己的重置）、图标主题（此方法发送 RemoveItemsNotRestored=false，因此不在包中的文件会被保留——图标删除请使用 Protective 方法，仅限 iOS 27）、AirCard 密码主题和 Wallet 皮肤（在备份文件之外发送，因此不存在备份文件逆操作——两种 Remove 方法都无法删除它们），以及 eligibility/Siri 覆盖（Remove 计划中没有文件位置）。此处没有任何内容声称所有调整都会被删除。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "НЕ покрывается Remove через iOS 27 Partial Restore: темы PosterBoard (используйте собственный сброс страницы PosterBoard), темы значков (этот метод отправляет RemoveItemsNotRestored=false, поэтому файлы, отсутствующие в пакете, сохраняются — для удаления значков используйте метод Protective, только iOS 27), темы пароля AirCard и скины Wallet (доставляются вне файлов резервных копий, поэтому обратного действия через файл резервной копии не существует — ни один метод Remove их не удаляет), а также переопределения eligibility/Siri (в плане Remove нет расположения файлов). Здесь ничего не утверждает, что все твики удалены."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27 Partial Restore 経由の Remove ではカバーされません：PosterBoard テーマ（PosterBoard ページ独自のリセットを使用）、アイコンテーマ（この方法は RemoveItemsNotRestored=false を送信するため、パッケージに含まれないファイルは保持されます——アイコン削除には Protective 方法を使用、iOS 27 のみ）、AirCard パスコードテーマと Wallet スキン（バックアップファイル外で配信されるため、バックアップファイルによる逆操作は存在しません——どちらの Remove 方法でも削除できません）、および eligibility/Siri オーバーライド（Remove 計画にファイル位置がありません）。ここでは、すべての tweak が削除されるとは主張していません。"
+          }
+        }
+      }
+    },
+    "Needs iOS 27 — the pairing host only appears in Settings on iOS 27 or later. On this iPhone, use Import pairing file above.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Needs iOS 27 — the pairing host only appears in Settings on iOS 27 or later. On this iPhone, use Import pairing file above."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Butuh iOS 27 — host pairing hanya muncul di Settings pada iOS 27 atau lebih baru. Di iPhone ini, pakai Import pairing file di atas."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cần iOS 27 — máy chủ ghép nối chỉ xuất hiện trong Settings trên iOS 27 trở lên. Trên iPhone này, hãy dùng Import pairing file ở trên."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要 iOS 27——配对主机仅在 iOS 27 或更高版本的 Settings 中出现。在这台 iPhone 上，请使用上方的 Import pairing file。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Требуется iOS 27 — хост сопряжения появляется в Settings только на iOS 27 или новее. На этом iPhone используйте Import pairing file выше."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27 が必要です——ペアリングホストは iOS 27 以降の Settings にのみ表示されます。この iPhone では、上の Import pairing file を使ってください。"
+          }
+        }
+      }
+    },
+    "Never force-quit the app while an apply runs: cancelling is best-effort, and a restore already in flight may finish or stop part-way.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Never force-quit the app while an apply runs: cancelling is best-effort, and a restore already in flight may finish or stop part-way."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jangan pernah force-quit app saat apply berjalan: pembatalan bersifat best-effort, dan restore yang sudah berjalan bisa selesai atau berhenti di tengah jalan."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không bao giờ buộc thoát ứng dụng trong khi quá trình apply đang chạy: việc hủy chỉ là best-effort, và quá trình khôi phục đang chạy có thể hoàn tất hoặc dừng giữa chừng."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 Apply 运行时切勿强制退出应用：取消只是尽力而为，已经在进行的恢复可能会完成，也可能中途停止。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Никогда не завершайте приложение принудительно во время применения: отмена выполняется по мере возможностей, а уже запущенное восстановление может завершиться или остановиться на полпути."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apply 実行中にアプリを強制終了しないでください：キャンセルはベストエフォートであり、実行中の復元は完了することも、途中で止まることもあります。"
+          }
+        }
+      }
+    },
+    "No cards found yet. Scan while Wallet is open, or come back after a scan — found cards are saved here.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No cards found yet. Scan while Wallet is open, or come back after a scan — found cards are saved here."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belum ada kartu ditemukan. Pindai saat Wallet terbuka, atau kembali setelah pemindaian — kartu yang ditemukan disimpan di sini."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa tìm thấy thẻ nào. Quét khi Wallet đang mở, hoặc quay lại sau khi quét — các thẻ đã tìm thấy được lưu tại đây."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚未找到卡片。请在 Wallet 打开时扫描，或扫描后回来——找到的卡片保存在这里。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Карт пока не найдено. Сканируйте, пока Wallet открыт, или вернитесь после сканирования — найденные карты сохраняются здесь."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カードはまだ見つかっていません。Wallet を開いた状態でスキャンするか、スキャン後に戻ってください——見つかったカードはここに保存されます。"
+          }
+        }
+      }
+    },
+    "Nothing has been logged yet. Staging a tweak or running Apply writes the first lines.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing has been logged yet. Staging a tweak or running Apply writes the first lines."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belum ada yang tercatat. Men-stage tweak atau menjalankan Apply menulis baris pertama."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa có gì được ghi lại. Chuẩn bị một tweak hoặc chạy Apply sẽ ghi những dòng đầu tiên."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚未记录任何内容。暂存调整或运行 Apply 会写入最初的几行。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пока ничего не записано. Подготовка твика или запуск Apply запишет первые строки."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "まだ何も記録されていません。tweak をステージするか Apply を実行すると、最初の行が書き込まれます。"
+          }
+        }
+      }
+    },
+    "Nothing recorded as applied. Tweaks are recorded here after a successful Apply — run Apply first.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing recorded as applied. Tweaks are recorded here after a successful Apply — run Apply first."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak ada yang tercatat sebagai applied. Tweak dicatat di sini setelah Apply berhasil — jalankan Apply dulu."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không có gì được ghi là đã áp dụng. Các tweak được ghi tại đây sau một lần Apply thành công — hãy chạy Apply trước."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有记录为已应用的内容。调整会在 Apply 成功后记录在这里——请先运行 Apply。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ничего не записано как применённое. Твики записываются здесь после успешного Apply — сначала запустите Apply."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "適用済みとして記録されたものはありません。tweak は Apply 成功後にここに記録されます——まず Apply を実行してください。"
+          }
+        }
+      }
+    },
+    "On iOS 27 a full protective backup of your data is taken before anything is written, but a backup cannot undo every kind of damage. The owner of this software (adnan.120hz) is NOT responsible for any damage, bootloop, or data loss.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On iOS 27 a full protective backup of your data is taken before anything is written, but a backup cannot undo every kind of damage. The owner of this software (adnan.120hz) is NOT responsible for any damage, bootloop, or data loss."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Di iOS 27, protective backup penuh atas datamu diambil sebelum apa pun ditulis, tapi backup tidak bisa membatalkan semua jenis kerusakan. Pemilik software ini (adnan.120hz) TIDAK bertanggung jawab atas kerusakan, bootloop, atau kehilangan data apa pun."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trên iOS 27, một bản sao lưu bảo vệ đầy đủ dữ liệu của bạn được lấy trước khi bất cứ thứ gì được ghi, nhưng bản sao lưu không thể hoàn tác mọi loại thiệt hại. Chủ sở hữu phần mềm này (adnan.120hz) KHÔNG chịu trách nhiệm về bất kỳ thiệt hại, bootloop, hay mất dữ liệu nào."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 iOS 27 上，在写入任何内容之前会先对你的数据进行完整的保护性备份，但备份无法撤销所有类型的损坏。本软件的所有者（adnan.120hz）不对任何损坏、bootloop 或数据丢失负责。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На iOS 27 полная защитная резервная копия ваших данных создаётся до любой записи, но резервная копия не может отменить любой ущерб. Владелец этого ПО (adnan.120hz) НЕ несёт ответственности за любой ущерб, bootloop или потерю данных."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27 では、何かを書き込む前にデータの完全な保護バックアップが取得されますが、バックアップですべての種類の損傷を元に戻せるわけではありません。このソフトウェアの所有者（adnan.120hz）は、いかなる損傷、bootloop、データ損失についても責任を負いません。"
+          }
+        }
+      }
+    },
+    "Open Apple Pay (double-click the Side button) and tap a card…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Apple Pay (double-click the Side button) and tap a card…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka Apple Pay (klik ganda tombol Side) dan ketuk sebuah kartu…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mở Apple Pay (nhấn đúp nút Side) và chạm vào một thẻ…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开 Apple Pay（双击 Side 按钮）并点按一张卡片…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Откройте Apple Pay (дважды нажмите боковую кнопку) и коснитесь карты…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Pay を開き（Side ボタンをダブルクリック）、カードをタップします…"
+          }
+        }
+      }
+    },
+    "Open Settings → Privacy & Security → Developer Mode and tap “Pair with %@”. Keep this app open in the background while you do it.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Settings → Privacy & Security → Developer Mode and tap “Pair with %@”. Keep this app open in the background while you do it."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka Settings → Privacy & Security → Developer Mode dan ketuk “Pair with %@”. Biarkan app ini tetap terbuka di latar belakang selagi kamu melakukannya."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mở Settings → Privacy & Security → Developer Mode và nhấn “Pair with %@”. Giữ ứng dụng này mở ở nền trong khi bạn thực hiện."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开 Settings → Privacy & Security → Developer Mode 并点按“Pair with %@”。操作期间请让本应用在后台保持打开。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Откройте Settings → Privacy & Security → Developer Mode и нажмите “Pair with %@”. Держите это приложение открытым в фоне, пока вы это делаете."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings → Privacy & Security → Developer Mode を開き、「Pair with %@」をタップします。その間、このアプリをバックグラウンドで開いたままにしてください。"
+          }
+        }
+      }
+    },
+    "Overrides ride along with the next Apply run — nothing is sent from this page alone. iOS 26 receives the classic status bar struct, iOS 27 the overrides archive.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overrides ride along with the next Apply run — nothing is sent from this page alone. iOS 26 receives the classic status bar struct, iOS 27 the overrides archive."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Override ikut Apply berikutnya — tidak ada yang dikirim dari halaman ini saja. iOS 26 menerima struct status bar klasik, iOS 27 menerima archive override."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Các ghi đè sẽ đi theo lần Apply tiếp theo — không có gì được gửi chỉ từ trang này. iOS 26 nhận struct thanh trạng thái cổ điển, iOS 27 nhận archive ghi đè."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "覆盖会随下一次 Apply 一起发送——仅从本页面不会发送任何内容。iOS 26 接收经典状态栏结构体，iOS 27 接收覆盖归档。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Переопределения отправляются со следующим запуском Apply — с этой страницы alone ничего не отправляется. iOS 26 получает классическую структуру строки состояния, iOS 27 — архив переопределений."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オーバーライドは次回の Apply と一緒に送信されます——このページ単独では何も送信されません。iOS 26 はクラシックなステータスバーの struct を受け取り、iOS 27 はオーバーライドのアーカイブを受け取ります。"
+          }
+        }
+      }
+    },
+    "PARTIAL, NOT device-proven: this run strips this app's WebClip folders from the pulled protective package and clears the staged set so the next Apply cannot re-send them. Whether the device deletes the folders already on the Home Screen is unproven — reboot manually afterwards and verify. Back up the device fully first; Find My must be OFF and the VPN tunnel must be up.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PARTIAL, NOT device-proven: this run strips this app's WebClip folders from the pulled protective package and clears the staged set so the next Apply cannot re-send them. Whether the device deletes the folders already on the Home Screen is unproven — reboot manually afterwards and verify. Back up the device fully first; Find My must be OFF and the VPN tunnel must be up."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PARTIAL, NOT device-proven: run ini menghapus folder WebClip app ini dari paket protective yang ditarik dan membersihkan set yang di-stage agar Apply berikutnya tidak bisa mengirimnya lagi. Apakah perangkat menghapus folder yang sudah ada di Home Screen belum terbukti — reboot manual setelahnya dan verifikasi. Cadangkan perangkat sepenuhnya dulu; Find My harus OFF dan terowongan VPN harus aktif."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PARTIAL, NOT device-proven: lần chạy này loại bỏ các thư mục WebClip của ứng dụng này khỏi gói bảo vệ đã lấy và xóa tập đã chuẩn bị để lần Apply tiếp theo không thể gửi lại chúng. Việc thiết bị có xóa các thư mục đã có trên Home Screen hay không vẫn chưa được chứng minh — hãy tự khởi động lại sau đó và xác minh. Sao lưu thiết bị đầy đủ trước; Find My phải TẮT và đường hầm VPN phải hoạt động."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PARTIAL，NOT device-proven：本次运行会从拉取的保护性包中剥离本应用的 WebClip 文件夹，并清除已暂存的集合，使下一次 Apply 无法再次发送它们。设备是否会删除主屏幕上已有的文件夹尚未证实——之后请手动重启并验证。请先完整备份设备；Find My 必须关闭，VPN 隧道必须处于开启状态。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PARTIAL, NOT device-proven: этот запуск удаляет папки WebClip этого приложения из полученного защитного пакета и очищает подготовленный набор, чтобы следующий Apply не мог отправить их повторно. Удаляет ли устройство папки, уже находящиеся на главном экране, не доказано — после этого вручную перезагрузитесь и проверьте. Сначала полностью создайте резервную копию устройства; Find My должен быть ВЫКЛЮЧЕН, а VPN-туннель должен работать."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PARTIAL、NOT device-proven：この実行では、取得した保護パッケージからこのアプリの WebClip フォルダを除去し、ステージ済みセットを消去して、次回の Apply で再送されないようにします。デバイスがホーム画面にすでにあるフォルダを削除するかどうかは未証明です——その後、手動で再起動して確認してください。まずデバイスを完全にバックアップし、Find My を OFF にし、VPN トンネルを有効にしてください。"
+          }
+        }
+      }
+    },
+    "PIN: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PIN: %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PIN: %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PIN: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PIN：%@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PIN: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PIN：%@"
+          }
+        }
+      }
+    },
+    "Poster slice cuts one photo across the keypad grid; circle keys cut round tiles. Or set keys one by one with the key picker (circular crop).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poster slice cuts one photo across the keypad grid; circle keys cut round tiles. Or set keys one by one with the key picker (circular crop)."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poster slice memotong satu foto melintasi grid keypad; tombol lingkaran memotong tile bulat. Atau atur tombol satu per satu dengan key picker (crop melingkar)."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poster slice cắt một ảnh xuyên qua lưới bàn phím; các phím tròn cắt các ô tròn. Hoặc đặt từng phím một bằng key picker (cắt tròn)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poster slice 将一张照片切分到整个键盘网格；圆形按键切出圆形图块。或者用 key picker（圆形裁剪）逐个设置按键。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poster slice разрезает одно фото по сетке клавиатуры; круглые клавиши вырезают круглые плитки. Или настройте клавиши по одной с помощью key picker (круглая обрезка)."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poster slice は1枚の写真をキーパッドのグリッド全体に切り分けます；円形キーは丸いタイルを切り出します。または key picker（円形クロップ）でキーを1つずつ設定します。"
+          }
+        }
+      }
+    },
+    "PosterBoard runs through a protective backup and restore, on iOS 26 and 27. It never rides general Apply.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PosterBoard runs through a protective backup and restore, on iOS 26 and 27. It never rides general Apply."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PosterBoard berjalan lewat protective backup dan restore, di iOS 26 dan 27. Ia tidak pernah ikut Apply umum."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PosterBoard chạy qua bản sao lưu bảo vệ và khôi phục, trên iOS 26 và 27. Nó không bao giờ đi theo Apply chung."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PosterBoard 通过保护性备份和恢复运行，支持 iOS 26 和 27。它从不随通用 Apply 一起发送。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PosterBoard работает через защитную резервную копию и восстановление, на iOS 26 и 27. Он никогда не отправляется с общим Apply."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PosterBoard は iOS 26 と 27 で保護バックアップと復元を経て動作します。汎用 Apply と一緒に送信されることはありません。"
+          }
+        }
+      }
+    },
+    "Preview and export never touch the device. Only the Flash button writes, over AirLift.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preview and export never touch the device. Only the Flash button writes, over AirLift."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pratinjau dan ekspor tidak pernah menyentuh perangkat. Hanya tombol Flash yang menulis, lewat AirLift."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xem trước và xuất không bao giờ chạm vào thiết bị. Chỉ nút Flash ghi, qua AirLift."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "预览和导出从不触碰设备。只有 Flash 按钮会通过 AirLift 写入。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Предпросмотр и экспорт никогда не касаются устройства. Только кнопка Flash записывает, через AirLift."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プレビューとエクスポートはデバイスに一切触れません。書き込むのは AirLift 経由の Flash ボタンのみです。"
+          }
+        }
+      }
+    },
+    "Preview only — what you see here is the local render, not a device write.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preview only — what you see here is the local render, not a device write."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hanya pratinjau — yang kamu lihat di sini adalah render lokal, bukan penulisan ke perangkat."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chỉ xem trước — những gì bạn thấy ở đây là bản render cục bộ, không phải ghi lên thiết bị."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅预览——你在这里看到的是本地渲染，而不是设备写入。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Только предпросмотр — то, что вы видите здесь, является локальным рендером, а не записью на устройство."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プレビューのみ——ここで見ているものはローカルレンダーであり、デバイスへの書き込みではありません。"
+          }
+        }
+      }
+    },
+    "Pulls a protective backup first, then restores stock files. Device-proven on iOS 27 on 2026-10-23 for this path.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulls a protective backup first, then restores stock files. Device-proven on iOS 27 on 2026-10-23 for this path."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menarik protective backup dulu, lalu mengembalikan file stock. Device-proven di iOS 27 pada 2026-10-23 untuk jalur ini."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lấy bản sao lưu bảo vệ trước, rồi khôi phục các tệp gốc. Device-proven trên iOS 27 vào 2026-10-23 cho đường dẫn này."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "先拉取保护性备份，然后恢复原厂文件。此路径已于 2026-10-23 在 iOS 27 上 device-proven。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сначала создаёт защитную резервную копию, затем восстанавливает стандартные файлы. Device-proven на iOS 27 2026-10-23 для этого пути."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "まず保護バックアップを取得し、次に純正ファイルを復元します。このパスは 2026-10-23 に iOS 27 で device-proven です。"
+          }
+        }
+      }
+    },
+    "Raw %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raw %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raw %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thô %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "原始 %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сырое %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "生 %@"
+          }
+        }
+      }
+    },
+    "Raw value: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raw value: %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nilai raw: %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giá trị thô: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "原始值：%@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сырое значение: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "生の値：%@"
+          }
+        }
+      }
+    },
+    "Removal resets this whole file to stock — every tweak listed here turns off together.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removal resets this whole file to stock — every tweak listed here turns off together."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removal me-reset seluruh file ini ke stock — setiap tweak yang tercantum di sini mati bersamaan."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removal đặt lại toàn bộ tệp này về gốc — mọi tweak được liệt kê ở đây sẽ tắt cùng nhau."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removal 会将整个文件重置为原厂状态——此处列出的每个调整都会一起关闭。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removal сбрасывает весь этот файл к стандартному состоянию — все перечисленные здесь твики отключаются вместе."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removal はこのファイル全体を純正状態にリセットします——ここに listed されたすべての tweak が一緒にオフになります。"
+          }
+        }
+      }
+    },
+    "Replaces the signal bars with the raw numeric value, the way field-test mode shows it.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replaces the signal bars with the raw numeric value, the way field-test mode shows it."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mengganti bar sinyal dengan nilai numerik mentah, seperti yang ditampilkan mode field-test."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thay thế các vạch sóng bằng giá trị số thô, giống như cách chế độ field-test hiển thị."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用原始数值替换信号格，就像 field-test 模式显示的那样。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Заменяет полоски сигнала сырым числовым значением, как это показывает режим field-test."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "電波バーを、field-test モードが表示するような生の数値に置き換えます。"
+          }
+        }
+      }
+    },
+    "Scan finds your cards from Wallet's own logs while you open Apple Pay — no card numbers are read, only the card identifier Wallet logs. Cards stay saved here so you can flash later without the card in the reader.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan finds your cards from Wallet's own logs while you open Apple Pay — no card numbers are read, only the card identifier Wallet logs. Cards stay saved here so you can flash later without the card in the reader."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pemindaian menemukan kartumu dari log Wallet sendiri saat kamu membuka Apple Pay — tidak ada nomor kartu yang dibaca, hanya identifier kartu yang dicatat Wallet. Kartu tetap tersimpan di sini agar kamu bisa flash nanti tanpa kartu di reader."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quét tìm thẻ của bạn từ nhật ký riêng của Wallet khi bạn mở Apple Pay — không đọc số thẻ, chỉ đọc định danh thẻ mà Wallet ghi lại. Các thẻ vẫn được lưu tại đây để bạn có thể flash sau mà không cần thẻ trong đầu đọc."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "扫描会在你打开 Apple Pay 时从 Wallet 自己的日志中找到你的卡片——不会读取卡号，只读取 Wallet 记录的卡片标识符。卡片保存在这里，以便你以后无需将卡片放在读卡器中即可刷入。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сканирование находит ваши карты из собственных журналов Wallet, пока вы открываете Apple Pay — номера карт не читаются, только идентификатор карты, который записывает Wallet. Карты остаются сохранёнными здесь, чтобы вы могли прошить их позже без карты в считывателе."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スキャンは、Apple Pay を開いている間に Wallet 自身のログからあなたのカードを見つけます——カード番号は読み取られず、Wallet が記録するカード識別子のみが読み取られます。カードはここに保存されたままになるため、後でリーダーにカードがなくてもフラッシュできます。"
+          }
+        }
+      }
+    },
+    "Shown at the bottom of the lock screen (LockScreenFootnote in SharedDeviceConfiguration.plist). Type the text and tap the round checkmark to save it — a saved text stages the footnote for the next Apply; clearing the field and saving un-stages it again. The text itself stays saved on this phone until you overwrite it.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shown at the bottom of the lock screen (LockScreenFootnote in SharedDeviceConfiguration.plist). Type the text and tap the round checkmark to save it — a saved text stages the footnote for the next Apply; clearing the field and saving un-stages it again. The text itself stays saved on this phone until you overwrite it."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ditampilkan di bawah lock screen (LockScreenFootnote di SharedDeviceConfiguration.plist). Ketik teks dan ketuk tanda centang bulat untuk menyimpannya — teks yang tersimpan men-stage footnote untuk Apply berikutnya; mengosongkan kolom dan menyimpan akan membatalkannya lagi. Teks itu sendiri tetap tersimpan di HP ini sampai kamu menimpanya."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiển thị ở dưới cùng của màn hình khóa (LockScreenFootnote trong SharedDeviceConfiguration.plist). Nhập văn bản và nhấn dấu kiểm tròn để lưu — văn bản đã lưu sẽ chuẩn bị footnote cho lần Apply tiếp theo; xóa trường và lưu sẽ hủy chuẩn bị trở lại. Bản thân văn bản vẫn được lưu trên điện thoại này cho đến khi bạn ghi đè lên."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示在锁屏底部（SharedDeviceConfiguration.plist 中的 LockScreenFootnote）。输入文本并点按圆形对勾以保存——保存的文本会为下一次 Apply 暂存 footnote；清空字段并保存会再次取消暂存。文本本身会一直保存在这台手机上，直到你覆盖它。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показывается внизу экрана блокировки (LockScreenFootnote в SharedDeviceConfiguration.plist). Введите текст и нажмите круглую галочку, чтобы сохранить — сохранённый текст подготовит сноску для следующего Apply; очистка поля и сохранение снова отменит подготовку. Сам текст остаётся сохранённым на этом телефоне, пока вы его не перезапишете."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ロック画面の下部に表示されます（SharedDeviceConfiguration.plist 内の LockScreenFootnote）。テキストを入力し、丸いチェックマークをタップして保存します——保存されたテキストは次回の Apply 用に footnote をステージします；フィールドを空にして保存すると再びステージ解除されます。テキスト自体は上書きするまでこの電話に保存されたままです。"
+          }
+        }
+      }
+    },
+    "Skin for %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skin for %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skin untuk %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skin cho %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 的皮肤"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скин для %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 用スキン"
+          }
+        }
+      }
+    },
+    "SolariumCornerRadius = %@ (tap to set the number)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SolariumCornerRadius = %@ (tap to set the number)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SolariumCornerRadius = %@ (ketuk untuk mengatur angka)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SolariumCornerRadius = %@ (chạm để đặt số)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SolariumCornerRadius = %@（点按以设置数字）"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SolariumCornerRadius = %@ (коснитесь, чтобы задать число)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SolariumCornerRadius = %@（タップして数値を設定）"
+          }
+        }
+      }
+    },
+    "Staged (%@)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Staged (%@)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Di-stage (%@)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã chuẩn bị (%@)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已暂存（%@）"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подготовлено (%@)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ステージ済み（%@）"
+          }
+        }
+      }
+    },
+    "Staged icons are sent on the next Apply. Unstaging stops them being sent again; a clip already on the Home Screen can be deleted there like any bookmark (long-press it) — these clips are never removal-locked.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Staged icons are sent on the next Apply. Unstaging stops them being sent again; a clip already on the Home Screen can be deleted there like any bookmark (long-press it) — these clips are never removal-locked."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ikon yang di-stage dikirim pada Apply berikutnya. Membatalkan stage menghentikannya dikirim lagi; clip yang sudah ada di Home Screen bisa dihapus di sana seperti bookmark apa pun (tekan lama) — clip ini tidak pernah removal-locked."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Các biểu tượng đã chuẩn bị được gửi trong lần Apply tiếp theo. Hủy chuẩn bị sẽ ngăn chúng được gửi lại; một clip đã có trên Home Screen có thể bị xóa tại đó như bất kỳ bookmark nào (nhấn giữ) — các clip này không bao giờ bị khóa xóa."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已暂存的图标会在下一次 Apply 时发送。取消暂存会阻止它们再次发送；主屏幕上已有的 clip 可以像任何书签一样在那里删除（长按）——这些 clip 从不被锁定删除。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подготовленные значки отправляются при следующем Apply. Отмена подготовки останавливает их повторную отправку; clip, уже находящийся на главном экране, можно удалить там, как любую закладку (долгое нажатие) — эти clip никогда не блокируются от удаления."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ステージ済みのアイコンは次回の Apply で送信されます。ステージ解除すると再送が止まります；ホーム画面にすでにあるクリップは、他のブックマークと同様にそこで削除できます（長押し）——これらのクリップが削除ロックされることはありません。"
+          }
+        }
+      }
+    },
+    "Status : ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status : "
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status : "
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status : "
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status : "
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status : "
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status : "
+          }
+        }
+      }
+    },
+    "Stock leaves an item alone. Shown and Hidden force the item on or off. On iOS 27 the item list is ignored — the archive cannot carry it — and only the fields above are delivered.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stock leaves an item alone. Shown and Hidden force the item on or off. On iOS 27 the item list is ignored — the archive cannot carry it — and only the fields above are delivered."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stock membiarkan item apa adanya. Shown dan Hidden memaksa item menyala atau mati. Di iOS 27 daftar item diabaikan — archive tidak bisa membawanya — dan hanya field di atas yang dikirim."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stock để nguyên một mục. Shown và Hidden ép mục bật hoặc tắt. Trên iOS 27 danh sách mục bị bỏ qua — archive không thể mang nó — và chỉ các trường ở trên được gửi."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stock 不会动该项目。Shown 和 Hidden 会强制开启或关闭该项目。在 iOS 27 上，项目列表会被忽略——归档无法携带它——只有上方的字段会被发送。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stock оставляет элемент как есть. Shown и Hidden принудительно включают или выключают элемент. На iOS 27 список элементов игнорируется — архив не может его нести — и доставляются только поля выше."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stock は項目をそのままにします。Shown と Hidden は項目を強制的にオン／オフします。iOS 27 では項目リストは無視されます——アーカイブがそれを運べないため——上のフィールドのみが送信されます。"
+          }
+        }
+      }
+    },
+    "The device confirmed the restore. Restart your iPhone manually (Settings → General → Shut Down), then check that your photos, videos and data are back. Files created after the backup was made were not deleted by this restore.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The device confirmed the restore. Restart your iPhone manually (Settings → General → Shut Down), then check that your photos, videos and data are back. Files created after the backup was made were not deleted by this restore."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perangkat mengonfirmasi restore. Restart iPhone kamu secara manual (Settings → General → Shut Down), lalu periksa apakah foto, video, dan datamu kembali. File yang dibuat setelah backup dibuat tidak dihapus oleh restore ini."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thiết bị đã xác nhận quá trình khôi phục. Tự khởi động lại iPhone của bạn (Settings → General → Shut Down), rồi kiểm tra xem ảnh, video và dữ liệu của bạn đã trở lại chưa. Các tệp được tạo sau khi bản sao lưu được tạo đã không bị xóa bởi lần khôi phục này."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设备已确认恢复。请手动重启你的 iPhone（Settings → General → Shut Down），然后检查你的照片、视频和数据是否已恢复。在备份创建之后创建的文件不会被此次恢复删除。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Устройство подтвердило восстановление. Вручную перезагрузите iPhone (Settings → General → Shut Down), затем проверьте, вернулись ли ваши фото, видео и данные. Файлы, созданные после создания резервной копии, этим восстановлением не удалялись."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "デバイスが復元を確認しました。iPhone を手動で再起動し（Settings → General → Shut Down）、写真、ビデオ、データが戻っているか確認してください。バックアップ作成後に作成されたファイルは、この復元では削除されませんでした。"
+          }
+        }
+      }
+    },
+    "The engine finished and the device confirmed the restore. Now restart your iPhone so SpringBoard picks up the new files.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The engine finished and the device confirmed the restore. Now restart your iPhone so SpringBoard picks up the new files."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Engine selesai dan perangkat mengonfirmasi restore. Sekarang restart iPhone kamu agar SpringBoard mengambil file baru."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Engine đã hoàn tất và thiết bị đã xác nhận quá trình khôi phục. Bây giờ hãy khởi động lại iPhone để SpringBoard nhận các tệp mới."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "引擎已完成，设备已确认恢复。现在请重启你的 iPhone，以便 SpringBoard 获取新文件。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Движок завершил работу, и устройство подтвердило восстановление. Теперь перезагрузите iPhone, чтобы SpringBoard подхватил новые файлы."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "エンジンが完了し、デバイスが復元を確認しました。SpringBoard が新しいファイルを取り込むよう、iPhone を再起動してください。"
+          }
+        }
+      }
+    },
+    "The engine finished and the device confirmed the restore. Reboot from Settings → General → Shut Down, then verify the tweaks.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The engine finished and the device confirmed the restore. Reboot from Settings → General → Shut Down, then verify the tweaks."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Engine selesai dan perangkat mengonfirmasi restore. Reboot dari Settings → General → Shut Down, lalu verifikasi tweak-nya."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Engine đã hoàn tất và thiết bị đã xác nhận quá trình khôi phục. Khởi động lại từ Settings → General → Shut Down, rồi xác minh các tweak."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "引擎已完成，设备已确认恢复。请从 Settings → General → Shut Down 重启，然后验证调整。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Движок завершил работу, и устройство подтвердило восстановление. Перезагрузитесь из Settings → General → Shut Down, затем проверьте твики."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "エンジンが完了し、デバイスが復元を確認しました。Settings → General → Shut Down から再起動し、tweak を確認してください。"
+          }
+        }
+      }
+    },
+    "The engine stopped at a checkpoint after your cancel request. If a restore was already in flight it may have finished or stopped part-way — re-run Apply to complete the changes, and restart your iPhone afterwards either way.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The engine stopped at a checkpoint after your cancel request. If a restore was already in flight it may have finished or stopped part-way — re-run Apply to complete the changes, and restart your iPhone afterwards either way."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Engine berhenti di checkpoint setelah permintaan batalmu. Jika restore sudah berjalan, ia bisa selesai atau berhenti di tengah jalan — jalankan ulang Apply untuk menyelesaikan perubahan, dan restart iPhone kamu setelahnya dalam keadaan apa pun."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Engine đã dừng ở một điểm kiểm tra sau yêu cầu hủy của bạn. Nếu quá trình khôi phục đã đang chạy, nó có thể đã hoàn tất hoặc dừng giữa chừng — hãy chạy lại Apply để hoàn tất các thay đổi, và khởi động lại iPhone của bạn sau đó trong mọi trường hợp."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "引擎在你的取消请求后停在了一个检查点。如果恢复已经在进行中，它可能已完成，也可能中途停止——请重新运行 Apply 以完成更改，之后无论如何都要重启你的 iPhone。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Движок остановился на контрольной точке после вашего запроса отмены. Если восстановление уже выполнялось, оно могло завершиться или остановиться на полпути — повторно запустите Apply, чтобы завершить изменения, и в любом случае после этого перезагрузите iPhone."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "エンジンはキャンセル要求の後、チェックポイントで停止しました。復元がすでに実行中だった場合、完了したか途中で止まった可能性があります——変更を完了するために Apply を再実行し、いずれにせよその後 iPhone を再起動してください。"
+          }
+        }
+      }
+    },
+    "The file(s) are reset to stock through the same pipeline as Apply. This cannot be undone except by applying the tweaks again.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file(s) are reset to stock through the same pipeline as Apply. This cannot be undone except by applying the tweaks again."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File-file itu di-reset ke stock lewat pipeline yang sama seperti Apply. Ini tidak bisa dibatalkan kecuali dengan menerapkan tweak lagi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Các tệp được đặt lại về gốc qua cùng pipeline như Apply. Điều này không thể hoàn tác trừ khi áp dụng lại các tweak."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这些文件通过与 Apply 相同的管道重置为原厂状态。除非再次应用调整，否则无法撤销。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Файлы сбрасываются к стандартному состоянию через тот же конвейер, что и Apply. Это нельзя отменить, кроме как применив твики снова."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ファイルは Apply と同じパイプラインで純正状態にリセットされます。tweak を再度適用しない限り、元に戻すことはできません。"
+          }
+        }
+      }
+    },
+    "The record only knows applies from the build that introduced it. Tweaks applied earlier still sit in these files — resetting one to stock is harmless even if nothing was applied to it. Restart the iPhone afterwards.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The record only knows applies from the build that introduced it. Tweaks applied earlier still sit in these files — resetting one to stock is harmless even if nothing was applied to it. Restart the iPhone afterwards."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Catatan itu hanya mengenal apply dari build yang memperkenalkannya. Tweak yang diterapkan lebih awal masih ada di file-file ini — me-reset satu ke stock tidak berbahaya meski tidak ada yang diterapkan padanya. Restart iPhone setelahnya."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bản ghi chỉ biết các lần apply từ bản build đã giới thiệu nó. Các tweak được áp dụng trước đó vẫn nằm trong các tệp này — đặt lại một cái về gốc là vô hại ngay cả khi không có gì được áp dụng cho nó. Khởi động lại iPhone sau đó."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "该记录只了解引入它的构建版本之后的 Apply。更早应用的调整仍存在于这些文件中——即使没有对某个文件应用过任何内容，将其重置为原厂状态也是无害的。之后请重启 iPhone。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запись знает только применения из сборки, которая её ввела. Твики, применённые ранее, всё ещё находятся в этих файлах — сброс одного из них к стандартному состоянию безвреден, даже если к нему ничего не применялось. После этого перезагрузите iPhone."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この記録は、それを導入したビルド以降の Apply のみを認識します。以前に適用された tweak はこれらのファイルにまだ残っています——何も適用されていないものを純正状態にリセットしても無害です。その後 iPhone を再起動してください。"
+          }
+        }
+      }
+    },
+    "The zip is the backup itself — share it like any normal file (Save to Files, AirDrop, and more). It is not installed: it is a file you save, and Restore All Data later reads it from Files.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The zip is the backup itself — share it like any normal file (Save to Files, AirDrop, and more). It is not installed: it is a file you save, and Restore All Data later reads it from Files."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zip itu adalah backup itu sendiri — bagikan seperti file biasa (Save to Files, AirDrop, dan lainnya). Ia tidak diinstal: ia adalah file yang kamu simpan, dan Restore All Data nanti membacanya dari Files."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File zip chính là bản sao lưu — chia sẻ nó như bất kỳ tệp bình thường nào (Save to Files, AirDrop, và hơn nữa). Nó không được cài đặt: nó là tệp bạn lưu, và Restore All Data sau đó sẽ đọc nó từ Files."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "该 zip 就是备份本身——像任何普通文件一样分享它（Save to Files、AirDrop 等）。它不是被安装的：它是你保存的一个文件，Restore All Data 之后会从 Files 中读取它。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zip — это сама резервная копия: поделитесь им, как любым обычным файлом (Save to Files, AirDrop и т. д.). Он не устанавливается: это файл, который вы сохраняете, а Restore All Data позже читает его из Files."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zip はバックアップそのものです——通常のファイルと同様に共有してください（Save to Files、AirDrop など）。これはインストールされるものではありません：保存するファイルであり、Restore All Data が後で Files から読み取ります。"
+          }
+        }
+      }
+    },
+    "These are safety copies of photos and videos WorkSlop pulled during earlier applies. The originals stay on the phone — clearing only removes WorkSlop's copies, and frees space the iOS 27 backup check counts.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "These are safety copies of photos and videos WorkSlop pulled during earlier applies. The originals stay on the phone — clearing only removes WorkSlop's copies, and frees space the iOS 27 backup check counts."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ini adalah salinan keamanan foto dan video yang ditarik WorkSlop selama apply sebelumnya. Yang asli tetap di HP — membersihkan hanya menghapus salinan WorkSlop, dan membebaskan ruang yang dihitung pemeriksaan backup iOS 27."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đây là các bản sao an toàn của ảnh và video mà WorkSlop đã lấy trong các lần apply trước. Bản gốc vẫn ở trên điện thoại — việc xóa chỉ loại bỏ các bản sao của WorkSlop, và giải phóng dung lượng mà kiểm tra sao lưu iOS 27 tính đến."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这些是 WorkSlop 在之前的 Apply 中拉取的照片和视频的安全副本。原件仍保留在手机上——清除只会删除 WorkSlop 的副本，并释放 iOS 27 备份检查所计算的空间。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Это безопасные копии фото и видео, которые WorkSlop получил во время предыдущих применений. Оригиналы остаются на телефоне — очистка удаляет только копии WorkSlop и освобождает место, которое учитывает проверка резервного копирования iOS 27."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "これらは、以前の Apply 中に WorkSlop が取得した写真とビデオの安全コピーです。オリジナルは電話に残ります——消去すると WorkSlop のコピーだけが削除され、iOS 27 バックアップチェックがカウントする容量が解放されます。"
+          }
+        }
+      }
+    },
+    "This clears ALL descriptors in these areas, including stock wallpapers — not just wallpapers this app delivered:\n%@\n\nPosterBoard rebuilds its index from what remains after a reboot. Per-wallpaper removal is not possible: delivered descriptors are randomised and no record maps them back to packs.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This clears ALL descriptors in these areas, including stock wallpapers — not just wallpapers this app delivered:\n%@\n\nPosterBoard rebuilds its index from what remains after a reboot. Per-wallpaper removal is not possible: delivered descriptors are randomised and no record maps them back to packs."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ini menghapus SEMUA descriptor di area ini, termasuk wallpaper bawaan — bukan hanya wallpaper yang dikirim app ini:\n%@\n\nPosterBoard membangun ulang indeksnya dari yang tersisa setelah reboot. Penghapusan per-wallpaper tidak mungkin: descriptor yang dikirim diacak dan tidak ada catatan yang memetakannya kembali ke pack."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Điều này xóa TẤT CẢ các descriptor trong các khu vực này, kể cả hình nền gốc — không chỉ các hình nền mà ứng dụng này đã gửi:\n%@\n\nPosterBoard xây dựng lại chỉ mục từ những gì còn lại sau khi khởi động lại. Không thể xóa từng hình nền: các descriptor đã gửi được ngẫu nhiên hóa và không có bản ghi nào ánh xạ chúng trở lại các pack."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这会清除这些区域中的所有描述符，包括自带壁纸——而不仅仅是本应用发送的壁纸：\n%@\n\n重启后，PosterBoard 会根据剩余内容重建索引。无法逐张删除壁纸：已发送的描述符是随机化的，没有任何记录能将它们映射回 pack。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Это очищает ВСЕ дескрипторы в этих областях, включая штатные обои — а не только обои, доставленные этим приложением:\n%@\n\nPosterBoard перестроит индекс из того, что останется после перезагрузки. Удаление по отдельным обоям невозможно: доставленные дескрипторы рандомизированы, и нет записи, отображающей их обратно в pack."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "これにより、これらの領域の descriptor がすべて消去されます（純正壁紙を含む——このアプリが配信した壁紙だけではありません）：\n%@\n\n再起動後、PosterBoard は残ったものからインデックスを再構築します。壁紙ごとの削除はできません：配信された descriptor はランダム化されており、それらを pack に戻す記録はありません。"
+          }
+        }
+      }
+    },
+    "This device is running iOS %@. WorkSlop 4.0 supports iOS 26.0 through 27.x.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This device is running iOS %@. WorkSlop 4.0 supports iOS 26.0 through 27.x."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perangkat ini menjalankan iOS %@. WorkSlop 4.0 mendukung iOS 26.0 sampai 27.x."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thiết bị này đang chạy iOS %@. WorkSlop 4.0 hỗ trợ iOS 26.0 đến 27.x."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此设备正在运行 iOS %@。WorkSlop 4.0 支持 iOS 26.0 至 27.x。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Это устройство работает на iOS %@. WorkSlop 4.0 поддерживает iOS 26.0–27.x."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このデバイスは iOS %@ を実行しています。WorkSlop 4.0 は iOS 26.0 から 27.x までをサポートします。"
+          }
+        }
+      }
+    },
+    "This removes WorkSlop's safety copies of your photos and videos (%@). The originals on this iPhone are not touched.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This removes WorkSlop's safety copies of your photos and videos (%@). The originals on this iPhone are not touched."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ini menghapus salinan keamanan foto dan videomu milik WorkSlop (%@). Yang asli di iPhone ini tidak disentuh."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Điều này xóa các bản sao an toàn của ảnh và video của bạn thuộc WorkSlop (%@). Các bản gốc trên iPhone này không bị chạm vào."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这会删除属于 WorkSlop 的你的照片和视频的安全副本（%@）。这台 iPhone 上的原件不会被触碰。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Это удаляет безопасные копии ваших фото и видео от WorkSlop (%@). Оригиналы на этом iPhone не затрагиваются."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "これにより、WorkSlop のあなたの写真とビデオの安全コピー（%@）が削除されます。この iPhone 上のオリジナルには触れません。"
+          }
+        }
+      }
+    },
+    "Type the radius by hand or use the stepper (0–60). 0 = fully square corners. The value is saved as you type — or tap the round checkmark to save and go back — and is written with the next Apply, together with the SolariumInsetsAndCornerRadiusEnabled flag — the same pair the desktop writes.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type the radius by hand or use the stepper (0–60). 0 = fully square corners. The value is saved as you type — or tap the round checkmark to save and go back — and is written with the next Apply, together with the SolariumInsetsAndCornerRadiusEnabled flag — the same pair the desktop writes."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ketik radius secara manual atau pakai stepper (0–60). 0 = sudut sepenuhnya kotak. Nilai tersimpan saat kamu mengetik — atau ketuk tanda centang bulat untuk menyimpan dan kembali — dan ditulis pada Apply berikutnya, bersama flag SolariumInsetsAndCornerRadiusEnabled — pasangan yang sama seperti yang ditulis desktop."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhập bán kính bằng tay hoặc dùng stepper (0–60). 0 = góc hoàn toàn vuông. Giá trị được lưu khi bạn nhập — hoặc nhấn dấu kiểm tròn để lưu và quay lại — và được ghi trong lần Apply tiếp theo, cùng với flag SolariumInsetsAndCornerRadiusEnabled — cùng cặp mà desktop ghi."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "手动输入半径或使用步进器（0–60）。0 = 完全方形的角。数值会在你输入时保存——或者点按圆形对勾以保存并返回——并在下一次 Apply 时与 SolariumInsetsAndCornerRadiusEnabled 标志一起写入——与桌面版写入的同一对。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Введите радиус вручную или используйте степпер (0–60). 0 = полностью квадратные углы. Значение сохраняется по мере ввода — или нажмите круглую галочку, чтобы сохранить и вернуться — и записывается при следующем Apply вместе с флагом SolariumInsetsAndCornerRadiusEnabled — той же парой, что записывает десктоп."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "半径を手入力するか、ステッパー（0–60）を使ってください。0 = 完全に四角い角です。値は入力とともに保存されます——または丸いチェックマークをタップして保存して戻ります——そして次回の Apply で、SolariumInsetsAndCornerRadiusEnabled フラグと一緒に書き込まれます——デスクトップが書き込むのと同じペアです。"
+          }
+        }
+      }
+    },
+    "WARNING — iOS 27 only. Back up the device fully first. Find My must be OFF and the VPN tunnel must be up. This method is NOT device-proven: Partial Restore ingestion on iOS 27 is unproven, the status-bar archive file name is unpinned, and a live SystemStatus process may rewrite the status-bar archive after restore. Reboot manually afterwards and verify each area plus the log. It does not fix data loss and does not bring back files created after the apply. Files not in the reset package are NOT deleted (RemoveItemsNotRestored is sent as false).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WARNING — iOS 27 only. Back up the device fully first. Find My must be OFF and the VPN tunnel must be up. This method is NOT device-proven: Partial Restore ingestion on iOS 27 is unproven, the status-bar archive file name is unpinned, and a live SystemStatus process may rewrite the status-bar archive after restore. Reboot manually afterwards and verify each area plus the log. It does not fix data loss and does not bring back files created after the apply. Files not in the reset package are NOT deleted (RemoveItemsNotRestored is sent as false)."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PERINGATAN — hanya iOS 27. Cadangkan perangkat sepenuhnya dulu. Find My harus OFF dan terowongan VPN harus aktif. Metode ini NOT device-proven: ingestion Partial Restore di iOS 27 belum terbukti, nama file archive status-bar belum terpin, dan proses SystemStatus yang hidup bisa menulis ulang archive status-bar setelah restore. Reboot manual setelahnya dan verifikasi setiap area plus log. Ia tidak memperbaiki kehilangan data dan tidak mengembalikan file yang dibuat setelah apply. File yang tidak ada di paket reset TIDAK dihapus (RemoveItemsNotRestored dikirim sebagai false)."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CẢNH BÁO — chỉ iOS 27. Sao lưu thiết bị đầy đủ trước. Find My phải TẮT và đường hầm VPN phải hoạt động. Phương pháp này NOT device-proven: việc ingestion Partial Restore trên iOS 27 chưa được chứng minh, tên tệp archive thanh trạng thái chưa được ghim, và một tiến trình SystemStatus đang chạy có thể ghi đè archive thanh trạng thái sau khi khôi phục. Tự khởi động lại sau đó và xác minh từng khu vực cộng với nhật ký. Nó không sửa lỗi mất dữ liệu và không mang lại các tệp được tạo sau lần apply. Các tệp không có trong gói reset KHÔNG bị xóa (RemoveItemsNotRestored được gửi dưới dạng false)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "警告——仅限 iOS 27。请先完整备份设备。Find My 必须关闭，VPN 隧道必须处于开启状态。此方法 NOT device-proven：iOS 27 上的 Partial Restore 摄入尚未证实，状态栏归档文件名尚未固定，活动的 SystemStatus 进程可能会在恢复后重写状态栏归档。之后请手动重启并验证每个区域及日志。它不能修复数据丢失，也不能带回在 Apply 之后创建的文件。不在重置包中的文件不会被删除（RemoveItemsNotRestored 以 false 发送）。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ПРЕДУПРЕЖДЕНИЕ — только iOS 27. Сначала полностью создайте резервную копию устройства. Find My должен быть ВЫКЛЮЧЕН, а VPN-туннель должен работать. Этот метод NOT device-proven: приём Partial Restore на iOS 27 не доказан, имя файла архива строки состояния не закреплено, а живой процесс SystemStatus может переписать архив строки состояния после восстановления. После этого вручную перезагрузитесь и проверьте каждую область и журнал. Он не исправляет потерю данных и не возвращает файлы, созданные после применения. Файлы, отсутствующие в пакете сброса, НЕ удаляются (RemoveItemsNotRestored отправляется как false)."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "警告——iOS 27 のみ。まずデバイスを完全にバックアップしてください。Find My は OFF、VPN トンネルは有効でなければなりません。この方法は NOT device-proven です：iOS 27 での Partial Restore の取り込みは未証明であり、ステータスバーアーカイブのファイル名は固定されておらず、稼働中の SystemStatus プロセスが復元後にステータスバーアーカイブを書き換える可能性があります。その後、手動で再起動し、各領域とログを確認してください。データ損失を修正するものではなく、Apply 後に作成されたファイルを取り戻すものでもありません。リセットパッケージに含まれないファイルは削除されません（RemoveItemsNotRestored は false として送信されます）。"
+          }
+        }
+      }
+    },
+    "When on, every apply also writes the two skip-setup files, ahead of the tweaks, so the device skips the Setup Assistant screens after a restore. On by default — the same default as the reference.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When on, every apply also writes the two skip-setup files, ahead of the tweaks, so the device skips the Setup Assistant screens after a restore. On by default — the same default as the reference."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saat aktif, setiap apply juga menulis dua file skip-setup, mendahului tweak, agar perangkat melewati layar Setup Assistant setelah restore. Aktif secara default — default yang sama seperti referensi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khi bật, mỗi lần apply cũng ghi hai tệp skip-setup, trước các tweak, để thiết bị bỏ qua các màn hình Setup Assistant sau khi khôi phục. Bật theo mặc định — cùng mặc định như bản tham chiếu."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开启后，每次 Apply 还会在调整之前写入两个 skip-setup 文件，以便设备在恢复后跳过 Setup Assistant 界面。默认开启——与参考版本相同的默认值。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Когда включено, каждое применение также записывает два файла skip-setup, перед твиками, чтобы устройство пропускало экраны Setup Assistant после восстановления. Включено по умолчанию — то же значение по умолчанию, что и у эталона."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オンの場合、各 Apply では tweak の前に 2 つの skip-setup ファイルも書き込まれ、復元後にデバイスが Setup Assistant の画面をスキップします。デフォルトでオン——参照版と同じデフォルトです。"
+          }
+        }
+      }
+    },
+    "White point of the glass highlight, 0.0–1.0 in 0.05 steps. 1.0 is full white (the stock value). The value is saved as you move the slider and is written with the next Apply.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "White point of the glass highlight, 0.0–1.0 in 0.05 steps. 1.0 is full white (the stock value). The value is saved as you move the slider and is written with the next Apply."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "White point dari highlight kaca, 0.0–1.0 dalam langkah 0.05. 1.0 adalah putih penuh (nilai stock). Nilai tersimpan saat kamu menggeser slider dan ditulis pada Apply berikutnya."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Điểm trắng của highlight kính, 0.0–1.0 theo bước 0.05. 1.0 là trắng hoàn toàn (giá trị gốc). Giá trị được lưu khi bạn di chuyển thanh trượt và được ghi trong lần Apply tiếp theo."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "玻璃高光的白点，0.0–1.0，步长 0.05。1.0 为纯白（原厂值）。数值会在你移动滑块时保存，并在下一次 Apply 时写入。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Белая точка стеклянного блика, 0.0–1.0 с шагом 0.05. 1.0 — полный белый (штатное значение). Значение сохраняется при движении ползунка и записывается при следующем Apply."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ガラスハイライトのホワイトポイント、0.0–1.0 を 0.05 刻みで。1.0 は完全な白（純正値）です。値はスライダーを動かすと保存され、次回の Apply で書き込まれます。"
+          }
+        }
+      }
+    },
+    "WorkSlop Mobile is free software, licensed under the GNU Affero General Public License v3.0 or later.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WorkSlop Mobile is free software, licensed under the GNU Affero General Public License v3.0 or later."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WorkSlop Mobile adalah software gratis, dilisensikan di bawah GNU Affero General Public License v3.0 atau lebih baru."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WorkSlop Mobile là phần mềm tự do, được cấp phép theo GNU Affero General Public License v3.0 trở lên."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WorkSlop Mobile 是自由软件，根据 GNU Affero General Public License v3.0 或更高版本授权。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WorkSlop Mobile — свободное программное обеспечение, лицензированное по GNU Affero General Public License v3.0 или новее."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WorkSlop Mobile はフリーソフトウェアであり、GNU Affero General Public License v3.0 以降の下でライセンスされています。"
+          }
+        }
+      }
+    },
+    "WorkSlop %@ is out. You're on %@.\n\n%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WorkSlop %@ is out. You're on %@.\n\n%@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WorkSlop %@ sudah rilis. Kamu memakai %@.\n\n%@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WorkSlop %@ đã ra mắt. Bạn đang dùng %@.\n\n%@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WorkSlop %@ 已发布。你当前使用的是 %@。\n\n%@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WorkSlop %@ вышел. У вас %@.\n\n%@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WorkSlop %@ がリリースされました。あなたは %@ を使用中です。\n\n%@"
+          }
+        }
+      }
+    },
+    "Your device backup must NOT be encrypted, otherwise the apply is refused before anything is written.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your device backup must NOT be encrypted, otherwise the apply is refused before anything is written."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup perangkatmu TIDAK BOLEH terenkripsi, kalau tidak apply ditolak sebelum apa pun ditulis."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bản sao lưu thiết bị của bạn KHÔNG ĐƯỢC mã hóa, nếu không quá trình apply sẽ bị từ chối trước khi bất cứ thứ gì được ghi."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的设备备份不得加密，否则 Apply 会在写入任何内容之前被拒绝。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Резервная копия вашего устройства НЕ должна быть зашифрована, иначе применение будет отклонено до любой записи."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "デバイスのバックアップは暗号化されていてはいけません。暗号化されていると、何も書き込まれる前に Apply が拒否されます。"
+          }
+        }
+      }
+    },
+    "%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@"
+          }
+        }
+      }
+    },
+    "%@ icons": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ icons"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ikon"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ biểu tượng"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 个图标"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ значков"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ アイコン"
+          }
+        }
+      }
+    },
+    "%@ (%@) — saved in Files. The local All Data package and zip were deleted, so this Files copy is the kept backup. Nothing on the phone was changed or restored, so there is nothing to restart for.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (%@) — saved in Files. The local All Data package and zip were deleted, so this Files copy is the kept backup. Nothing on the phone was changed or restored, so there is nothing to restart for."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (%@) — tersimpan di Files. Paket All Data lokal dan zip sudah dihapus, jadi salinan Files ini adalah backup yang disimpan. Tidak ada yang diubah atau dipulihkan di HP, jadi tidak ada yang perlu di-restart."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (%@) — đã lưu trong Files. Gói All Data cục bộ và file zip đã bị xóa, nên bản sao Files này là bản sao lưu được giữ lại. Không có gì trên điện thoại bị thay đổi hay khôi phục, nên không có gì cần khởi động lại."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@（%@）——已保存在 Files 中。本地 All Data 包和 zip 已删除，因此这个 Files 副本就是保留的备份。手机上没有任何内容被更改或恢复，因此无需重启。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (%@) — сохранено в Files. Локальный пакет All Data и zip удалены, поэтому эта копия Files является сохранённой резервной копией. На телефоне ничего не изменено и не восстановлено, поэтому перезагружать нечего."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@（%@）——Files に保存されました。ローカルの All Data パッケージと zip は削除されたため、この Files コピーが保持されるバックアップです。電話上で変更も復元もされていないため、再起動する必要はありません。"
+          }
+        }
+      }
+    },
+    "%@ (%@) — saved in WorkSlop's storage on this phone as a safety copy you keep outside any restore. Nothing on the phone was changed or restored, so there is nothing to restart for.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (%@) — saved in WorkSlop's storage on this phone as a safety copy you keep outside any restore. Nothing on the phone was changed or restored, so there is nothing to restart for."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (%@) — tersimpan di penyimpanan WorkSlop di HP ini sebagai salinan keamanan yang kamu simpan di luar restore apa pun. Tidak ada yang diubah atau dipulihkan di HP, jadi tidak ada yang perlu di-restart."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (%@) — đã lưu trong bộ nhớ của WorkSlop trên điện thoại này dưới dạng bản sao an toàn mà bạn giữ ngoài mọi lần khôi phục. Không có gì trên điện thoại bị thay đổi hay khôi phục, nên không có gì cần khởi động lại."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@（%@）——已作为安全副本保存在这台手机上的 WorkSlop 存储中，独立于任何恢复。手机上没有任何内容被更改或恢复，因此无需重启。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (%@) — сохранено в хранилище WorkSlop на этом телефоне как безопасная копия, хранимая вне любого восстановления. На телефоне ничего не изменено и не восстановлено, поэтому перезагружать нечего."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@（%@）——この電話上の WorkSlop ストレージに、復元とは別の安全コピーとして保存されました。電話上で変更も復元もされていないため、再起動する必要はありません。"
+          }
+        }
+      }
+    },
+    "iOS 26: Partial restore (sparse restore, no wipe). iOS 27: a protective backup of all data is taken first, the tweaks are injected into it, and the modified backup is restored.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 26: Partial restore (sparse restore, no wipe). iOS 27: a protective backup of all data is taken first, the tweaks are injected into it, and the modified backup is restored."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 26: Partial restore (sparse restore, tanpa wipe). iOS 27: protective backup atas semua data diambil dulu, tweak disuntikkan ke dalamnya, dan backup yang dimodifikasi dipulihkan."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 26: Partial restore (khôi phục thưa, không xóa). iOS 27: bản sao lưu bảo vệ của tất cả dữ liệu được lấy trước, các tweak được đưa vào đó, và bản sao lưu đã sửa đổi được khôi phục."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 26：Partial restore（稀疏恢复，不擦除）。iOS 27：先对所有数据进行保护性备份，将调整注入其中，然后恢复修改后的备份。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 26: Partial restore (разреженное восстановление, без очистки). iOS 27: сначала создаётся защитная резервная копия всех данных, в неё внедряются твики, а затем восстанавливается изменённая резервная копия."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 26：Partial restore（スパース復元、ワイプなし）。iOS 27：まずすべてのデータの保護バックアップを取得し、そこに tweak を注入してから、変更されたバックアップを復元します。"
+          }
+        }
+      }
+    },
+    "iOS 26: partial (sparse) restore. Only the staged files are delivered - no full backup, no wipe, no reboot by the app.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 26: partial (sparse) restore. Only the staged files are delivered - no full backup, no wipe, no reboot by the app."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 26: partial (sparse) restore. Hanya file yang di-stage yang dikirim - tanpa backup penuh, tanpa wipe, tanpa reboot oleh app."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 26: partial (sparse) restore. Chỉ các tệp đã chuẩn bị được gửi - không có bản sao lưu đầy đủ, không xóa, không khởi động lại bởi ứng dụng."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 26：partial（稀疏）restore。仅发送已暂存的文件——没有完整备份，没有擦除，应用不会重启。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 26: partial (sparse) restore. Доставляются только подготовленные файлы — без полной резервной копии, без очистки, без перезагрузки приложением."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 26：partial（スパース）restore。ステージ済みのファイルのみが送信されます——完全バックアップなし、ワイプなし、アプリによる再起動なし。"
+          }
+        }
+      }
+    },
+    "iOS 27 Partial Restore needs iOS 27 — this device reports iOS %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27 Partial Restore needs iOS 27 — this device reports iOS %@."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27 Partial Restore membutuhkan iOS 27 — perangkat ini melaporkan iOS %@."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27 Partial Restore cần iOS 27 — thiết bị này báo cáo iOS %@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27 Partial Restore 需要 iOS 27——此设备报告为 iOS %@。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27 Partial Restore требует iOS 27 — это устройство сообщает iOS %@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27 Partial Restore には iOS 27 が必要です——このデバイスは iOS %@ と報告しています。"
+          }
+        }
+      }
+    },
+    "iOS 27 Partial Restore: the stock files are restored WITHOUT a protective backup first. Back up the device fully first. This method is NOT device-proven. This cannot be undone except by applying the tweaks again.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27 Partial Restore: the stock files are restored WITHOUT a protective backup first. Back up the device fully first. This method is NOT device-proven. This cannot be undone except by applying the tweaks again."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27 Partial Restore: file stock dipulihkan TANPA protective backup dulu. Cadangkan perangkat sepenuhnya dulu. Metode ini NOT device-proven. Ini tidak bisa dibatalkan kecuali dengan menerapkan tweak lagi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27 Partial Restore: các tệp gốc được khôi phục mà KHÔNG có bản sao lưu bảo vệ trước. Sao lưu thiết bị đầy đủ trước. Phương pháp này NOT device-proven. Điều này không thể hoàn tác trừ khi áp dụng lại các tweak."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27 Partial Restore：原厂文件在没有先进行保护性备份的情况下恢复。请先完整备份设备。此方法 NOT device-proven。除非再次应用调整，否则无法撤销。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27 Partial Restore: стандартные файлы восстанавливаются БЕЗ предварительного создания защитной резервной копии. Сначала полностью создайте резервную копию устройства. Этот метод NOT device-proven. Это нельзя отменить, кроме как применив твики снова."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27 Partial Restore：純正ファイルは保護バックアップなしに復元されます。まずデバイスを完全にバックアップしてください。この方法は NOT device-proven です。tweak を再度適用しない限り、元に戻すことはできません。"
+          }
+        }
+      }
+    },
+    "iOS 27 method only: per-component material keys, not a system-wide Liquid Glass off switch. Control Center does not necessarily follow these keys. Nothing in this menu is device-proven on iOS 27 yet.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27 method only: per-component material keys, not a system-wide Liquid Glass off switch. Control Center does not necessarily follow these keys. Nothing in this menu is device-proven on iOS 27 yet."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hanya metode iOS 27: key material per-komponen, bukan sakelar off Liquid Glass system-wide. Control Center belum tentu mengikuti key ini. Tidak ada di menu ini yang device-proven di iOS 27."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chỉ phương pháp iOS 27: các key vật liệu theo từng thành phần, không phải công tắc tắt Liquid Glass toàn hệ thống. Control Center không nhất thiết tuân theo các key này. Không có gì trong menu này là device-proven trên iOS 27."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅限 iOS 27 方法：按组件的材料键，而非系统范围的 Liquid Glass 关闭开关。Control Center 不一定遵循这些键。此菜单中的任何内容在 iOS 27 上均尚未 device-proven。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Только метод iOS 27: ключи материалов по компонентам, а не общесистемный выключатель Liquid Glass. Control Center не обязательно следует этим ключам. Ничего в этом меню ещё не является device-proven на iOS 27."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27 方式のみ：システム全体の Liquid Glass オフスイッチではなく、コンポーネントごとのマテリアルキーです。Control Center が必ずしもこれらのキーに従うとは限りません。このメニューの内容は、iOS 27 ではまだ device-proven ではありません。"
+          }
+        }
+      }
+    },
+    "iOS 27: a protective backup of all your data is taken first, the tweaks are injected into it, and the modified backup is restored. The app does not reboot the phone - restart it yourself afterwards. If it ever gets stuck on the Apple logo, force-restart it (Volume Up, Volume Down, hold the Side button).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27: a protective backup of all your data is taken first, the tweaks are injected into it, and the modified backup is restored. The app does not reboot the phone - restart it yourself afterwards. If it ever gets stuck on the Apple logo, force-restart it (Volume Up, Volume Down, hold the Side button)."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27: protective backup atas semua datamu diambil dulu, tweak disuntikkan ke dalamnya, dan backup yang dimodifikasi dipulihkan. App tidak me-reboot HP - restart sendiri setelahnya. Jika pernah macet di logo Apple, force-restart (Volume Up, Volume Down, tahan tombol Side)."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27: bản sao lưu bảo vệ của tất cả dữ liệu của bạn được lấy trước, các tweak được đưa vào đó, và bản sao lưu đã sửa đổi được khôi phục. Ứng dụng không khởi động lại điện thoại - hãy tự khởi động lại sau đó. Nếu nó từng kẹt ở logo Apple, hãy force-restart (Volume Up, Volume Down, giữ nút Side)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27：先对你的所有数据进行保护性备份，将调整注入其中，然后恢复修改后的备份。应用不会重启手机——之后请自行重启。如果它卡在 Apple 标志上，请强制重启（Volume Up、Volume Down、按住 Side 按钮）。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27: сначала создаётся защитная резервная копия всех ваших данных, в неё внедряются твики, а затем восстанавливается изменённая резервная копия. Приложение не перезагружает телефон — перезагрузите его сами после этого. Если он когда-нибудь застрянет на логотипе Apple, принудительно перезагрузите его (Volume Up, Volume Down, удерживайте боковую кнопку)."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27：まずすべてのデータの保護バックアップを取得し、そこに tweak を注入してから、変更されたバックアップを復元します。アプリは電話を再起動しません——その後、自分で再起動してください。Apple ロゴで止まった場合は、強制再起動してください（Volume Up、Volume Down、Side ボタンを長押し）。"
+          }
+        }
+      }
+    },
+    "now": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "now"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sekarang"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bây giờ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "现在"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "сейчас"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今"
+          }
+        }
+      }
+    },
+    "⚠️ Disable OTA on iOS 27: the app attempts to disable OTA daemons via disabled.plist, but this is NOT device-proven on iOS 27. Disabling daemons is not the same as a permanent block — this is NOT a permanent OTA block, and there is no permanent unsupervised OTA block that an app can deliver on iOS 27. What can only delay updates: turn off Automatic Updates in Settings (delay only, not a block) and, on a supervised device with MDM, a deferral of up to 90 days (delay only).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⚠️ Disable OTA on iOS 27: the app attempts to disable OTA daemons via disabled.plist, but this is NOT device-proven on iOS 27. Disabling daemons is not the same as a permanent block — this is NOT a permanent OTA block, and there is no permanent unsupervised OTA block that an app can deliver on iOS 27. What can only delay updates: turn off Automatic Updates in Settings (delay only, not a block) and, on a supervised device with MDM, a deferral of up to 90 days (delay only)."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⚠️ Nonaktifkan OTA di iOS 27: app mencoba menonaktifkan daemon OTA via disabled.plist, tapi ini NOT device-proven di iOS 27. Menonaktifkan daemon tidak sama dengan blok permanen — ini BUKAN blok OTA permanen, dan tidak ada blok OTA permanen tanpa supervisi yang bisa dikirim app di iOS 27. Yang hanya bisa menunda update: matikan Automatic Updates di Settings (hanya delay, bukan blok) dan, di perangkat supervised dengan MDM, penundaan hingga 90 hari (hanya delay)."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⚠️ Tắt OTA trên iOS 27: ứng dụng cố gắng tắt các daemon OTA qua disabled.plist, nhưng điều này NOT device-proven trên iOS 27. Tắt daemon không giống như chặn vĩnh viễn — đây KHÔNG phải chặn OTA vĩnh viễn, và không có chặn OTA vĩnh viễn không giám sát nào mà ứng dụng có thể gửi trên iOS 27. Những gì chỉ có thể trì hoãn cập nhật: tắt Automatic Updates trong Settings (chỉ trì hoãn, không phải chặn) và, trên thiết bị được giám sát có MDM, hoãn tối đa 90 ngày (chỉ trì hoãn)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⚠️ 在 iOS 27 上禁用 OTA：本应用尝试通过 disabled.plist 禁用 OTA 守护进程，但这在 iOS 27 上 NOT device-proven。禁用守护进程不等于永久屏蔽——这不是永久 OTA 屏蔽，而且在 iOS 27 上没有任何应用可以提供的无监督永久 OTA 屏蔽。只能延迟更新的方法：在 Settings 中关闭 Automatic Updates（仅延迟，不是屏蔽），以及在有 MDM 的受监督设备上，最长 90 天的延迟（仅延迟）。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⚠️ Отключить OTA на iOS 27: приложение пытается отключить демонов OTA через disabled.plist, но это NOT device-proven на iOS 27. Отключение демонов — не то же самое, что постоянная блокировка — это НЕ постоянная блокировка OTA, и не существует постоянной неконтролируемой блокировки OTA, которую приложение может доставить на iOS 27. Что может только отсрочить обновления: отключите Automatic Updates в Settings (только отсрочка, не блокировка) и, на контролируемом устройстве с MDM, отсрочку до 90 дней (только отсрочка)."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⚠️ iOS 27 で OTA を無効化：アプリは disabled.plist 経由で OTA デーモンを無効化しようとしますが、これは iOS 27 では NOT device-proven です。デーモンを無効化することは恒久的なブロックとは異なります——これは恒久的な OTA ブロックではなく、iOS 27 でアプリが提供できる無監督の恒久的 OTA ブロックは存在しません。更新を遅らせるだけのもの：Settings で Automatic Updates をオフにする（遅延のみ、ブロックではない）、および MDM 付きの管理対象デバイスでの最大 90 日の延期（遅延のみ）。"
+          }
+        }
+      }
+    },
+    "⚠️ Find My iPhone must be OFF before applying. With it on, the device refuses the restore (error 211) after the backup has already run. Turn it off in Settings → your name → Find My → Find My iPhone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⚠️ Find My iPhone must be OFF before applying. With it on, the device refuses the restore (error 211) after the backup has already run. Turn it off in Settings → your name → Find My → Find My iPhone."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⚠️ Find My iPhone harus OFF sebelum applying. Jika aktif, perangkat menolak restore (error 211) setelah backup sudah berjalan. Matikan di Settings → namamu → Find My → Find My iPhone."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⚠️ Find My iPhone phải TẮT trước khi áp dụng. Nếu bật, thiết bị sẽ từ chối khôi phục (lỗi 211) sau khi bản sao lưu đã chạy. Tắt nó trong Settings → tên của bạn → Find My → Find My iPhone."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⚠️ 在应用之前，Find My iPhone 必须关闭。如果开启，设备会在备份已经运行后拒绝恢复（错误 211）。请在 Settings → 你的名字 → Find My → Find My iPhone 中关闭它。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⚠️ Find My iPhone должен быть ВЫКЛЮЧЕН перед применением. Если он включён, устройство отклонит восстановление (ошибка 211) после того, как резервная копия уже создана. Отключите его в Settings → ваше имя → Find My → Find My iPhone."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⚠️ 適用前に Find My iPhone を OFF にする必要があります。オンの場合、バックアップがすでに実行された後、デバイスは復元を拒否します（エラー 211）。Settings → あなたの名前 → Find My → Find My iPhone でオフにしてください。"
+          }
+        }
+      }
+    },
+    "Partial Restore cannot delete icon bookmarks: it sends RemoveItemsNotRestored=false, so files omitted from the package are kept. Switch the method to Protective (iOS 27 only) for icon removal.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partial Restore cannot delete icon bookmarks: it sends RemoveItemsNotRestored=false, so files omitted from the package are kept. Switch the method to Protective (iOS 27 only) for icon removal."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partial Restore tidak bisa menghapus bookmark ikon: metode ini mengirim RemoveItemsNotRestored=false, jadi file yang tidak ada di paket tetap dipertahankan. Ganti metodenya ke Protective (hanya iOS 27) untuk penghapusan ikon."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partial Restore không thể xóa dấu trang biểu tượng: phương pháp này gửi RemoveItemsNotRestored=false, nên các tệp không có trong gói sẽ được giữ lại. Chuyển phương pháp sang Protective (chỉ iOS 27) để xóa biểu tượng."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partial Restore 无法删除图标书签：此方法发送 RemoveItemsNotRestored=false，因此不在包中的文件会被保留。如需删除图标，请将方法切换为 Protective（仅限 iOS 27）。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partial Restore не может удалить закладки значков: этот метод отправляет RemoveItemsNotRestored=false, поэтому файлы, отсутствующие в пакете, сохраняются. Для удаления значков переключите метод на Protective (только iOS 27)."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partial Restore ではアイコンのブックマークを削除できません：この方法は RemoveItemsNotRestored=false を送信するため、パッケージに含まれないファイルは保持されます。アイコン削除には方法を Protective（iOS 27 のみ）に切り替えてください。"
+          }
+        }
+      }
+    },
+    "Partial restore on iOS 26; on iOS 27 a protective backup is taken first, then the modified backup is restored.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partial restore on iOS 26; on iOS 27 a protective backup is taken first, then the modified backup is restored."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partial restore di iOS 26; di iOS 27, protective backup diambil dulu, lalu backup yang sudah diubah di-restore."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khôi phục từng phần trên iOS 26; trên iOS 27, bản sao lưu bảo vệ được tạo trước, sau đó bản sao lưu đã sửa đổi được khôi phục."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 26 上为部分恢复；iOS 27 上先进行保护性备份，然后恢复修改后的备份。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Частичное восстановление на iOS 26; на iOS 27 сначала создаётся защитная резервная копия, затем восстанавливается изменённая копия."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 26 では部分復元、iOS 27 ではまず保護バックアップを作成し、その後変更済みバックアップを復元します。"
+          }
+        }
+      }
+    },
+    "Carrier name, fake 5G, signal bars, custom time text and per-item show/hide — written by the status bar override engine and delivered with Apply.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carrier name, fake 5G, signal bars, custom time text and per-item show/hide — written by the status bar override engine and delivered with Apply."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nama operator, 5G palsu, bar sinyal, teks waktu kustom, dan tampil/sembunyi per item — ditulis oleh engine status bar override dan dikirim bersama Apply."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tên nhà mạng, 5G giả, vạch sóng, văn bản giờ tùy chỉnh và hiển thị/ẩn từng mục — được ghi bởi engine ghi đè thanh trạng thái và gửi kèm Apply."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "运营商名称、假 5G、信号格、自定义时间文本和逐项显示/隐藏——由状态栏覆盖引擎写入，随 Apply 一起发送。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Название оператора, фальшивый 5G, полоски сигнала, пользовательский текст времени и показ/скрытие по пунктам — записываются движком переопределения строки состояния и доставляются вместе с Apply."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キャリア名、偽 5G、信号バー、カスタム時刻テキスト、項目ごとの表示/非表示——ステータスバー上書きエンジンによって書き込まれ、Apply とともに送信されます。"
+          }
+        }
+      }
+    },
+    "The iOS 18 icon pack by catwithabaloon, delivered as Home Screen web clips — the original app icons are never modified.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The iOS 18 icon pack by catwithabaloon, delivered as Home Screen web clips — the original app icons are never modified."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paket ikon iOS 18 oleh catwithabaloon, dikirim sebagai web clip Home Screen — ikon app asli tidak pernah diubah."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gói biểu tượng iOS 18 của catwithabaloon, được gửi dưới dạng web clip trên Màn hình chính — các biểu tượng ứng dụng gốc không bao giờ bị sửa đổi."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "由 catwithabaloon 制作的 iOS 18 图标包，以主屏幕网页剪辑形式发送——原始应用图标从不被修改。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пакет значков iOS 18 от catwithabaloon, доставляется в виде веб-клипов главного экрана — исходные значки приложений никогда не изменяются."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "catwithabaloon による iOS 18 アイコンパック。ホーム画面の Web クリップとして配信され、元のアプリのアイコンが変更されることはありません。"
+          }
+        }
+      }
+    },
+    "PosterBoard Files": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PosterBoard Files"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File PosterBoard"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tệp PosterBoard"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PosterBoard 文件"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Файлы PosterBoard"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PosterBoard ファイル"
+          }
+        }
+      }
+    },
+    "About WorkSlop": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About WorkSlop"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tentang WorkSlop"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giới thiệu WorkSlop"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关于 WorkSlop"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "О WorkSlop"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WorkSlop について"
+          }
+        }
+      }
+    },
+    "Icon Themes": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Icon Themes"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tema Ikon"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chủ đề biểu tượng"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "图标主题"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Темы значков"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アイコンテーマ"
+          }
+        }
+      }
+    },
+    "Adjust Photo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adjust Photo"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesuaikan Foto"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Điều chỉnh ảnh"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "调整照片"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Настроить фото"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "写真を調整"
+          }
+        }
+      }
+    },
+    "Light Icons": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Light Icons"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ikon Terang"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biểu tượng Sáng"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "浅色图标"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Светлые значки"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ライトアイコン"
+          }
+        }
+      }
+    },
+    "Dark Icons": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dark Icons"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ikon Gelap"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biểu tượng Tối"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "深色图标"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тёмные значки"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ダークアイコン"
+          }
+        }
+      }
+    },
+    "Tinted Icons": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tinted Icons"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ikon Berwarna"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biểu tượng Tô màu"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "着色图标"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Оттенённые значки"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ティントアイコン"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

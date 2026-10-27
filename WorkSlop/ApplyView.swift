@@ -320,7 +320,7 @@ struct ApplyView: View {
                 .foregroundStyle(.secondary)
             }
         }
-        .navigationTitle("Apply")
+        .navigationTitle(LocalizedStringKey("Apply"))
         .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $showRestartSheet) {
             NavigationStack {
@@ -345,7 +345,7 @@ struct ApplyView: View {
                             .foregroundStyle(.secondary)
                     }
                 }
-                .navigationTitle("Restart your iPhone")
+                .navigationTitle(LocalizedStringKey("Restart your iPhone"))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .confirmationAction) {

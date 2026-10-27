@@ -189,7 +189,7 @@ struct WalletCardView: View {
             }
         }
         .listStyle(.insetGrouped)
-        .navigationTitle("Wallet Card Skins")
+        .navigationTitle(LocalizedStringKey("Wallet Card Skins"))
         .navigationBarTitleDisplayMode(.inline)
         .task {
             deviceVersion = await AirCardPageVersion.resolve()
@@ -417,7 +417,7 @@ struct WalletPhotoCropView: View {
             }
             .padding()
             .background(Color(uiColor: .systemGroupedBackground))
-            .navigationTitle("Adjust Photo")
+            .navigationTitle(LocalizedStringKey("Adjust Photo"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

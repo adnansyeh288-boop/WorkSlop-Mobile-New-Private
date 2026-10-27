@@ -53,7 +53,7 @@ struct HighlightWhiteView: View {
             }
             .scrollContentBackground(.hidden)
         }
-        .navigationTitle("White Glass Highlight")
+        .navigationTitle(LocalizedStringKey("White Glass Highlight"))
         .navigationBarTitleDisplayMode(.inline)
         .onAppear { value = HighlightWhiteStore.value }
     }

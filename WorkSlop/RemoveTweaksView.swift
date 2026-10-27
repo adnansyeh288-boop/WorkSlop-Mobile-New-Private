@@ -299,8 +299,8 @@ struct RemoveTweaksView: View {
                 Text("Icon themes")
             } footer: {
                 Text(removeMethod == .ios27PartialRestore
-                    ? "Partial Restore cannot delete icon bookmarks: it sends RemoveItemsNotRestored=false, so files omitted from the package are kept. Switch the method to Protective (iOS 27 only) for icon removal."
-                    : "PARTIAL, NOT device-proven: this run strips this app's WebClip folders from the pulled protective package and clears the staged set so the next Apply cannot re-send them. Whether the device deletes the folders already on the Home Screen is decided by its removing phase and is unproven — reboot manually afterwards and verify the bookmarks are gone and do not come back after restart. Back up the device fully first; Find My must be OFF and the VPN tunnel must be up.")
+                    ? LocalizedStringKey("Partial Restore cannot delete icon bookmarks: it sends RemoveItemsNotRestored=false, so files omitted from the package are kept. Switch the method to Protective (iOS 27 only) for icon removal.")
+                    : LocalizedStringKey("PARTIAL, NOT device-proven: this run strips this app's WebClip folders from the pulled protective package and clears the staged set so the next Apply cannot re-send them. Whether the device deletes the folders already on the Home Screen is decided by its removing phase and is unproven — reboot manually afterwards and verify the bookmarks are gone and do not come back after restart. Back up the device fully first; Find My must be OFF and the VPN tunnel must be up."))
             }
         }
     }
@@ -411,7 +411,7 @@ struct RemoveTweaksView: View {
             }
             .scrollContentBackground(.hidden)
         }
-        .navigationTitle("Remove Tweaks")
+        .navigationTitle(LocalizedStringKey("Remove Tweaks"))
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
             record = AppliedTweaksStore.load()

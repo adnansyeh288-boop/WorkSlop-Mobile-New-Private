@@ -52,7 +52,7 @@ struct PosterBoardFilesView: View {
             }
         }
         .listStyle(.insetGrouped)
-        .navigationTitle("PosterBoard Files")
+        .navigationTitle(LocalizedStringKey("PosterBoard Files"))
         .navigationBarTitleDisplayMode(.inline)
         .fileImporter(isPresented: $importing,
                       allowedContentTypes: [UTType(filenameExtension: "tendies") ?? .data],

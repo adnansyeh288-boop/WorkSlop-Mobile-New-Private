@@ -63,7 +63,7 @@ struct LogView: View {
                 .padding(.vertical, 8)
             }
         }
-        .navigationTitle("Log")
+        .navigationTitle(LocalizedStringKey("Log"))
         .navigationBarTitleDisplayMode(.inline)
         .onAppear { reload() }
     }

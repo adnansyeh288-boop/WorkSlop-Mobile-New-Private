@@ -162,7 +162,7 @@ struct TunnelInfoView: View {
                         .font(.footnote).foregroundStyle(.secondary)
                 }
             }
-            .navigationTitle("VPN tunnel")
+            .navigationTitle(LocalizedStringKey("VPN tunnel"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {

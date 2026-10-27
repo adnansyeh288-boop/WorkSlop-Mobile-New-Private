@@ -110,7 +110,7 @@ struct SettingsView: View {
                 Text("This removes WorkSlop's safety copies of your photos and videos (\(formatBytes(mediaStoreBytes))). The originals on this iPhone are not touched.")
             }
         }
-        .navigationTitle("Settings")
+        .navigationTitle(LocalizedStringKey("Settings"))
         .navigationBarTitleDisplayMode(.inline)
     }
 

@@ -50,7 +50,7 @@ struct AllTweaksView: View {
             }
             .scrollContentBackground(.hidden)
         }
-        .navigationTitle("All Tweaks")
+        .navigationTitle(LocalizedStringKey("All Tweaks"))
         .navigationBarTitleDisplayMode(.inline)
     }
 }
@@ -201,7 +201,7 @@ struct TweakListView: View {
                 } footer: {
                     if isLiquidGlass27 {
                         Text("iOS 27 method only: per-component material keys, not a system-wide Liquid Glass off switch. Control Center does not necessarily follow these keys. Nothing in this menu is device-proven on iOS 27 yet.")
-                    } else if let footer = group.footer { Text(footer) }
+                    } else if let footer = group.footer { Text(LocalizedStringKey(footer)) }
                 }
                 if group.id == "PosterBoard" {
                     // PosterBoard's own Apply and Remove live here and on
@@ -219,7 +219,7 @@ struct TweakListView: View {
             .modifier(ShellListInsets(enabled: embedded))
             .deferredMount(memoryKey: "tweaklist-\(group.id)")
         }
-        .navigationTitle(embedded ? "" : group.id)
+        .navigationTitle(LocalizedStringKey(embedded ? "" : group.id))
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
             cornerRadiusShown = CornerRadiusStore.value

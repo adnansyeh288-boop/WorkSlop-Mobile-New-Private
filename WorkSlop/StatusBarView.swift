@@ -124,7 +124,7 @@ struct StatusBarView: View {
             .modifier(ShellListInsets(enabled: embedded))
             .deferredMount(memoryKey: "statusbar")
         }
-        .navigationTitle(embedded ? "" : "Status Bar")
+        .navigationTitle(LocalizedStringKey(embedded ? "" : "Status Bar"))
         .navigationBarTitleDisplayMode(.inline)
     }
 

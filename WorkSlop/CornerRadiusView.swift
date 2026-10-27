@@ -78,7 +78,7 @@ struct CornerRadiusView: View {
             }
             .scrollContentBackground(.hidden)
         }
-        .navigationTitle("Flat Square Corners")
+        .navigationTitle(LocalizedStringKey("Flat Square Corners"))
         .navigationBarTitleDisplayMode(.inline)
     }
 

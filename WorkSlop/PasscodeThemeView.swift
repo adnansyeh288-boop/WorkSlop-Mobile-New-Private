@@ -249,7 +249,7 @@ struct PasscodeThemeView: View {
             }
         }
         .listStyle(.insetGrouped)
-        .navigationTitle("Passcode Themes")
+        .navigationTitle(LocalizedStringKey("Passcode Themes"))
         .navigationBarTitleDisplayMode(.inline)
         .task {
             let version = await AirCardPageVersion.resolve()

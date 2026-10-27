@@ -382,7 +382,7 @@ struct IconThemesView: View {
             .modifier(ShellListInsets(enabled: embedded))
             .deferredMount(memoryKey: "iconthemes")
         }
-        .navigationTitle(embedded ? "" : "Icon Themes")
+        .navigationTitle(LocalizedStringKey(embedded ? "" : "Icon Themes"))
         .navigationBarTitleDisplayMode(.inline)
     }
 }
@@ -503,7 +503,7 @@ struct IconVariantListView: View {
             }
             .scrollContentBackground(.hidden)
         }
-        .navigationTitle("\(variant.rawValue) Icons")
+        .navigationTitle(variant == .light ? LocalizedStringKey("Light Icons") : variant == .dark ? LocalizedStringKey("Dark Icons") : LocalizedStringKey("Tinted Icons"))
         .navigationBarTitleDisplayMode(.inline)
     }
 }

@@ -93,7 +93,7 @@ struct LanguagePickerView: View {
                     }
                 }
             }
-            .navigationTitle("Choose language")
+            .navigationTitle(LocalizedStringKey("Choose language"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
