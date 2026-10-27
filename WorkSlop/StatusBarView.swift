@@ -173,7 +173,9 @@ struct StatusBarView: View {
         return VStack(alignment: .leading, spacing: 6) {
             Toggle(title, isOn: field.set)
             if field.wrappedValue.set {
-                TextField(prompt, text: field.text)
+                // Job 4 fase 3C: prompt arrives as String, so wrap it in
+                // LocalizedStringKey — TextField(String) has no lookup.
+                TextField(LocalizedStringKey(prompt), text: field.text)
                     .textFieldStyle(.roundedBorder)
                     .autocorrectionDisabled()
             }

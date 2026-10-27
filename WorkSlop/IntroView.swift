@@ -57,7 +57,10 @@ struct IntroView: View {
         }
     }
 
-    private func introPage(title: String, lines: [String]) -> some View {
+    // Job 4 fase 3C: title/lines are LocalizedStringKey, so Text(title) /
+    // Text(line) go through xcstrings lookup. Previously they were plain
+    // String, so Text(String) never localised them even when keys existed.
+    private func introPage(title: LocalizedStringKey, lines: [LocalizedStringKey]) -> some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 Text(title)

@@ -213,15 +213,19 @@ enum GNMapping {
         var lines = [feature.subtitle]
         switch feature.id {
         case "pb-tendies":
-            lines.append("Delivered by the engine's PosterBoard stage, from the .tendies files in PosterBoard Files.")
-            lines.append("Delivered only by the PosterBoard page's own Apply, through a protective backup and restore (the original backup/restore method). General Apply never carries PosterBoard.")
+            // Job 4 fase 3C: lines are joined into Text(String), so
+            // localise at construction (same pattern as fase 3A).
+            lines.append(NSLocalizedString("Delivered by the engine's PosterBoard stage, from the .tendies files in PosterBoard Files.", comment: ""))
+            lines.append(NSLocalizedString("Delivered only by the PosterBoard page's own Apply, through a protective backup and restore (the original backup/restore method). General Apply never carries PosterBoard.", comment: ""))
         case "pb-reset":
-            lines.append("Clears the Collections, Suggested Photos and gallery-cache descriptor folders; PosterBoard rebuilds them on next use.")
+            lines.append(NSLocalizedString("Clears the Collections, Suggested Photos and gallery-cache descriptor folders; PosterBoard rebuilds them on next use.", comment: ""))
         case "dm-recommended":
             let groups = DaemonGroups.all.filter(\.isRecommended)
             let labels = groups.reduce(0) { $0 + $1.labels.count }
-            lines.append("Turns on \(groups.count) recommended daemon groups (\(labels) labels): "
-                         + groups.map(\.name).joined(separator: ", ") + ".")
+            // Group names stay verbatim as the %@ argument (code IDs).
+            lines.append(String(format: NSLocalizedString("Turns on %@ recommended daemon groups (%@ labels): %@.", comment: ""),
+                                String(groups.count), String(labels),
+                                groups.map(\.name).joined(separator: ", ")))
         default:
             for spec in specs(forFeature: feature.id) {
                 // Job 4 fase 3A: the detail IS the xcstrings key (English
@@ -232,11 +236,16 @@ enum GNMapping {
                 // back to the English detail when no translation exists.
                 if let detail = spec.detail { lines.append(NSLocalizedString(detail, comment: "")) }
                 if !spec.key.isEmpty {
-                    lines.append("Writes \(spec.key) to \(spec.location.rawValue).")
+                    // Key + location stay verbatim as %@ arguments.
+                    lines.append(String(format: NSLocalizedString("Writes %@ to %@.", comment: ""),
+                                        spec.key, spec.location.rawValue))
                 }
             }
         }
-        lines.append("Route: \(feature.routeSummary).")
+        // routeSummary is UI wording, so localise it too; the outer
+        // "Route:" template keeps the summary as its %@ argument.
+        lines.append(String(format: NSLocalizedString("Route: %@.", comment: ""),
+                            NSLocalizedString(feature.routeSummary, comment: "")))
         return lines
     }
 }

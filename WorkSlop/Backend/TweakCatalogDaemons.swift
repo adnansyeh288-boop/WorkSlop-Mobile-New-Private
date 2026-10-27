@@ -503,9 +503,14 @@ extension TweakCatalog {
             iphoneOnly: false,
             ipadOnly: false,
             disabled: false,
-            detail: "Disables \(group.labels.count) launchd "
-                + "\(group.labels.count == 1 ? "daemon" : "daemons"): "
-                + group.labels.joined(separator: ", ") + ".",
+            // Job 4 fase 3C: templated keys, singular/plural chosen by
+            // count. Labels stay verbatim as the %@ argument (code IDs).
+            detail: String(format: NSLocalizedString(
+                group.labels.count == 1
+                    ? "Disables %@ launchd daemon: %@."
+                    : "Disables %@ launchd daemons: %@.", comment: ""),
+                String(group.labels.count),
+                group.labels.joined(separator: ", ")),
             multiValues: Dictionary(
                 uniqueKeysWithValues: group.labels.map { ($0, TweakValue.bool(false)) }
             )
@@ -530,8 +535,10 @@ extension TweakCatalog {
         iphoneOnly: false,
         ipadOnly: false,
         disabled: false,
-        detail: "Writes a 0-byte file over "
-            + "\(DaemonGroups.screenTime.path).",
+        // Job 4 fase 3C: templated key; the path stays verbatim.
+        detail: String(format: NSLocalizedString(
+            "Writes a 0-byte file over %@.", comment: ""),
+            DaemonGroups.screenTime.path),
         multiValues: nil
     )
 }
