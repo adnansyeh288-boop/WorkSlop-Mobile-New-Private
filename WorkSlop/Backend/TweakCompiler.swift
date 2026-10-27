@@ -151,10 +151,36 @@ enum TweakCompiler {
     ///     way the reference's `if device_version and spec.min_version` does.
     ///   - isIPhone: `ProductType.hasPrefix("iPhone")`, for `iphone_only` /
     ///     `ipad_only`.
+    ///   - hiddenTweakIDs: source-parity mechanism, dormant by default. IDs in
+    ///     this set are reported as skipped ("hidden by HotLoad safety rules")
+    ///     and excluded from the compile loop, exactly as the source's
+    ///     `hiddenTweakIDs` does. No caller passes a non-empty set today, so
+    ///     with the default this changes nothing.
+    ///   - forcedDaemonKeys: source-parity mechanism, dormant by default.
+    ///     Launchd labels in this set are written `disabled[label] = true`
+    ///     into the `disabled.plist` payload, last, so they win over the
+    ///     loop's group values — the source's forced-keys overlay. No caller
+    ///     passes a non-empty set today, so with the default this changes
+    ///     nothing.
+    ///
+    /// Deliberate partial adoption (Job 1, Normal method): the source's
+    /// daemon block is gated on `selection.daemonModificationsEnabled` and
+    /// rebuilds the whole `disabled.plist` from an all-`false` baseline
+    /// plus enabled-group overlays. That field does not exist on this
+    /// tree's `TweakSelection`, and adding it would mean touching the
+    /// shared model — forbidden in Job 1. So only the forced-keys overlay
+    /// is adopted here, applied after the loop that already compiles this
+    /// tree's daemon specs; the baseline/group rebuild is NOT reproduced.
+    /// Likewise NOT adopted (they need model/catalog fields this tree does
+    /// not have): `reversibleBoolean` / `offValue` / `integerBoolean` /
+    /// `factory` branches, SiriAI archives, `validationIssue()`, the
+    /// `deviceModel` parameter of `isCompatible`, and `merging(community:)`.
     static func compile(
         selection: TweakSelection,
         deviceVersion: String,
-        isIPhone: Bool
+        isIPhone: Bool,
+        hiddenTweakIDs: Set<String> = [],
+        forcedDaemonKeys: Set<String> = []
     ) -> Result {
         // Insertion-ordered, like Python's dict: the reference iterates
         // `basic_plists.items()` in first-write order and that is the order the
@@ -167,10 +193,16 @@ enum TweakCompiler {
         var nullified: [TweakFileLocation] = []
         var skipped: [(label: String, reason: String)] = []
 
+        // Source-parity skipped-report for hidden IDs (dormant when the set
+        // is empty, which is every call site today).
+        for id in hiddenTweakIDs.sorted() where selection.enabled.contains(id) {
+            skipped.append((id, "hidden by HotLoad safety rules"))
+        }
+
         // `allWithDaemons`, not `all`: the daemon group specs are not registry
         // rows, and compiling only the registry would drop the launchd
         // `disabled.plist` entirely.
-        for spec in TweakCatalog.allWithDaemons where !spec.disabled {
+        for spec in TweakCatalog.allWithDaemons where !spec.disabled && !hiddenTweakIDs.contains(spec.id) {
             guard selection.isOn(spec) else { continue }
             guard spec.isCompatible(deviceVersion: deviceVersion, isIPhone: isIPhone) else {
                 skipped.append((spec.id, "not compatible with this device / iOS version"))
@@ -219,6 +251,21 @@ enum TweakCompiler {
 
         var payloads: [TweakPayload] = []
         var emitted: [TweakFileLocation] = []
+
+        // Source-parity forced-daemon overlay (dormant when the set is empty,
+        // which is every call site today). Applied after the loop, so a
+        // forced label wins over any group value the loop wrote — the same
+        // last-wins order as the source, where forced keys are applied after
+        // the group overlay. Suppressed entirely when "Daemons" itself is
+        // hidden, as in the source. Only labels in the source's allow-list
+        // can reach launchd.
+        let forced = forcedDaemonKeys.intersection(DaemonGroups.allowedKeys)
+        if !forced.isEmpty && !hiddenTweakIDs.contains("Daemons") {
+            if plists[.disabledDaemons] == nil { order.append(.disabledDaemons) }
+            var disabled = plists[.disabledDaemons] ?? [:]
+            for label in forced { disabled[label] = true }
+            plists[.disabledDaemons] = disabled
+        }
 
         for location in order {
             if nullified.contains(location) {
