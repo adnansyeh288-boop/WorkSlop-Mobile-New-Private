@@ -44,7 +44,10 @@ struct ApplyView: View {
     @State private var detectedVersion = ""
     /// Free-space preflight snapshot (methods `.normal` and
     /// `.getBackupFile`), refreshed on appear and on method change.
-    @State private var freeSpaceBytes: Int64 = 0
+    /// Nil means the probe has not succeeded — rendered as "unknown",
+    /// never as "Zero KB". This is display-only: no backup path gates
+    /// on this value (the device's own free-space gate decides).
+    @State private var freeSpaceBytes: Int64?
     @State private var mediaStoreBytes: Int64 = 0
     @State private var lastFailureSummary: String?
     @State private var mediaClearError: String?
@@ -152,7 +155,7 @@ struct ApplyView: View {
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                 if method == .normal || method == .getBackupFile || method == .allDataBackup {
-                    Text("Free space on this phone: \(formattedBytes(freeSpaceBytes))")
+                    Text("Free space on this phone: \(freeSpaceBytes.map { formattedBytes($0) } ?? "unknown")")
                     if mediaStoreBytes > 0 {
                         HStack {
                             Text("Media copies held by WorkSlop: \(formattedBytes(mediaStoreBytes))")

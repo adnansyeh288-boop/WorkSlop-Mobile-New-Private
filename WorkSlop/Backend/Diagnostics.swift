@@ -146,8 +146,15 @@ enum Diagnostics {
                 This method's premise is a plaintext Manifest.db: prune and inject rewrite it \
                 through bare sqlite3, and the vendored Rust library has no encrypt/keybag handling \
                 at all (pymobiledevice3's path decrypts first, prunes, then re-encrypts).
-                Turn "Encrypt local backup" off in Settings → [your name] → iCloud → Device \
-                Backup, or clear it on the device page in Finder/iTunes, then run again.
+                Turn "Encrypt local backup" off on a computer with this iPhone plugged in: \
+                in Finder (Mac) open this device → General → Backups, or in iTunes / Apple Devices \
+                (Windows) open this device → Summary / General → Backups, uncheck "Encrypt local backup" \
+                and enter the backup password when asked, then run again. Backups already made while \
+                encryption was on stay encrypted and still need the old password — turning it off only \
+                makes FUTURE backups unencrypted (keychain data is still skipped and Health data, which \
+                is encrypted-only, is still excluded). If you forgot the backup password, reset it on the \
+                iPhone in Settings → General → Transfer or Reset → Reset All Settings (this does not \
+                delete photos or apps, but it resets Wi-Fi passwords, the Home Screen layout, and Apple Pay cards).
                 """)
         case .some(false):
             AppLog.write("preflight: encrypted local backup = OFF (plaintext Manifest.db, "

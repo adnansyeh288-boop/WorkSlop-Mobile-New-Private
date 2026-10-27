@@ -55,7 +55,9 @@ enum FreeSpaceGuard {
 
     /// Free space on the volume the app container lives on — the same volume
     /// (and the same API family) the backup delegate reports to the device.
-    static func containerFreeBytes() -> Int64 {
+    /// Nil when the probe could not be read; callers must render that as
+    /// "unknown", never as 0.
+    static func containerFreeBytes() -> Int64? {
         AfcMediaBackup.containerFreeBytes()
     }
 
@@ -79,9 +81,15 @@ enum FreeSpaceGuard {
     /// `lastFailureSummary()` then falls back to the syslog capture record
     /// (`lastKnownUploadSize()`), which is kept separately and never
     /// overwritten by a failure that did not measure one.
-    static func recordSpaceFailure(reportedFree: Int64, purgeCount: Int,
+    static func recordSpaceFailure(reportedFree: Int64?, purgeCount: Int,
                                    finalError: String, uploadSize: Int64?) {
-        defaults.set(NSNumber(value: reportedFree), forKey: key("lastFailureReportedFree"))
+        if let reportedFree {
+            defaults.set(NSNumber(value: reportedFree), forKey: key("lastFailureReportedFree"))
+        } else {
+            // An unreadable free-space probe is "unknown", not 0: recording 0
+            // would make the failure summary claim "0 was free".
+            defaults.removeObject(forKey: key("lastFailureReportedFree"))
+        }
         defaults.set(purgeCount, forKey: key("lastFailurePurgeCount"))
         defaults.set(finalError, forKey: key("lastFailureError"))
         if let uploadSize {

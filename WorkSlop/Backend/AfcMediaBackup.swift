@@ -130,16 +130,20 @@ enum AfcMediaBackup {
         return Survey(files: files, bytes: bytes, skippedSymlinks: symlinks)
     }
 
-    /// Free space for the *container's* volume.
+    /// Free space for the *container's* volume, or nil when it could not be
+    /// read. A failed read must never collapse to 0: 0 formats as "Zero KB"
+    /// and reads as a storage finding, when it is really "unknown" (the store
+    /// root is created lazily, so a probe before the first media transfer
+    /// reads a path that does not exist yet, and the key itself can be absent).
     ///
     /// `afcVolumeInfo()` is deliberately not used: it reports the Media volume,
     /// which is a different filesystem from the one the app container lives on.
     /// Comparing media bytes against Media's free space would be measuring the
     /// wrong disk.
-    static func containerFreeBytes() -> Int64 {
+    static func containerFreeBytes() -> Int64? {
         let values = try? storeRoot.resourceValues(
             forKeys: [.volumeAvailableCapacityForImportantUsageKey])
-        return values?.volumeAvailableCapacityForImportantUsage ?? 0
+        return values?.volumeAvailableCapacityForImportantUsage
     }
 
     // MARK: - Transfer

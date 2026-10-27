@@ -10,7 +10,7 @@ struct SettingsView: View {
     /// through `setSkipSetup`, the flag's own setter.
     @State private var skipSetupEnabled = SkipSetupSettings.shared.skipSetupEnabled
     @State private var mediaStoreBytes: Int64 = 0
-    @State private var containerFree: Int64 = 0
+    @State private var containerFree: Int64?
     @State private var showClearMediaConfirmation = false
     @State private var lastFreedText: String?
     @State private var clearErrorText: String?
@@ -76,7 +76,7 @@ struct SettingsView: View {
                 LabeledContent("Media copies held by WorkSlop",
                                value: formatBytes(mediaStoreBytes))
                 LabeledContent("Free space on this iPhone",
-                               value: formatBytes(containerFree))
+                               value: containerFree.map { formatBytes($0) } ?? "unknown")
                 Text("These are safety copies of photos and videos WorkSlop pulled during earlier applies. The originals stay on the phone — clearing only removes WorkSlop's copies, and frees space the iOS 27 backup check counts.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)

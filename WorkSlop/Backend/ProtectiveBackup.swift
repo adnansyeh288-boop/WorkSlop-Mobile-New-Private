@@ -258,7 +258,7 @@ enum ProtectiveBackup {
                 FreeSpaceGuard.recordFreedByArm(freed)
                 AppLog.write("[FREESPACE] device demanded space (purge ×\(purgeCount)); freed "
                     + "\(FreeSpaceGuard.formatBytes(freed)) of app-held media copies; free is now "
-                    + "\(FreeSpaceGuard.formatBytes(FreeSpaceGuard.containerFreeBytes()))")
+                    + "\(FreeSpaceGuard.containerFreeBytes().map { FreeSpaceGuard.formatBytes($0) } ?? "unknown")")
             } else {
                 AppLog.write("[FREESPACE] device demanded space (purge ×\(purgeCount)); "
                     + "no app-held media copies to free")
