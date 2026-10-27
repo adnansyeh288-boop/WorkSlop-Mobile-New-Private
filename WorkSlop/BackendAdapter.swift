@@ -224,7 +224,13 @@ enum GNMapping {
                          + groups.map(\.name).joined(separator: ", ") + ".")
         default:
             for spec in specs(forFeature: feature.id) {
-                if let detail = spec.detail { lines.append(detail) }
+                // Job 4 fase 3A: the detail IS the xcstrings key (English
+                // verbatim), so look it up here. The info sheet renders
+                // one joined String via Text(String), which never goes
+                // through localisation lookup on its own — without this
+                // line the xcstrings entries would sit unused. Falls
+                // back to the English detail when no translation exists.
+                if let detail = spec.detail { lines.append(NSLocalizedString(detail, comment: "")) }
                 if !spec.key.isEmpty {
                     lines.append("Writes \(spec.key) to \(spec.location.rawValue).")
                 }
