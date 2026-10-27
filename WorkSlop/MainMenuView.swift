@@ -266,9 +266,9 @@ struct MainMenuView: View {
 
     /// The build's support status, directly under the model •
     /// version • build line (owner's design, 2026-10-22): a green
-    /// check for Supported, a yellow check for Partially Supported,
-    /// a red ! for Not Supported. The level itself is BuildSupport's
-    /// existing verdict — this row only displays it.
+    /// check for Supported, a faded green check for Potential
+    /// Supported, a red ! for Not Supported. The level itself is
+    /// BuildSupport's existing verdict — this row only displays it.
     private var statusLine: some View {
         HStack(spacing: 6) {
             Image(systemName: BuildSupport.current == .unsupported
@@ -288,7 +288,7 @@ struct MainMenuView: View {
     private var statusColor: Color {
         switch BuildSupport.current {
         case .supported: return .green
-        case .partial: return Color(red: 0.93, green: 0.62, blue: 0.10)
+        case .partial: return Color.green.opacity(0.55)
         case .unsupported: return .red
         }
     }
@@ -296,12 +296,12 @@ struct MainMenuView: View {
     private var statusWord: String {
         switch BuildSupport.current {
         case .supported: return "Supported"
-        case .partial: return "Partially Supported"
+        case .partial: return "Potential Supported"
         case .unsupported: return "Not Supported!!"
         }
     }
 
-    /// Shown only on Partially Supported builds (the iOS 27 line):
+    /// Shown only on Potential Supported builds (the iOS 27 line):
     /// the app works, but that path is not device-proven from this
     /// app yet — the warning is the point of the tier.
     private var partialSupportCard: some View {
@@ -309,7 +309,7 @@ struct MainMenuView: View {
             Image(systemName: "exclamationmark.triangle.fill")
                 .foregroundStyle(.orange)
             VStack(alignment: .leading, spacing: 2) {
-                Text("Partially supported build")
+                Text("Potential Supported build")
                     .font(.subheadline.weight(.semibold))
                 Text("This device runs \(BuildSupport.currentBuildLabel ?? "iOS 27") (\(DeviceInfoEx.buildNumber)). The iOS 27 path works but is not device-proven from this app yet — applying is at your own risk.")
                     .font(.footnote)

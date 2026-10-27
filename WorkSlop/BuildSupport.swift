@@ -7,7 +7,9 @@ import Foundation
 /// - `partial`: the iOS 27 line — the engine's iOS 27 path is
 ///   upstream's shipping code but has NOT been device-proven from
 ///   this app yet, so these builds run with a warning, at the
-///   user's own risk.
+///   user's own risk. The displayed tier name for this level is
+///   "Potential Supported" (user order 2026-10-27); the level
+///   itself is unchanged — this is a label change only.
 /// - `unsupported`: outside the app's iOS 26–27 line (the app
 ///   itself refuses to open there; see WorkSlopApp).
 enum BuildSupportLevel: Equatable {
@@ -18,7 +20,7 @@ enum BuildSupportLevel: Equatable {
     var displayText: String {
         switch self {
         case .supported: return "Supported"
-        case .partial: return "Partially supported"
+        case .partial: return "Potential Supported"
         case .unsupported: return "Not supported"
         }
     }
@@ -27,7 +29,7 @@ enum BuildSupportLevel: Equatable {
 enum BuildSupport {
     /// The iOS 27.0 train + 27.0.1, newest first (user order
     /// 2026-10-22: developer betas 1–8, the public betas, RC, the
-    /// official stable, and 27.0.1 on top — all Partially Supported).
+    /// official stable, and 27.0.1 on top — all Potential Supported).
     ///
     /// Build numbers are the user's own verified list, the same one
     /// WorkSlop Desktop ships (its SUPPORTED_BUILDS, verified
