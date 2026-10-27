@@ -108,217 +108,280 @@ struct RemoveTweaksView: View {
             && (!record.featureIDs.isEmpty || record.statusBarActive)
     }
 
+    // MARK: - Body sections
+    //
+    // The body below is split into one computed property per section
+    // (plus one helper per file group) so the compiler type-checks
+    // each section separately. This is a structure-only refactor:
+    // no copy, condition, disabled state, default, or behaviour
+    // changed — every string and guard below is verbatim from the
+    // previous single body.
+
+    @ViewBuilder
+    private var methodSection: some View {
+        Section {
+            Button {
+                removeMethod = .protective
+            } label: {
+                HStack {
+                    VStack(alignment: .leading) {
+                        Text("Protective")
+                            .font(.headline)
+                        Text("Pulls a protective backup first, then restores stock files. Device-proven on iOS 27 on 2026-10-23 for this path.")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                    if removeMethod == .protective {
+                        Image(systemName: "checkmark")
+                    }
+                }
+            }
+            Button {
+                removeMethod = .ios27PartialRestore
+            } label: {
+                HStack {
+                    VStack(alignment: .leading) {
+                        Text("iOS 27 Partial Restore")
+                            .font(.headline)
+                        Text("Builds a legacy partial backup from nothing and restores the stock files WITHOUT pulling a protective backup first. NOT device-proven.")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                    if removeMethod == .ios27PartialRestore {
+                        Image(systemName: "checkmark")
+                    }
+                }
+            }
+            .disabled(partial27DisabledByVersion)
+            if removeMethod == .ios27PartialRestore {
+                Text("WARNING — iOS 27 only. Back up the device fully first. Find My must be OFF and the VPN tunnel must be up. This method is NOT device-proven: Partial Restore ingestion on iOS 27 is unproven, the status-bar archive file name is unpinned, and a live SystemStatus process may rewrite the status-bar archive after restore. Reboot manually afterwards and verify each area plus the log. It does not fix data loss and does not bring back files created after the apply. Files not in the reset package are NOT deleted (RemoveItemsNotRestored is sent as false).")
+                    .font(.footnote)
+                    .foregroundStyle(.orange)
+            }
+        } header: {
+            Text("Remove method")
+        } footer: {
+            Text("iOS version detected: \(detectedVersion.isEmpty ? "not read yet" : detectedVersion). The Partial Restore method needs iOS 27 exactly.")
+        }
+    }
+
+    @ViewBuilder
+    private var partialCoverageSection: some View {
+        if removeMethod == .ios27PartialRestore {
+            Section {
+                Text("Covered (per file, not per key): every catalog plist file — Liquid Glass and SpringBoard keys in .GlobalPreferences (managed + HomeDomain mirror), SpringBoard, UIKit, FeatureFlags, Footnote, AirDrop, NanoRegistry, App Store, Backboardd, CoreMotion, Pasteboard, Notes, ScreenTime — plus the Daemons stock disabled.plist and the zeroed Status Bar archive. Removing one file turns off every tweak in that file together.")
+                Text("NOT covered by Remove via iOS 27 Partial Restore: PosterBoard themes (use the PosterBoard page's own reset), icon themes (delete the web clips from the Home Screen), AirCard passcode themes and Wallet skins (delivered outside backup files, so no backup-file inverse exists — neither Remove method removes them), and eligibility/Siri overrides (no file location in the Remove plan). Nothing here claims all tweaks are removed.")
+                    .foregroundStyle(.orange)
+            } header: {
+                Text("What Partial Restore removal covers")
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var recordedContent: some View {
+        if record.featureIDs.isEmpty && !record.statusBarActive {
+            Section {
+                Text("Nothing recorded as applied. Tweaks are recorded here after a successful Apply — run Apply first.")
+                    .foregroundStyle(.secondary)
+            }
+        } else {
+            pairingWarningSection
+            connectWarningSection
+            ForEach(fileGroups, id: \.location) { group in
+                fileGroupSection(group)
+            }
+            statusBarSection
+            iconThemesSection
+            removeAllSection
+        }
+    }
+
+    @ViewBuilder
+    private var pairingWarningSection: some View {
+        if !pairingMatches {
+            Section {
+                Label("The pairing file was removed or replaced since the recorded apply. Remove Tweaks only works with the pairing file from apply time — re-apply your tweaks to refresh the record.", systemImage: "exclamationmark.triangle")
+                    .foregroundStyle(.orange)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var connectWarningSection: some View {
+        if !status.unlocked {
+            Section {
+                Label("Connect first: import the pairing file and open the VPN tunnel (same gate as Apply).", systemImage: "lock")
+                    .foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    private func fileGroupSection(_ group: (location: TweakFileLocation, featureIDs: [String])) -> some View {
+        Section {
+            ForEach(group.featureIDs, id: \.self) { id in
+                Text(FeatureCatalog.feature(id: id)?.title ?? id)
+            }
+            Button(role: .destructive) {
+                confirmTarget = RemoveTarget(
+                    id: group.location.rawValue,
+                    title: "Remove the \(group.featureIDs.count) tweak(s) in this file",
+                    locations: [group.location],
+                    includeStatusBar: false,
+                    featureIDs: group.featureIDs,
+                    method: removeMethod)
+            } label: {
+                Label("Remove these tweaks", systemImage: "trash")
+            }
+            .disabled(!canRemove)
+        } header: {
+            Text(group.location.rawValue)
+        } footer: {
+            Text("Removal resets this whole file to stock — every tweak listed here turns off together.")
+        }
+    }
+
+    @ViewBuilder
+    private var statusBarSection: some View {
+        if record.statusBarActive {
+            Section {
+                Text("Status bar overrides")
+                Button(role: .destructive) {
+                    confirmTarget = RemoveTarget(
+                        id: "statusbar",
+                        title: "Remove the status bar overrides",
+                        locations: [],
+                        includeStatusBar: true,
+                        featureIDs: [],
+                        method: removeMethod)
+                } label: {
+                    Label("Remove status bar overrides", systemImage: "trash")
+                }
+                .disabled(!canRemove)
+            } header: {
+                Text("Status Bar")
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var iconThemesSection: some View {
+        if !record.iconBundleIDs.isEmpty {
+            Section {
+                ForEach(record.iconBundleIDs, id: \.self) { Text($0) }
+            } header: {
+                Text("Icon themes (not removed here)")
+            } footer: {
+                Text("Web clips are deleted from the Home Screen directly: touch and hold the icon, then Remove Bookmark.")
+            }
+        }
+    }
+
+    private var removeAllSection: some View {
+        Section {
+            Button(role: .destructive) {
+                confirmTarget = RemoveTarget(
+                    id: "all",
+                    title: "Remove ALL recorded tweaks",
+                    locations: Set(fileGroups.map(\.location)),
+                    includeStatusBar: record.statusBarActive,
+                    featureIDs: record.featureIDs,
+                    method: removeMethod)
+            } label: {
+                Label("Remove all recorded tweaks", systemImage: "trash.fill")
+            }
+            .disabled(!canRemove)
+        } footer: {
+            Text(removeMethod == .ios27PartialRestore
+                ? "Removal via iOS 27 Partial Restore builds a legacy partial backup from nothing and restores the stock files WITHOUT a protective backup first. NOT device-proven. Restart the iPhone manually afterwards so the change takes effect."
+                : "Removal runs the same delivery pipeline as Apply (protective backup first on iOS 27) and writes stock files. Restart the iPhone afterwards so the change takes effect.")
+        }
+    }
+
+    @ViewBuilder
+    private var unrecordedSection: some View {
+        if !unrecordedLocations.isEmpty {
+            Section {
+                ForEach(unrecordedLocations, id: \.self) { location in
+                    HStack {
+                        Text(location.rawValue)
+                            .font(.footnote)
+                        Spacer()
+                        Button("Remove", role: .destructive) {
+                            confirmTarget = RemoveTarget(
+                                id: "unrecorded-" + location.rawValue,
+                                title: "Remove any tweaks in this file",
+                                locations: [location],
+                                includeStatusBar: false,
+                                featureIDs: [],
+                                bypassRecordGate: true,
+                                method: removeMethod)
+                        }
+                        .disabled(!canRunUnrecorded)
+                    }
+                }
+                Button(role: .destructive) {
+                    confirmTarget = RemoveTarget(
+                        id: "unrecorded-all",
+                        title: "Remove ALL tweak files (recorded or not)",
+                        locations: Set(allTweakLocations),
+                        includeStatusBar: true,
+                        featureIDs: record.featureIDs,
+                        bypassRecordGate: true,
+                        method: removeMethod)
+                } label: {
+                    Label("Remove all tweak files", systemImage: "trash.fill")
+                }
+                .disabled(!canRunUnrecorded)
+            } header: {
+                Text("Applied before the record?")
+            } footer: {
+                Text("The record only knows applies from the build that introduced it. Tweaks applied earlier still sit in these files — resetting one to stock is harmless even if nothing was applied to it. Restart the iPhone afterwards.")
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var logSection: some View {
+        if running || !logLines.isEmpty {
+            Section("Log") {
+                ForEach(Array(logLines.enumerated()), id: \.offset) { _, line in
+                    Text(line)
+                        .font(.system(.caption2, design: .monospaced))
+                }
+                if running {
+                    Button("Cancel", role: .destructive) {
+                        cancelling = true
+                        GoldenNuggetEngine.shared.requestCancel()
+                    }
+                    .disabled(cancelling)
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var outcomeSection: some View {
+        if let outcome {
+            Section {
+                Label(outcome, systemImage: failed ? "xmark.circle" : "checkmark.circle")
+                    .foregroundStyle(failed ? Color.red : Color.green)
+            }
+        }
+    }
+
     var body: some View {
         ZStack {
             SkyBackground()
             List {
-                Section {
-                    Button {
-                        removeMethod = .protective
-                    } label: {
-                        HStack {
-                            VStack(alignment: .leading) {
-                                Text("Protective")
-                                    .font(.headline)
-                                Text("Pulls a protective backup first, then restores stock files. Device-proven on iOS 27 on 2026-10-23 for this path.")
-                                    .font(.footnote)
-                                    .foregroundStyle(.secondary)
-                            }
-                            Spacer()
-                            if removeMethod == .protective {
-                                Image(systemName: "checkmark")
-                            }
-                        }
-                    }
-                    Button {
-                        removeMethod = .ios27PartialRestore
-                    } label: {
-                        HStack {
-                            VStack(alignment: .leading) {
-                                Text("iOS 27 Partial Restore")
-                                    .font(.headline)
-                                Text("Builds a legacy partial backup from nothing and restores the stock files WITHOUT pulling a protective backup first. NOT device-proven.")
-                                    .font(.footnote)
-                                    .foregroundStyle(.secondary)
-                            }
-                            Spacer()
-                            if removeMethod == .ios27PartialRestore {
-                                Image(systemName: "checkmark")
-                            }
-                        }
-                    }
-                    .disabled(partial27DisabledByVersion)
-                    if removeMethod == .ios27PartialRestore {
-                        Text("WARNING — iOS 27 only. Back up the device fully first. Find My must be OFF and the VPN tunnel must be up. This method is NOT device-proven: Partial Restore ingestion on iOS 27 is unproven, the status-bar archive file name is unpinned, and a live SystemStatus process may rewrite the status-bar archive after restore. Reboot manually afterwards and verify each area plus the log. It does not fix data loss and does not bring back files created after the apply. Files not in the reset package are NOT deleted (RemoveItemsNotRestored is sent as false).")
-                            .font(.footnote)
-                            .foregroundStyle(.orange)
-                    }
-                } header: {
-                    Text("Remove method")
-                } footer: {
-                    Text("iOS version detected: \(detectedVersion.isEmpty ? "not read yet" : detectedVersion). The Partial Restore method needs iOS 27 exactly.")
-                }
-
-                if removeMethod == .ios27PartialRestore {
-                    Section {
-                        Text("Covered (per file, not per key): every catalog plist file — Liquid Glass and SpringBoard keys in .GlobalPreferences (managed + HomeDomain mirror), SpringBoard, UIKit, FeatureFlags, Footnote, AirDrop, NanoRegistry, App Store, Backboardd, CoreMotion, Pasteboard, Notes, ScreenTime — plus the Daemons stock disabled.plist and the zeroed Status Bar archive. Removing one file turns off every tweak in that file together.")
-                        Text("NOT covered by Remove via iOS 27 Partial Restore: PosterBoard themes (use the PosterBoard page's own reset), icon themes (delete the web clips from the Home Screen), AirCard passcode themes and Wallet skins (delivered outside backup files, so no backup-file inverse exists — neither Remove method removes them), and eligibility/Siri overrides (no file location in the Remove plan). Nothing here claims all tweaks are removed.")
-                            .foregroundStyle(.orange)
-                    } header: {
-                        Text("What Partial Restore removal covers")
-                    }
-                }
-
-                if record.featureIDs.isEmpty && !record.statusBarActive {
-                    Section {
-                        Text("Nothing recorded as applied. Tweaks are recorded here after a successful Apply — run Apply first.")
-                            .foregroundStyle(.secondary)
-                    }
-                } else {
-                    if !pairingMatches {
-                        Section {
-                            Label("The pairing file was removed or replaced since the recorded apply. Remove Tweaks only works with the pairing file from apply time — re-apply your tweaks to refresh the record.", systemImage: "exclamationmark.triangle")
-                                .foregroundStyle(.orange)
-                        }
-                    }
-                    if !status.unlocked {
-                        Section {
-                            Label("Connect first: import the pairing file and open the VPN tunnel (same gate as Apply).", systemImage: "lock")
-                                .foregroundStyle(.secondary)
-                        }
-                    }
-                    ForEach(fileGroups, id: \.location) { group in
-                        Section {
-                            ForEach(group.featureIDs, id: \.self) { id in
-                                Text(FeatureCatalog.feature(id: id)?.title ?? id)
-                            }
-                            Button(role: .destructive) {
-                                confirmTarget = RemoveTarget(
-                                    id: group.location.rawValue,
-                                    title: "Remove the \(group.featureIDs.count) tweak(s) in this file",
-                                    locations: [group.location],
-                                    includeStatusBar: false,
-                                    featureIDs: group.featureIDs,
-                                    method: removeMethod)
-                            } label: {
-                                Label("Remove these tweaks", systemImage: "trash")
-                            }
-                            .disabled(!canRemove)
-                        } header: {
-                            Text(group.location.rawValue)
-                        } footer: {
-                            Text("Removal resets this whole file to stock — every tweak listed here turns off together.")
-                        }
-                    }
-                    if record.statusBarActive {
-                        Section {
-                            Text("Status bar overrides")
-                            Button(role: .destructive) {
-                                confirmTarget = RemoveTarget(
-                                    id: "statusbar",
-                                    title: "Remove the status bar overrides",
-                                    locations: [],
-                                    includeStatusBar: true,
-                                    featureIDs: [],
-                                    method: removeMethod)
-                            } label: {
-                                Label("Remove status bar overrides", systemImage: "trash")
-                            }
-                            .disabled(!canRemove)
-                        } header: {
-                            Text("Status Bar")
-                        }
-                    }
-                    if !record.iconBundleIDs.isEmpty {
-                        Section {
-                            ForEach(record.iconBundleIDs, id: \.self) { Text($0) }
-                        } header: {
-                            Text("Icon themes (not removed here)")
-                        } footer: {
-                            Text("Web clips are deleted from the Home Screen directly: touch and hold the icon, then Remove Bookmark.")
-                        }
-                    }
-                    Section {
-                        Button(role: .destructive) {
-                            confirmTarget = RemoveTarget(
-                                id: "all",
-                                title: "Remove ALL recorded tweaks",
-                                locations: Set(fileGroups.map(\.location)),
-                                includeStatusBar: record.statusBarActive,
-                                featureIDs: record.featureIDs,
-                                    method: removeMethod)
-                        } label: {
-                            Label("Remove all recorded tweaks", systemImage: "trash.fill")
-                        }
-                        .disabled(!canRemove)
-                    } footer: {
-                        Text(removeMethod == .ios27PartialRestore
-                            ? "Removal via iOS 27 Partial Restore builds a legacy partial backup from nothing and restores the stock files WITHOUT a protective backup first. NOT device-proven. Restart the iPhone manually afterwards so the change takes effect."
-                            : "Removal runs the same delivery pipeline as Apply (protective backup first on iOS 27) and writes stock files. Restart the iPhone afterwards so the change takes effect.")
-                    }
-                }
-
-                if !unrecordedLocations.isEmpty {
-                    Section {
-                        ForEach(unrecordedLocations, id: \.self) { location in
-                            HStack {
-                                Text(location.rawValue)
-                                    .font(.footnote)
-                                Spacer()
-                                Button("Remove", role: .destructive) {
-                                    confirmTarget = RemoveTarget(
-                                        id: "unrecorded-" + location.rawValue,
-                                        title: "Remove any tweaks in this file",
-                                        locations: [location],
-                                        includeStatusBar: false,
-                                        featureIDs: [],
-                                        bypassRecordGate: true,
-                                        method: removeMethod)
-                                }
-                                .disabled(!canRunUnrecorded)
-                            }
-                        }
-                        Button(role: .destructive) {
-                            confirmTarget = RemoveTarget(
-                                id: "unrecorded-all",
-                                title: "Remove ALL tweak files (recorded or not)",
-                                locations: Set(allTweakLocations),
-                                includeStatusBar: true,
-                                featureIDs: record.featureIDs,
-                                bypassRecordGate: true,
-                                method: removeMethod)
-                        } label: {
-                            Label("Remove all tweak files", systemImage: "trash.fill")
-                        }
-                        .disabled(!canRunUnrecorded)
-                    } header: {
-                        Text("Applied before the record?")
-                    } footer: {
-                        Text("The record only knows applies from the build that introduced it. Tweaks applied earlier still sit in these files — resetting one to stock is harmless even if nothing was applied to it. Restart the iPhone afterwards.")
-                    }
-                }
-
-                if running || !logLines.isEmpty {
-                    Section("Log") {
-                        ForEach(Array(logLines.enumerated()), id: \.offset) { _, line in
-                            Text(line)
-                                .font(.system(.caption2, design: .monospaced))
-                        }
-                        if running {
-                            Button("Cancel", role: .destructive) {
-                                cancelling = true
-                                GoldenNuggetEngine.shared.requestCancel()
-                            }
-                            .disabled(cancelling)
-                        }
-                    }
-                }
-                if let outcome {
-                    Section {
-                        Label(outcome, systemImage: failed ? "xmark.circle" : "checkmark.circle")
-                            .foregroundStyle(failed ? Color.red : Color.green)
-                    }
-                }
+                methodSection
+                partialCoverageSection
+                recordedContent
+                unrecordedSection
+                logSection
+                outcomeSection
             }
             .scrollContentBackground(.hidden)
         }
