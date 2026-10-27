@@ -93,6 +93,70 @@ struct ManifestStore {
         return Int(sqlite3_changes(db))
     }
 
+    /// Job 2 (2026-10-28): strip this app's own WebClip rows from a
+    /// pulled protective manifest, and delete their payload files.
+    ///
+    /// Scope is deliberately narrow: HomeDomain rows whose path starts
+    /// with `Library/WebClips/WorkSlop_` — the exact folder prefix
+    /// `WebClipPayloads.build` writes (`IconThemes.swift`). Other
+    /// web clips (Safari "Add to Home Screen", PWAs) are untouched,
+    /// and the parent `Library/WebClips` directory row itself is kept.
+    ///
+    /// This is a *preservation* change, not a deletion claim on its
+    /// own: after this, a Protective Icon Remove no longer restores
+    /// the app's bookmarks from the backup it just pulled. Whether
+    /// the device's removing phase then deletes the folders already
+    /// on the device is device behaviour, NOT proven by this code —
+    /// the run log and the menu say so, and the device test must
+    /// answer it. Returns the stripped relative paths, in order.
+    func stripWorkSlopWebClips() -> [String] {
+        dumpPreModificationDiagnostics()
+        guard let db = try? open() else { return [] }
+        defer { sqlite3_close(db) }
+        var stmt: OpaquePointer?
+        var rows: [(fileID: String, path: String)] = []
+        let prepareRC = sqlite3_prepare_v2(db,
+            "SELECT fileID, relativePath FROM Files WHERE domain = 'HomeDomain'", -1, &stmt, nil)
+        guard prepareRC == SQLITE_OK, let stmt else {
+            ManifestStore.sqlFailure("stripWorkSlopWebClips: prepare SELECT", db, prepareRC)
+            return []
+        }
+        defer { sqlite3_finalize(stmt) }
+        while sqlite3_step(stmt) == SQLITE_ROW {
+            guard let cID = sqlite3_column_text(stmt, 0),
+                  let cPath = sqlite3_column_text(stmt, 1) else { continue }
+            let path = String(cString: cPath)
+            guard path.hasPrefix("Library/WebClips/WorkSlop_") else { continue }
+            rows.append((fileID: String(cString: cID), path: path))
+        }
+        guard !rows.isEmpty else { return [] }
+        var stripped: [String] = []
+        for row in rows {
+            var del: OpaquePointer?
+            let rc = sqlite3_prepare_v2(db, "DELETE FROM Files WHERE fileID = ?", -1, &del, nil)
+            guard rc == SQLITE_OK, let del else {
+                ManifestStore.sqlFailure("stripWorkSlopWebClips: prepare DELETE", db, rc)
+                continue
+            }
+            _ = sqlite3_bind_text(del, 1, row.fileID, -1, ManifestSchema.transient)
+            let stepRC = sqlite3_step(del)
+            sqlite3_finalize(del)
+            guard stepRC == SQLITE_DONE else {
+                // Do NOT report this path as stripped: the row is
+                // still in the manifest, so the count must not claim
+                // a removal that did not happen.
+                ManifestStore.sqlFailure("stripWorkSlopWebClips: step DELETE", db, sqlite3_errcode(db))
+                continue
+            }
+            // File rows only carry payloads; directory rows (flags 2)
+            // have no shard file, and deleting a non-existent path is
+            // a no-op here, so no flag check is needed.
+            try? FileManager.default.removeItem(at: payloadURL(forFileID: row.fileID))
+            stripped.append(row.path)
+        }
+        return stripped.sorted()
+    }
+
     /// The fileID of a manifest row: `sha1("<domain>-<relativePath>")` in hex.
     ///
     /// This is the join between the database and the payload tree — the payload

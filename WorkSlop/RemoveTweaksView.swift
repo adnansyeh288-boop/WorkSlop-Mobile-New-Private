@@ -18,9 +18,15 @@ import SwiftUI
 /// * It only runs while the pairing file from apply time is still in
 ///   place (same fingerprint). A removed or replaced pairing blocks
 ///   removal — re-apply first to refresh the record.
-/// * Icon themes and PosterBoard themes are not removed here: web
-///   clips are deleted from the Home Screen, PosterBoard themes from
-///   the PosterBoard page's own reset.
+/// * Icon themes are removed here ONLY through the Protective
+///   method on iOS 27 (job 2): the run strips this app's WebClip
+///   rows from the pulled protective package and clears the staged
+///   set so the next Apply cannot re-send them. Folder deletion on
+///   the device is NOT device-proven — verify after reboot.
+///   The iOS 27 Partial Restore method cannot delete them (it sends
+///   RemoveItemsNotRestored=false, so omitted files are kept).
+/// * PosterBoard themes are not removed here: use the PosterBoard
+///   page's own reset.
 struct RemoveTweaksView: View {
     @EnvironmentObject private var status: StatusStore
     @EnvironmentObject private var selection: SelectionStore
@@ -64,6 +70,10 @@ struct RemoveTweaksView: View {
         /// before the record existed) skip the record gates — the
         /// device gate (imported pairing + tunnel) still applies.
         var bypassRecordGate: Bool = false
+        /// Icon-theme removal: a separate engine entry, not a plist
+        /// reset. Protective on iOS 27 only; the run itself refuses
+        /// any other method or version rather than falling back.
+        var isIconRemove: Bool = false
     }
 
     /// Recorded features grouped by the file a removal must null.
@@ -105,7 +115,8 @@ struct RemoveTweaksView: View {
 
     private var canRemove: Bool {
         status.unlocked && pairingMatches && !running
-            && (!record.featureIDs.isEmpty || record.statusBarActive)
+            && (!record.featureIDs.isEmpty || record.statusBarActive
+                || !record.iconBundleIDs.isEmpty)
     }
 
     // MARK: - Body sections
@@ -172,7 +183,7 @@ struct RemoveTweaksView: View {
         if removeMethod == .ios27PartialRestore {
             Section {
                 Text("Covered (per file, not per key): every catalog plist file — Liquid Glass and SpringBoard keys in .GlobalPreferences (managed + HomeDomain mirror), SpringBoard, UIKit, FeatureFlags, Footnote, AirDrop, NanoRegistry, App Store, Backboardd, CoreMotion, Pasteboard, Notes, ScreenTime — plus the Daemons stock disabled.plist and the zeroed Status Bar archive. Removing one file turns off every tweak in that file together.")
-                Text("NOT covered by Remove via iOS 27 Partial Restore: PosterBoard themes (use the PosterBoard page's own reset), icon themes (delete the web clips from the Home Screen), AirCard passcode themes and Wallet skins (delivered outside backup files, so no backup-file inverse exists — neither Remove method removes them), and eligibility/Siri overrides (no file location in the Remove plan). Nothing here claims all tweaks are removed.")
+                Text("NOT covered by Remove via iOS 27 Partial Restore: PosterBoard themes (use the PosterBoard page's own reset), icon themes (this method sends RemoveItemsNotRestored=false, so files omitted from the package are kept — use the Protective method for icon removal, iOS 27 only), AirCard passcode themes and Wallet skins (delivered outside backup files, so no backup-file inverse exists — neither Remove method removes them), and eligibility/Siri overrides (no file location in the Remove plan). Nothing here claims all tweaks are removed.")
                     .foregroundStyle(.orange)
             } header: {
                 Text("What Partial Restore removal covers")
@@ -271,10 +282,25 @@ struct RemoveTweaksView: View {
         if !record.iconBundleIDs.isEmpty {
             Section {
                 ForEach(record.iconBundleIDs, id: \.self) { Text($0) }
+                Button(role: .destructive) {
+                    confirmTarget = RemoveTarget(
+                        id: "icon-themes",
+                        title: "Remove icon themes (Protective, iOS 27 only)",
+                        locations: [],
+                        includeStatusBar: false,
+                        featureIDs: [],
+                        method: removeMethod,
+                        isIconRemove: true)
+                } label: {
+                    Label("Remove icon themes", systemImage: "trash")
+                }
+                .disabled(!canRemove || removeMethod != .protective)
             } header: {
-                Text("Icon themes (not removed here)")
+                Text("Icon themes")
             } footer: {
-                Text("Web clips are deleted from the Home Screen directly: touch and hold the icon, then Remove Bookmark.")
+                Text(removeMethod == .ios27PartialRestore
+                    ? "Partial Restore cannot delete icon bookmarks: it sends RemoveItemsNotRestored=false, so files omitted from the package are kept. Switch the method to Protective (iOS 27 only) for icon removal."
+                    : "PARTIAL, NOT device-proven: this run strips this app's WebClip folders from the pulled protective package and clears the staged set so the next Apply cannot re-send them. Whether the device deletes the folders already on the Home Screen is decided by its removing phase and is unproven — reboot manually afterwards and verify the bookmarks are gone and do not come back after restart. Back up the device fully first; Find My must be OFF and the VPN tunnel must be up.")
             }
         }
     }
@@ -407,7 +433,9 @@ struct RemoveTweaksView: View {
             }
             Button("Cancel", role: .cancel) { confirmTarget = nil }
         } message: {
-            if confirmTarget?.method == .ios27PartialRestore {
+            if confirmTarget?.isIconRemove == true {
+                Text("PARTIAL, NOT device-proven: this run strips this app's WebClip folders from the pulled protective package and clears the staged set so the next Apply cannot re-send them. Whether the device deletes the folders already on the Home Screen is unproven — reboot manually afterwards and verify. Back up the device fully first; Find My must be OFF and the VPN tunnel must be up.")
+            } else if confirmTarget?.method == .ios27PartialRestore {
                 Text("iOS 27 Partial Restore: the stock files are restored WITHOUT a protective backup first. Back up the device fully first. This method is NOT device-proven. This cannot be undone except by applying the tweaks again.")
             } else {
                 Text("The file(s) are reset to stock through the same pipeline as Apply. This cannot be undone except by applying the tweaks again.")
@@ -436,6 +464,19 @@ struct RemoveTweaksView: View {
 
         removeTask = Task {
             do {
+                if target.isIconRemove {
+                    guard target.method == .protective else {
+                        throw GoldenNuggetError("Icon removal needs the Protective method (iOS 27 only) — "
+                            + "Partial Restore sends RemoveItemsNotRestored=false, so it cannot delete bookmarks.")
+                    }
+                    try await engine.removeIconThemes()
+                    await MainActor.run {
+                        running = false
+                        record = AppliedTweaksStore.load()
+                        outcome = "Icon removal restore succeeded. Restart your iPhone and verify the bookmarks are gone and do not come back — folder deletion on the device is NOT device-proven yet."
+                    }
+                    return
+                }
                 switch target.method {
                 case .protective:
                     try await engine.removeAppliedTweaks(

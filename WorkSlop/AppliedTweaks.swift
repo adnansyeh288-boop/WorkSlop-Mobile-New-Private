@@ -11,9 +11,14 @@ import Foundation
 /// so a removed or replaced pairing file invalidates the record for
 /// removal (the Remove page says so instead of guessing).
 ///
-/// Icon themes are recorded for completeness but are NOT removed by
-/// Remove Tweaks — the web clips carry `RemovalDisallowed = false`,
-/// so the user deletes them from the Home Screen directly.
+/// Icon themes are recorded here. Job 2 (2026-10-28): they are
+/// PARTIALLY removed by Remove Tweaks through the Protective iOS 27
+/// path only (`GoldenNuggetEngine.removeIconThemes`) — the package
+/// no longer carries them and the staged set is cleared, but folder
+/// deletion on the device is NOT device-proven. The iOS 27 Partial
+/// Restore path cannot delete them, and on other versions the user
+/// still deletes them from the Home Screen directly (the web clips
+/// carry `RemovalDisallowed = false`).
 struct AppliedTweaksRecord: Codable, Equatable {
     var featureIDs: [String] = []
     var statusBarActive: Bool = false
@@ -64,6 +69,15 @@ enum AppliedTweaksStore {
         AppLog.write("Applied record updated — \(record.featureIDs.count) tweak(s), "
             + "status bar \(record.statusBarActive ? "on" : "off"), "
             + "\(record.iconBundleIDs.count) icon theme(s)")
+    }
+
+    /// Drop only the icon themes, after a successful icon removal.
+    /// Called by the engine, never by the UI directly: clearing the
+    /// record before the run succeeds would be a fake success.
+    static func clearIconThemes() {
+        var record = load()
+        record.iconBundleIDs = []
+        save(record)
     }
 
     /// Drop features a successful removal turned off. When nothing is

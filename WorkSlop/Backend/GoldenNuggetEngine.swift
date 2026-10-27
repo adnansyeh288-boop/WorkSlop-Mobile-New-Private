@@ -1454,6 +1454,122 @@ class GoldenNuggetEngine {
         }
     }
 
+    /// Job 2 (2026-10-28): remove this app's iOS 18 icon bookmarks.
+    ///
+    /// Diagnosis (file:line in the job-2 report): icon themes are
+    /// WebClip folders (`Library/WebClips/WorkSlop_<bundleID>,<name>
+    /// .webclip/`, `IconThemes.swift`), recorded in
+    /// `AppliedTweaksRecord.iconBundleIDs` but never entering any
+    /// `TweakReset` plan, so both Remove methods left them alone —
+    /// and the Protective method actively re-preserved them, because
+    /// its pull filter (`ProtectiveBackup.isProtectiveFile`) and its
+    /// prune keep-set (`keepsRow`) both keep `Library/WebClips`.
+    ///
+    /// This run changes exactly that preservation, through the
+    /// Protective pipeline only, and only on iOS 27:
+    ///
+    /// * Pull a fresh protective backup (the working tree is wiped
+    ///   first by `protectiveBackup`, so no stale webclip payload can
+    ///   leak in from an earlier run).
+    /// * Prune + inject an EMPTY tweak set — nothing else is reset
+    ///   by this run; plist tweaks are untouched.
+    /// * Strip every `WorkSlop_*` WebClip row + payload from the
+    ///   pruned manifest (`ManifestStore.stripWorkSlopWebClips`).
+    ///   Other web clips are untouched.
+    /// * Restore with the Protective run's historical options (the
+    ///   `RemoveItemsNotRestored` key omitted, as every Protective
+    ///   run already does). The device's removing phase is the only
+    ///   mechanism that can delete folders omitted from a package,
+    ///   and whether it deletes these WebClip folders is NOT proven
+    ///   by code — the run log says so, and the device test must
+    ///   answer it. This run therefore never claims "icons deleted"
+    ///   on its own; it claims the package no longer carries them
+    ///   and the app will not re-send them (below).
+    /// * On success only, clear the app-side icon state so the next
+    ///   Apply cannot re-deliver the same bookmarks: the staged set
+    ///   (`IconThemeStore`) and the recorded bundle IDs. Clearing
+    ///   before success would be a fake success — a failed run must
+    ///   leave the record intact for a retry.
+    ///
+    /// Scoped OUT, with reasons (no silent fallback):
+    /// * iOS 27 Partial Restore is refused for icons: it sends
+    ///   `RemoveItemsNotRestored=false` explicitly, so omission
+    ///   cannot delete anything there — a Partial icon run would be
+    ///   a record-clear pretending to be a device removal.
+    /// * iOS 26 is refused: the Protective pipeline is not the
+    ///   iOS 26 Remove path (that path synthesises MBDB from
+    ///   nothing), so running this strip through it on 26 would be
+    ///   a new, unproven delivery. On 26, delete bookmarks on the
+    ///   Home Screen and unstage them in the Icon Themes page.
+    /// * The SpringBoard icon-layout files (`IconState.plist`,
+    ///   `DesiredIconState.plist`) are NOT nulled: that would reset
+    ///   the whole Home Screen layout, not just these bookmarks,
+    ///   and no code proves a layout reset deletes WebClip folders.
+    ///   If icons return after this run with their folders gone,
+    ///   that layout cache is the next discriminator — not a fix
+    ///   to guess here.
+    func removeIconThemes() async throws {
+        try await loggedRun("remove icon themes") {
+            try await removeIconThemesRun()
+        }
+    }
+
+    private func removeIconThemesRun() async throws {
+        AppLog.shared.memory.reset()
+        clearCancel()
+        clearProgress()
+        let runStage = StageTimer("RUN remove icon themes")
+        defer { runStage.done() }
+
+        let udid = try await prepareRun()
+        let version = try await resolvedDeviceVersion("")
+        let major = Int(version.split(separator: ".").first ?? "0") ?? 0
+        guard major == 27 else {
+            throw GoldenNuggetError("Icon removal in this build is Protective on iOS 27 only — "
+                + "this device reports iOS \(version). On other versions, delete the bookmarks "
+                + "on the Home Screen and unstage them in the Icon Themes page.")
+        }
+        let branchReread = await DeviceIdentity.read()
+        let branchRereadMajor = Int(branchReread.version.split(separator: ".").first ?? "0") ?? 0
+        log("[BRANCH] initial read: \(version) (major \(major)); "
+            + "pre-fork re-read: \(branchReread.version.isEmpty ? "unreadable" : branchReread.version) "
+            + "(major \(branchRereadMajor)); fork: protective-icon-remove")
+        guard !branchReread.version.isEmpty, branchRereadMajor == major else {
+            throw GoldenNuggetError(
+                "Device version read changed during setup (was \(version), now "
+                + "\(branchReread.version.isEmpty ? "unreadable" : branchReread.version)) "
+                + "— run stopped before any backup or restore. Reconnect the tunnel and retry.")
+        }
+
+        log("Icon removal: Protective on iOS 27 ONLY. Back up the device fully first. "
+            + "Find My must be OFF and the VPN tunnel must be up. This method is NOT device-proven: "
+            + "whether the device deletes WebClip folders omitted from the package is unproven, "
+            + "and a live SpringBoard layout cache may still list them after restore.")
+        let backupRoot = try await protectiveBackup(udid: udid)
+        // Empty tweak set on purpose: this run resets nothing else.
+        try await BackupInjector.pruneAndInject(
+            backupRoot: backupRoot, udid: udid, tweakPayloads: [], prune: true, ios27: true)
+        let deviceDir = AppPaths.deviceDir(backupRoot: backupRoot, udid: udid)
+        let stripped = ManifestStore(deviceDir: deviceDir).stripWorkSlopWebClips()
+        log("Icon removal: stripped \(stripped.count) WorkSlop WebClip row(s) from the package")
+        for path in stripped { log("  → removed from package: HomeDomain/\(path)") }
+        guard !stripped.isEmpty else {
+            throw GoldenNuggetError("No WorkSlop WebClip was found in the pulled protective backup — "
+                + "nothing to remove from the package. If the icons are still on the Home Screen, "
+                + "they were not delivered by this app's WebClip folders, or the pull did not see them.")
+        }
+
+        try await runRestore(backupRoot: backupRoot, udid: udid, label: "remove icon themes") {
+            log("Icon removal restore succeeded: the package no longer carried the WorkSlop WebClips.")
+            log("Folder deletion on the device is NOT claimed by this log — reboot manually, "
+                + "then verify the bookmarks are gone and do NOT come back after restart.")
+        }
+        // Success only: stop the next Apply from re-sending them.
+        IconThemeStore.save([])
+        AppliedTweaksStore.clearIconThemes()
+        log("Icon removal: app-side staged and recorded icon themes cleared (next Apply will not re-send them).")
+    }
+
     /// Which delivery Remove Tweaks uses on iOS 27.
     ///
     /// Step 5 (2026-10-27, explicit user order): this third Remove fork
