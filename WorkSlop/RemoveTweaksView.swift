@@ -316,8 +316,8 @@ struct RemoveTweaksView: View {
                                 locations: [location],
                                 includeStatusBar: false,
                                 featureIDs: [],
-                                bypassRecordGate: true,
-                                method: removeMethod)
+                                method: removeMethod,
+                                bypassRecordGate: true)
                         }
                         .disabled(!canRunUnrecorded)
                     }
@@ -329,8 +329,8 @@ struct RemoveTweaksView: View {
                         locations: Set(allTweakLocations),
                         includeStatusBar: true,
                         featureIDs: record.featureIDs,
-                        bypassRecordGate: true,
-                        method: removeMethod)
+                        method: removeMethod,
+                        bypassRecordGate: true)
                 } label: {
                     Label("Remove all tweak files", systemImage: "trash.fill")
                 }
