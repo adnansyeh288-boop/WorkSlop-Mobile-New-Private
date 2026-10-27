@@ -73,7 +73,7 @@ struct LanguagePickerView: View {
                         saved = language
                     } label: {
                         HStack {
-                            Text(language.displayName)
+                            Text(verbatim: language.displayName)
                             Spacer()
                             if language == (saved ?? AppLanguage.current) {
                                 Image(systemName: "checkmark")
