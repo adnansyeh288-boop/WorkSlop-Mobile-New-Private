@@ -81,7 +81,9 @@ enum AllDataPackage {
     /// Throws a plain-English `GoldenNuggetError` on the first
     /// failed check — no guessing, no partial restore attempt.
     /// Checks, in order:
-    ///   1. the All Data marker exists and says `all-data`;
+    ///   1. the All Data marker exists and says `all-data`, with
+    ///      the format version this app writes (root-fix #8: a
+    ///      future format must not be silently accepted);
     ///   2. the marker's UDID is this iPhone's UDID (a backup from
     ///      another iPhone is rejected, not renamed — the manifest
     ///      plists carry the original UDID and the device may
@@ -96,6 +98,11 @@ enum AllDataPackage {
                 "This is not an All Data backup: the All Data marker is missing. "
                 + "Protective Get Backup File zips are rejected by Restore All Data — "
                 + "pick a zip made by All Data Backup.")
+        }
+        guard marker.formatVersion == 1 else {
+            throw GoldenNuggetError(
+                "This All Data backup uses format version \(marker.formatVersion), which this "
+                + "build does not understand (it writes version 1). It cannot be restored here.")
         }
         guard marker.udid == currentUDID else {
             throw GoldenNuggetError(

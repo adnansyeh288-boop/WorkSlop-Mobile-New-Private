@@ -754,6 +754,13 @@ class GoldenNuggetEngine {
         let root = BackupExportStore.root
         let fm = FileManager.default
         try fm.createDirectory(at: root, withIntermediateDirectories: true)
+        // Root-fix #8: stale staging from interrupted runs is swept
+        // before this run stages anything, so it can never leak
+        // into the new package.
+        let staleGBF = BackupExportStore.clearStaleStaging(under: root)
+        if staleGBF > 0 {
+            log("Get Backup File: cleared \(staleGBF) stale staging directorie(s) from interrupted runs.")
+        }
         // Stage under the export root (dot-prefixed, so `packageURLs` never
         // lists it) and move the finished device directory into place: a
         // failed or interrupted pull must leave no partial package behind.
@@ -789,8 +796,24 @@ class GoldenNuggetEngine {
             try fm.moveItem(at: pulledDir, to: package)
             try? fm.removeItem(at: stagingRoot)
 
+            // Root-fix #8 export gate: a finished package must
+            // carry manifest rows AND rows whose payloads are on
+            // disk. The pull's own `trace.kept > 0` is not enough —
+            // a package that kept rows but lost every payload (or
+            // an empty manifest) must not be presented as a kept
+            // backup. On failure the moved package is removed, so
+            // no useless package survives.
+            let store = ManifestStore(deviceDir: package)
+            let rows = store.rowCount()
+            let payloadRows = store.filePayloadRowCount()
+            if rows == 0 || payloadRows == 0 {
+                try? fm.removeItem(at: package)
+                throw GoldenNuggetError(
+                    "The pull finished but the package it produced carries "
+                    + "\(rows) manifest row(s) and \(payloadRows) row(s) with a payload on disk — "
+                    + "that is not a usable backup, so nothing was exported.")
+            }
             let size = BackupExportStore.size(of: package)
-            let rows = ManifestStore(deviceDir: package).rowCount()
             log("Backup package exported: \(package.path)")
             log("package: \(ByteCountFormatter.string(fromByteCount: size, countStyle: .file)), "
                 + "\(rows) manifest row(s) — the device-authored protective set "
@@ -875,6 +898,11 @@ class GoldenNuggetEngine {
         let root = AllDataPackage.root
         let fm = FileManager.default
         try fm.createDirectory(at: root, withIntermediateDirectories: true)
+        // Root-fix #8: same stale-staging sweep as Get Backup File.
+        let staleAllData = BackupExportStore.clearStaleStaging(under: root)
+        if staleAllData > 0 {
+            log("All Data Backup: cleared \(staleAllData) stale staging directorie(s) from interrupted runs.")
+        }
         // Stage under the All Data root (dot-prefixed, so it is never
         // mistaken for a finished package) and move the finished
         // device directory into its wrapper only when complete: a
@@ -924,10 +952,23 @@ class GoldenNuggetEngine {
             try AllDataPackage.writeMarker(into: wrapper, udid: udid)
             try? fm.removeItem(at: stagingRoot)
 
-            let size = BackupExportStore.size(of: wrapper)
+            // Root-fix #8 backup gate: the restore already refused
+            // a 0-payload package — the backup must refuse to
+            // PRESENT one. A pull that kept no CameraRoll payload is
+            // not an All Data backup, however long it took, so the
+            // wrapper is removed and the run fails instead of
+            // handing the user a package Restore will reject.
             let store = ManifestStore(deviceDir: wrapper.appendingPathComponent(udid))
             let rows = store.rowCount()
             let cameraRollPayloads = store.cameraRollFilePayloadCount()
+            if cameraRollPayloads == 0 {
+                try? fm.removeItem(at: wrapper)
+                throw GoldenNuggetError(
+                    "All Data Backup kept no CameraRoll file payloads (\(rows) manifest row(s)). "
+                    + "That is not an All Data backup, so nothing was kept — check that the phone "
+                    + "actually has photos and videos, then run again.")
+            }
+            let size = BackupExportStore.size(of: wrapper)
             log("All Data package exported: \(wrapper.path)")
             log("package: \(ByteCountFormatter.string(fromByteCount: size, countStyle: .file)), "
                 + "\(rows) manifest row(s), \(cameraRollPayloads) CameraRoll file payload(s). "
@@ -981,6 +1022,15 @@ class GoldenNuggetEngine {
         try AllDataPackage.unzip(zipURL: zipURL, to: stagingRoot)
         log("Restore All Data: zip unpacked to staging — verifying it now.")
         let verification = try AllDataPackage.verifyStagedPackage(stagingRoot: stagingRoot, currentUDID: udid)
+        // Root-fix #8: staging leftovers are carried to the restore
+        // decision line, not left as a silent warning. They are not
+        // the package being restored (that one was just verified),
+        // but their presence means an earlier backup run did not
+        // finish — worth knowing before a restore starts.
+        let leftoverStaging = BackupExportStore.staleStagingURLs(under: AllDataPackage.root).count
+        if leftoverStaging > 0 {
+            log("Restore All Data: \(leftoverStaging) stale staging directorie(s) from interrupted backup runs are still under AllDataBackups — they are not the package being restored, which was verified above.")
+        }
         log("Restore All Data: verified — All Data backup from this iPhone, "
             + "\(verification.rowCount) manifest row(s), "
             + "\(verification.cameraRollPayloads) CameraRoll file payload(s). "

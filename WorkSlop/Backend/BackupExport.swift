@@ -57,6 +57,32 @@ enum BackupExportStore {
         }
     }
 
+    /// Staging directories left by interrupted runs under a store
+    /// root (root-fix #8). A run owns exactly one `.staging-<uuid>`
+    /// directory and removes it on exit, success or failure — so
+    /// any `.staging-*` entry found at a run's start belongs to a
+    /// run that did not finish, never to a kept package (kept
+    /// packages never carry a dot prefix).
+    static func staleStagingURLs(under root: URL) -> [URL] {
+        let fm = FileManager.default
+        guard let entries = try? fm.contentsOfDirectory(at: root, includingPropertiesForKeys: nil)
+        else { return [] }
+        return entries.filter { $0.lastPathComponent.hasPrefix(".staging-") }
+    }
+
+    /// Remove stale staging directories, returning how many were
+    /// removed. Call BEFORE creating this run's own staging
+    /// directory, never after — and only inside the single-run
+    /// bracket, so no live run's staging can be swept.
+    static func clearStaleStaging(under root: URL) -> Int {
+        let fm = FileManager.default
+        var removed = 0
+        for url in staleStagingURLs(under: root) {
+            if (try? fm.removeItem(at: url)) != nil { removed += 1 }
+        }
+        return removed
+    }
+
     /// Total bytes of a package: for a directory, the regular files
     /// under it — metadata plists, `Manifest.db` and every shard
     /// payload alike; for a `.zip` package, the archive file itself.

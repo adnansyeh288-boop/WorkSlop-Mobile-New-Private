@@ -1052,6 +1052,30 @@ extension ManifestStore {
     }
 
     /// How many CameraRoll file rows (flags == 1) have a payload on
+    /// Read-only count of file rows whose payload is actually on
+    /// disk (root-fix #8 export gate). Unlike `prunePayloadLessOnly`
+    /// this mutates nothing: it only answers whether a finished
+    /// package carries real content. Returns 0 when the database is
+    /// absent or unreadable.
+    func filePayloadRowCount() -> Int {
+        guard let db = try? open() else { return 0 }
+        defer { sqlite3_close(db) }
+        var stmt: OpaquePointer?
+        defer { sqlite3_finalize(stmt) }
+        guard sqlite3_prepare_v2(db,
+                                 "SELECT fileID FROM Files WHERE flags = 1",
+                                 -1, &stmt, nil) == SQLITE_OK, let stmt else { return 0 }
+        var count = 0
+        while sqlite3_step(stmt) == SQLITE_ROW {
+            guard let cID = sqlite3_column_text(stmt, 0) else { continue }
+            let fileID = String(cString: cID)
+            if FileManager.default.fileExists(atPath: payloadURL(forFileID: fileID).path) {
+                count += 1
+            }
+        }
+        return count
+    }
+
     /// disk. This is the check that separates an All Data package
     /// from a protective one: a protective pull drains CameraRoll
     /// payloads mid-stream, so its manifest lists CameraRoll rows

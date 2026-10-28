@@ -73,6 +73,12 @@ struct ApplyView: View {
     /// local copy is deleted after a successful Files export,
     /// and at the start of a new backup run.
     @State private var shareZipURL: URL?
+    // Root-fix #8 (D §D.11 safe shape): whether the Files picker
+    // delegate already answered for the current presentation.
+    // The sheet's onDismiss must not re-fire the cancel path after
+    // the delegate answered — that matters now that an All Data
+    // cancel KEEPS the export state so the picker can be re-offered.
+    @State private var exportPickerAnswered = false
     /// The Restore All Data import picker state. The picked zip is
     /// security-scoped: `importAccessHeld` tracks whether this view
     /// is holding access, so it is always stopped when the run ends.
@@ -266,6 +272,23 @@ struct ApplyView: View {
                                 Label("Share backup zip", systemImage: "square.and.arrow.up")
                             }
                             Text("The zip is the backup itself — share it like any normal file (Save to Files, AirDrop, and more). It is not installed: it is a file you save, and Restore All Data later reads it from Files.")
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                        }
+                        // Root-fix #8 safe shape (D §D.11): sharing
+                        // never deletes the local copy — a share
+                        // completion cannot prove a file was kept —
+                        // so after an All Data picker cancel the
+                        // Files picker is re-offered here instead.
+                        // Only the picker confirms a saved copy, and
+                        // only then are the local package + zip deleted.
+                        if let exportZipURL, exportAllDataPackageURL != nil,
+                           FileManager.default.fileExists(atPath: exportZipURL.path) {
+                            Button("Save to Files") {
+                                exportPickerAnswered = false
+                                showExportPicker = true
+                            }
+                            Text("Not saved to Files yet — the backup is still local only. Sharing does not delete the local copy, and only saving through the Files picker confirms a kept copy.")
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
                         }
@@ -625,6 +648,7 @@ struct ApplyView: View {
     /// by this flow.
     private func exportPickerSaved(to destination: URL) {
         guard let zipURL = exportZipURL else { return }
+        exportPickerAnswered = true
         exportZipURL = nil
         showExportPicker = false
         if let packageURL = exportAllDataPackageURL {
@@ -664,10 +688,18 @@ struct ApplyView: View {
     /// is removed, so the share item stays available.
     private func exportPickerCancelled() {
         guard let zipURL = exportZipURL else { return }
-        exportZipURL = nil
+        exportPickerAnswered = true
         showExportPicker = false
         let wasAllData = exportAllDataPackageURL != nil
-        exportAllDataPackageURL = nil
+        // Root-fix #8: an All Data cancel KEEPS the export state so
+        // the Files picker can be re-offered from the result (the
+        // share item alone is not a verified export). A Get Backup
+        // File cancel still clears it — its local copy is never
+        // deleted by any export path, so nothing is at risk.
+        if !wasAllData {
+            exportZipURL = nil
+            exportAllDataPackageURL = nil
+        }
         logLines.append("[WorkSlop] Files export cancelled — the zip stays in WorkSlop's storage.")
         if wasAllData {
             logLines.append("[WorkSlop] All Data backup is still local only — it is not in Files yet. Share or save it to Files; it will be lost if the app is removed.")
@@ -680,7 +712,12 @@ struct ApplyView: View {
     /// normal flows, so this only covers the gap — a run must never
     /// end with no result at all.
     private func exportPickerDismissed() {
-        if exportZipURL != nil { exportPickerCancelled() }
+        // Only when the delegate never answered (a swipe the
+        // delegate never reported). With the answered flag, a
+        // normal cancel no longer double-fires here — which would
+        // otherwise log the cancel twice and, for All Data, fight
+        // the kept export state the re-offer button relies on.
+        if exportZipURL != nil, !exportPickerAnswered { exportPickerCancelled() }
     }
 
     /// Re-read the device version through lockdown — the same
@@ -803,6 +840,7 @@ struct ApplyView: View {
                         exportZipURL = zipURL
                         exportAllDataPackageURL = package
                         shareZipURL = zipURL
+                        exportPickerAnswered = false
                         showExportPicker = true
                     }
                 } catch {
@@ -938,6 +976,7 @@ struct ApplyView: View {
                         exportZipURL = zipURL
                         exportAllDataPackageURL = nil
                         shareZipURL = zipURL
+                        exportPickerAnswered = false
                         showExportPicker = true
                     }
                 } catch {
