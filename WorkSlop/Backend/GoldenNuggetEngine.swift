@@ -393,7 +393,7 @@ class GoldenNuggetEngine {
         let version = try await resolvedDeviceVersion(deviceVersion)
         let major = Int(version.split(separator: ".").first ?? "0") ?? 0
         log("device version for the manifest-format fork: \(version) (major \(major))")
-        if !skipSetup.payloads.isEmpty { log(SkipSetup.mergeNote(merged: ios27)) }
+        if !skipSetup.payloads.isEmpty { log(SkipSetup.mergeNote(merged: major >= 27)) }
 
         // Product rule (user, 2026-10-24; gate retargeted in build 13
         // when the old no-backup method was deleted): on iOS 27 the status
@@ -2075,15 +2075,15 @@ class GoldenNuggetEngine {
             diagnostics: { await Diagnostics.report() },
             beforeAttempt: { attempt in
                 if attempt > 1 {
-                    log("restore attempt \(attempt)/3 starting — previous attempt served up to \(Int(attemptServed))% before the drop")
+                    self.log("restore attempt \(attempt)/3 starting — previous attempt served up to \(Int(attemptServed))% before the drop")
                 } else {
-                    log("restore attempt 1/3 starting")
+                    self.log("restore attempt 1/3 starting")
                 }
                 attemptServed = 0
             },
             abortRetry: { _ in
                 if everServed > 0 {
-                    log("restore served up to \(Int(everServed))% before the drop (this attempt: \(Int(attemptServed))%) — NOT auto-retrying: replaying a partially applied restore would rewrite files the device may already hold. Run again explicitly for a fresh restore.")
+                    self.log("restore served up to \(Int(everServed))% before the drop (this attempt: \(Int(attemptServed))%) — NOT auto-retrying: replaying a partially applied restore would rewrite files the device may already hold. Run again explicitly for a fresh restore.")
                 }
                 return everServed > 0
             }

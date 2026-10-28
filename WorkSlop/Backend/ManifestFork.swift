@@ -32,19 +32,19 @@ enum ManifestFork {
     static func isModernManifest(major: Int) -> Bool { major >= 27 }
 
     static func checkBranchIntegrity(resolvedVersion: String) async throws -> (major: Int, branchLine: String) {
-        let major = major(of: resolvedVersion)
+        let initialMajor = major(of: resolvedVersion)
         let reread = await DeviceIdentity.read()
         let rereadMajor = major(of: reread.version)
-        let fork = isModernManifest(major: major) ? "protective" : "partial"
-        let line = "[BRANCH] initial read: \(resolvedVersion) (major \(major)); "
+        let fork = isModernManifest(major: initialMajor) ? "protective" : "partial"
+        let line = "[BRANCH] initial read: \(resolvedVersion) (major \(initialMajor)); "
             + "pre-fork re-read: \(reread.version.isEmpty ? "unreadable" : reread.version) "
             + "(major \(rereadMajor)); fork: \(fork)"
-        guard !reread.version.isEmpty, rereadMajor == major else {
+        guard !reread.version.isEmpty, rereadMajor == initialMajor else {
             throw GoldenNuggetError(
                 "Device version read changed during setup (was \(resolvedVersion), now "
                 + "\(reread.version.isEmpty ? "unreadable" : reread.version)) "
                 + "— run stopped before any backup or restore. Reconnect the tunnel and retry.")
         }
-        return (major, line)
+        return (major: initialMajor, branchLine: line)
     }
 }
