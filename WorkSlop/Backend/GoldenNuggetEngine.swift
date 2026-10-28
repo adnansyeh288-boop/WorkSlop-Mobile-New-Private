@@ -359,6 +359,8 @@ class GoldenNuggetEngine {
             log("Skip setup: \(skipSetup.payloads.count) file(s) ahead of the tweaks")
             for payload in skipSetup.payloads { log("  → \(payload.label)") }
             for warning in skipSetup.warnings { log("⚠️ \(warning)") }
+            // Synthesised backup: no pulled file exists to merge with.
+            log(SkipSetup.mergeNote(merged: false))
         }
 
         let udid = try await prepareRun()
@@ -369,6 +371,7 @@ class GoldenNuggetEngine {
         let version = try await resolvedDeviceVersion(deviceVersion)
         let major = Int(version.split(separator: ".").first ?? "0") ?? 0
         log("device version for the manifest-format fork: \(version) (major \(major))")
+        if !skipSetup.payloads.isEmpty { log(SkipSetup.mergeNote(merged: ios27)) }
 
         // Product rule (user, 2026-10-24; gate retargeted in build 13
         // when the old no-backup method was deleted): on iOS 27 the status
@@ -1327,6 +1330,7 @@ class GoldenNuggetEngine {
         }
 
         log("Reset: \(pages.count) page(s) — \(plan.targets.count) file(s) on iOS \(version)")
+        if !skipSetup.payloads.isEmpty { log(SkipSetup.mergeNote(merged: ios27)) }
         for page in pages.sorted(by: { $0.rawValue < $1.rawValue }) {
             if let note = page.scopeNote { log(note) }
         }
@@ -1368,7 +1372,13 @@ class GoldenNuggetEngine {
             // calls `add_skip_setup` after the null loop.
             tweakPayloads: plan.payloads + skipSetup.payloads,
             prune: prune,
-            ios27: ios27
+            ios27: ios27,
+            // Root-fix #7: on the protective fork the pulled backup
+            // carries the device's CloudConfigurationDetails.plist,
+            // so merge the Skip Setup payload over it (fix #3) rather
+            // than overwriting it whole-file. On the MBDB fork the
+            // injector returns before merging, so this is inert there.
+            mergePlistPayloads: ios27
         )
 
         try await runRestore(backupRoot: backupRoot, udid: udid, label: "page reset",

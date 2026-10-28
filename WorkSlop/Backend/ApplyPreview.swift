@@ -120,6 +120,15 @@ struct ApplyPreview {
             rows.append(Row(label: "Skip setup: \(payload.label)", byteCount: payload.byteCount))
         }
         for warning in skipSetup.warnings { notes.append(warning) }
+        if !skipSetup.payloads.isEmpty {
+            // Root-fix #7: the preview knows the device version, so
+            // it can already say which Skip Setup behaviour this run
+            // will get (merged on the protective fork, whole-file on
+            // a synthesised run). An unreadable version previews the
+            // warning side — the run itself stops before forking then.
+            notes.append(SkipSetup.mergeNote(merged: ManifestFork.isModernManifest(
+                major: ManifestFork.major(of: deviceVersion))))
+        }
 
         let conflicts = TweakConflicts.current(in: selection,
                                                deviceVersion: deviceVersion,
