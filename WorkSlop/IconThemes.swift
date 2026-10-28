@@ -316,7 +316,7 @@ struct IconThemesView: View {
                                 IconThumbnail(slug: entry.slug, variant: entry.iconVariant)
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(entry.appName)
-                                    Text(entry.variant)
+                                    Text(LocalizedStringKey(entry.variant))
                                         .font(.caption)
                                         .foregroundStyle(.secondary)
                                 }
@@ -467,7 +467,7 @@ struct IconGalleryRow: View {
                     Image(systemName: "checkmark.circle.fill")
                         .foregroundStyle(.green)
                 } else if staged != nil {
-                    Text(staged?.variant ?? "")
+                    Text(LocalizedStringKey(staged?.variant ?? ""))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }

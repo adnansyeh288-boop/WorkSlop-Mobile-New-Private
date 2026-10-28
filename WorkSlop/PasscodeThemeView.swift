@@ -188,17 +188,17 @@ struct PasscodeThemeView: View {
             Section {
                 Picker("TelephonyUI version", selection: $telephonyVersion) {
                     ForEach(PasscodeTheme.TelephonyVersion.allCases) { v in
-                        Text(v.title).tag(v)
+                        Text(LocalizedStringKey(v.title)).tag(v)
                     }
                 }
                 Picker("Language", selection: $languageTarget) {
                     ForEach(PasscodeTheme.LanguageTarget.allCases) { l in
-                        Text(l.title).tag(l)
+                        Text(LocalizedStringKey(l.title)).tag(l)
                     }
                 }
                 Picker("Bold text", selection: $boldTarget) {
                     ForEach(PasscodeTheme.BoldTarget.allCases) { b in
-                        Text(b.title).tag(b)
+                        Text(LocalizedStringKey(b.title)).tag(b)
                     }
                 }
             } header: {

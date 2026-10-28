@@ -824,7 +824,7 @@ struct ApplyView: View {
         importAccessHeld = url.startAccessingSecurityScopedResource()
         if !importAccessHeld {
             logLines.append("[WorkSlop] Restore All Data — could not access the picked file in Files. Pick it again.")
-            result = .failed("Could not access the picked file in Files. Pick it again.")
+            result = .failed(NSLocalizedString("Could not access the picked file in Files. Pick it again.", comment: ""))
             return
         }
         beginRestoreAllDataRun(zipURL: url)
@@ -991,7 +991,7 @@ struct ApplyView: View {
         let statusBar = statusBarSelection
         guard input.mappedFeatures > 0 || !iconBuild.payloads.isEmpty || statusBar.isActive else {
             running = false
-            result = .failed("Nothing deliverable is staged — none of the staged tweaks exist in the current engine and no icon theme could be built. Unstage them and pick from the current list.")
+            result = .failed(NSLocalizedString("Nothing deliverable is staged — none of the staged tweaks exist in the current engine and no icon theme could be built. Unstage them and pick from the current list.", comment: ""))
             return
         }
         let engine = GoldenNuggetEngine.shared

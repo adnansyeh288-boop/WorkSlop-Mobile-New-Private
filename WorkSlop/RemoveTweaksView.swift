@@ -247,7 +247,7 @@ struct RemoveTweaksView: View {
             Button(role: .destructive) {
                 confirmTarget = RemoveTarget(
                     id: group.location.rawValue,
-                    title: "Remove the \(group.featureIDs.count) tweak(s) in this file",
+                    title: String(format: NSLocalizedString("Remove the %@ tweak(s) in this file", comment: ""), "\(group.featureIDs.count)"),
                     locations: [group.location],
                     includeStatusBar: false,
                     featureIDs: group.featureIDs,
@@ -271,7 +271,7 @@ struct RemoveTweaksView: View {
                 Button(role: .destructive) {
                     confirmTarget = RemoveTarget(
                         id: "statusbar",
-                        title: "Remove the status bar overrides",
+                        title: NSLocalizedString("Remove the status bar overrides", comment: ""),
                         locations: [],
                         includeStatusBar: true,
                         featureIDs: [],
@@ -294,7 +294,7 @@ struct RemoveTweaksView: View {
                 Button(role: .destructive) {
                     confirmTarget = RemoveTarget(
                         id: "icon-themes",
-                        title: "Remove icon themes (Protective, iOS 27 only)",
+                        title: NSLocalizedString("Remove icon themes (Protective, iOS 27 only)", comment: ""),
                         locations: [],
                         includeStatusBar: false,
                         featureIDs: [],
@@ -319,7 +319,7 @@ struct RemoveTweaksView: View {
             Button(role: .destructive) {
                 confirmTarget = RemoveTarget(
                     id: "all",
-                    title: "Remove ALL recorded tweaks",
+                    title: NSLocalizedString("Remove ALL recorded tweaks", comment: ""),
                     locations: Set(fileGroups.map(\.location)),
                     includeStatusBar: record.statusBarActive,
                     featureIDs: record.featureIDs,
@@ -347,7 +347,7 @@ struct RemoveTweaksView: View {
                         Button("Remove", role: .destructive) {
                             confirmTarget = RemoveTarget(
                                 id: "unrecorded-" + location.rawValue,
-                                title: "Remove any tweaks in this file",
+                                title: NSLocalizedString("Remove any tweaks in this file", comment: ""),
                                 locations: [location],
                                 includeStatusBar: false,
                                 featureIDs: [],
@@ -360,7 +360,7 @@ struct RemoveTweaksView: View {
                 Button(role: .destructive) {
                     confirmTarget = RemoveTarget(
                         id: "unrecorded-all",
-                        title: "Remove ALL tweak files (recorded or not)",
+                        title: NSLocalizedString("Remove ALL tweak files (recorded or not)", comment: ""),
                         locations: Set(allTweakLocations),
                         includeStatusBar: true,
                         featureIDs: record.featureIDs,
