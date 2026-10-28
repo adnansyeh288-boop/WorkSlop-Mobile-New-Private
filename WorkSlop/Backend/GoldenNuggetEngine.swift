@@ -405,7 +405,7 @@ class GoldenNuggetEngine {
                 let fetched = try await PosterBoardBackup.fetch(
                     backupRoot: AppPaths.posterBoardFetchRoot, udid: udid,
                     // The same fork `deliver` is about to take, from the same number.
-                    ios27: major >= 27,
+                    ios27: ManifestFork.isModernManifest(major: major),
                     onProgress: { overall in
                         self.logProgress("posterboard backup progress", overall)
                     },
@@ -744,7 +744,7 @@ class GoldenNuggetEngine {
         // same refuse-to-guess rule as every other format fork) — it only
         // chooses the seed, it never gates whether the pull may run.
         let version = try await resolvedDeviceVersion(deviceVersion)
-        let seedIOS27 = Int(version.split(separator: ".").first ?? "") ?? 0 >= 27
+        let seedIOS27 = ManifestFork.isModernManifest(major: ManifestFork.major(of: version))
         log("Get Backup File: seeding host manifests as \(seedIOS27 ? "iOS 27" : "iOS 26") format "
             + "(device version \(version))")
 
@@ -866,7 +866,7 @@ class GoldenNuggetEngine {
                 "Could not read this device's iOS major version from \"\(version)\", which All Data Backup "
                 + "needs to choose a manifest format. Unlock the device, confirm the tunnel is up, then run again.")
         }
-        let ios27 = major == 27
+        let ios27 = ManifestFork.isModernManifest(major: major)
         log("All Data Backup: pulling with an unfiltered backup (iOS 27 manifest seed: \(ios27); device version \(version))")
 
         let root = AllDataPackage.root
@@ -1082,7 +1082,7 @@ class GoldenNuggetEngine {
             let fetched = try await PosterBoardBackup.fetch(
                 backupRoot: AppPaths.posterBoardFetchRoot, udid: udid,
                 // The same fork `deliver` is about to take, from the same number.
-                ios27: major >= 27,
+                ios27: ManifestFork.isModernManifest(major: major),
                 onProgress: { overall in
                     self.logProgress("posterboard backup progress", overall)
                 },
@@ -1143,41 +1143,31 @@ class GoldenNuggetEngine {
         // the device's own state. Comparing "26.0" against "27.0" lexically
         // would put 26.9 on the wrong side, so compare the major component.
         //
-        let major = Int(version.split(separator: ".").first ?? "0") ?? 0
         // The reported version IS the last word on which branch runs:
-        // major >= 27 takes the protective branch, anything below the
-        // legacy branch. (The legacy dev switch that used to bend this
-        // fork was deleted with the old no-backup method in build 13.)
-        // Read once, here, and both decisions below quote the same snapshot.
+        // a modern manifest (27+) takes the protective branch, anything
+        // below the legacy branch. (The legacy dev switch that used to
+        // bend this fork was deleted with the old no-backup method in
+        // build 13.) Read once, here, and both decisions below quote
+        // the same snapshot.
         let dev = DevSettings.effective
 
-        // Branch-integrity guard (2026-10-24): the fork below rests on the
-        // one version read the caller resolved, and a reporter on iOS
-        // 26.7.1 was wrongly sent down the iOS 27 protective path by a
-        // single wrong read. (Known gap, v4 audit item h, partly
-        // closed in step 5: `resetPagesRun` still forks inline and
-        // never passes through here, so this guard does not cover
-        // page-reset runs; `removeAppliedTweaksRun` now carries its
-        // own copy of the guard, placed before its fork.) So the read is repeated here — through the
-        // same path `resolvedDeviceVersion` uses, `DeviceIdentity.read()`
-        // (lockdown ProductVersion) — immediately before the fork is
-        // computed, and the two reads must agree on the major component
-        // or the run stops BEFORE any backup or restore work. When they
-        // agree nothing changes: same fork, same lines after this one.
-        let branchReread = await DeviceIdentity.read()
-        let branchRereadMajor = Int(branchReread.version.split(separator: ".").first ?? "0") ?? 0
-        let branchFork = major >= 27 ? "protective" : "partial"
-        log("[BRANCH] initial read: \(version) (major \(major)); "
-            + "pre-fork re-read: \(branchReread.version.isEmpty ? "unreadable" : branchReread.version) "
-            + "(major \(branchRereadMajor)); fork: \(branchFork)")
-        guard !branchReread.version.isEmpty, branchRereadMajor == major else {
-            throw GoldenNuggetError(
-                "Device version read changed during setup (was \(version), now "
-                + "\(branchReread.version.isEmpty ? "unreadable" : branchReread.version)) "
-                + "— run stopped before any backup or restore. Reconnect the tunnel and retry.")
-        }
+        // Branch-integrity guard (2026-10-24, shared since root-fix
+        // #6): the fork below rests on the one version read the
+        // caller resolved, and a reporter on iOS 26.7.1 was wrongly
+        // sent down the iOS 27 protective path by a single wrong
+        // read. `ManifestFork.checkBranchIntegrity` re-reads through
+        // the same path `resolvedDeviceVersion` uses
+        // (`DeviceIdentity.read()`, lockdown ProductVersion)
+        // immediately before the fork is computed, and stops the run
+        // BEFORE any backup or restore work when the two reads
+        // disagree on the major component. When they agree nothing
+        // changes: same fork, same lines after this one. The same
+        // helper guards protective Remove and page reset — there is
+        // no third copy.
+        let (major, branchLine) = try await ManifestFork.checkBranchIntegrity(resolvedVersion: version)
+        log(branchLine)
 
-        let ios27 = major >= 27
+        let ios27 = ManifestFork.isModernManifest(major: major)
         let hasEligibility = payloads.contains { $0.domain == "SysContainerDomain-com.apple.eligibilityd" }
         if hasEligibility && !ios27 {
             throw GoldenNuggetError("Siri AI overrides require an unencrypted protective backup, which only the iOS 27 path pulls — this device is on iOS \(version), so this run cannot carry them.")
@@ -1303,8 +1293,13 @@ class GoldenNuggetEngine {
         // read it before lockdown answers, so a value of "" would put a 27
         // device on the 26 branch and hand it 0-byte plists.
         let version = try await resolvedDeviceVersion("")
-        let major = Int(version.split(separator: ".").first ?? "0") ?? 0
-        let ios27 = major >= 27
+        // Branch-integrity guard, shared via `ManifestFork` (root-fix
+        // #6 — page reset previously forked on this single read with
+        // no re-read at all, A F07). Stops the run before any backup
+        // or restore work when the re-read disagrees.
+        let (major, branchLine) = try await ManifestFork.checkBranchIntegrity(resolvedVersion: version)
+        log(branchLine)
+        let ios27 = ManifestFork.isModernManifest(major: major)
 
         let plan = TweakReset.plan(pages: pages, ios27: ios27)
         guard !plan.payloads.isEmpty else {
@@ -1425,31 +1420,18 @@ class GoldenNuggetEngine {
 
         let udid = try await prepareRun()
         let version = try await resolvedDeviceVersion("")
-        let major = Int(version.split(separator: ".").first ?? "0") ?? 0
-        let ios27 = major >= 27
-
-        // Branch-integrity guard, the same pattern `deliver()` uses:
-        // the fork below — and the `ios27:` plan that follows it
-        // (the status bar mechanism is archive on 27, classic on
-        // 26) — rests on the one version read just resolved, and a
-        // single wrong read in the dangerous direction (a 26 device
-        // read as 27) would send it down the sqlite protective path.
-        // Re-read through the same path (`DeviceIdentity.read()`)
-        // immediately before the fork, and stop the run before any
-        // backup or restore work when the two reads disagree on
-        // the major component — or when the re-read is unreadable.
-        let branchReread = await DeviceIdentity.read()
-        let branchRereadMajor = Int(branchReread.version.split(separator: ".").first ?? "0") ?? 0
-        let branchFork = ios27 ? "protective" : "partial"
-        log("[BRANCH] initial read: \(version) (major \(major)); "
-            + "pre-fork re-read: \(branchReread.version.isEmpty ? "unreadable" : branchReread.version) "
-            + "(major \(branchRereadMajor)); fork: \(branchFork)")
-        guard !branchReread.version.isEmpty, branchRereadMajor == major else {
-            throw GoldenNuggetError(
-                "Device version read changed during setup (was \(version), now "
-                + "\(branchReread.version.isEmpty ? "unreadable" : branchReread.version)) "
-                + "— run stopped before any backup or restore. Reconnect the tunnel and retry.")
-        }
+        // Branch-integrity guard, shared with `deliver()` and page
+        // reset via `ManifestFork` (root-fix #6): the fork below —
+        // and the `ios27:` plan that follows it (the status bar
+        // mechanism is archive on 27, classic on 26) — rests on the
+        // one version read just resolved, and a single wrong read
+        // in the dangerous direction (a 26 device read as 27) would
+        // send it down the sqlite protective path. The helper
+        // re-reads immediately before the fork and stops the run
+        // before any backup or restore work on disagreement.
+        let (major, branchLine) = try await ManifestFork.checkBranchIntegrity(resolvedVersion: version)
+        log(branchLine)
+        let ios27 = ManifestFork.isModernManifest(major: major)
 
         let plan = TweakReset.plan(locations: locations,
                                    includeStatusBar: includeStatusBar, ios27: ios27)

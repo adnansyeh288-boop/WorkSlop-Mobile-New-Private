@@ -21,8 +21,12 @@ enum StatusBarMechanism: Equatable {
     /// (`Version(device) >= Version("27.0")`, and `Version.parse(version) >=
     /// Version.parse("27.0")` in `status_bar_tweak.py`'s caller).
     static func mechanism(for deviceVersion: String) -> StatusBarMechanism {
-        guard let compare = TweakVersion.compare(deviceVersion, "27.0") else { return .classic }
-        return compare >= 0 ? .archive : .classic
+        // Root-fix #6: the same named manifest fork as the engine
+        // (`ManifestFork.isModernManifest`). Numerically identical
+        // to the old `compare(deviceVersion, "27.0") >= 0` for every
+        // well-formed version (and `.classic` for an unreadable one),
+        // so no device behaviour changes on 26 or 27.
+        return ManifestFork.isModernManifest(major: ManifestFork.major(of: deviceVersion)) ? .archive : .classic
     }
 
     /// Where the payload lands, as an injector-ready pair.

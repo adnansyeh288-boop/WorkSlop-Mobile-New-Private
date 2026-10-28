@@ -38,21 +38,20 @@ import Minimuxer
 /// (each is a deliberate safety divergence, recorded here and in the
 /// build-13 report — not an oversight):
 ///
-///   * DOMAIN BAN: the clone validates no domain. This file refuses any
-///     payload in `CameraRollDomain`, `MediaDomain` or `HealthDomain`
-///     (exact match), because restoring those replaces whole subtrees
-///     on the device instead of writing the listed files. Adopted from
-///     the deleted method's whitelist, whose ban list came from the
-///     firmware's own remove-on-restore lists. There is deliberately
-///     NO full whitelist here — only the ban is specified; anything
-///     outside the ban passes, and a future payload source is refused
-///     by nothing but this ban, so it must be re-examined if a new
-///     source ever writes outside the known tweak domains.
+///   * DOMAIN WHITELIST (root-fix #6): the ban below is no longer
+///     the only check. `validate` now refuses every payload whose
+///     domain is not one the tweak compiler actually emits, so a
+///     future payload source in an unknown domain is refused by
+///     default instead of passing. The three-name ban is retained
+///     as defence in depth (it fires first, with its own message).
 ///   * POSTERBOARD: the clone lets PosterBoard ride this branch. This
-///     method refuses any active PosterBoard selection (the gate lives
-///     in the engine entry, before synthesis) — PosterBoard behaviour
-///     on top of an MBDB branch on a 27 device is unproven, and its own
-///     Apply on the PosterBoard page is the only entry that carries it.
+///     method refuses any active PosterBoard selection — the engine
+///     entry gate stays, AND `validate` itself now refuses any
+///     `AppDomain-*` payload (root-fix #6, B-25), so a future caller
+///     cannot bypass the gate by calling `makeBackup` directly.
+///     PosterBoard behaviour on top of an MBDB branch on a 27 device
+///     is unproven, and its own Apply on the PosterBoard page is the
+///     only entry that carries it.
 ///   * VERSION GATE: the clone's switch works on any major version. The
 ///     engine entry gates this method to major == 27 exactly, and
 ///     refuses an unreadable version — a method named "iOS 27" must
@@ -108,12 +107,37 @@ enum IOS27PartialRestore {
         "HealthDomain",
     ]
 
+    /// The domains the tweak compiler actually emits, and the only
+    /// domains this method will restore (root-fix #6, A F10).
+    /// Derived from the live spec locations plus SkipSetup's two
+    /// files: `ManagedPreferencesDomain` (springboard, airdrop,
+    /// global preferences, app store, backboardd, core motion,
+    /// pasteboard, notes, uikit, and SkipSetup's managed file),
+    /// `HomeDomain` (nanoregistry, status-bar archive, screentime,
+    /// home global preferences), `DatabaseDomain` (daemon
+    /// `disabled.plist`), and
+    /// `SysSharedContainerDomain-systemgroup.com.apple.configurationprofiles`
+    /// (footnote and SkipSetup's configuration file). Deliberately
+    /// NOT included: `SystemPreferencesDomain` — the only location
+    /// mapping there is the DEAD `.featureflags` location (root-fix
+    /// #4), which no live spec uses. Adding a spec in a new location
+    /// requires extending this set deliberately, in the same commit.
+    static let allowedDomains: Set<String> = [
+        "ManagedPreferencesDomain",
+        "HomeDomain",
+        "DatabaseDomain",
+        "SysSharedContainerDomain-systemgroup.com.apple.configurationprofiles",
+    ]
+
     /// Refuse a payload set this method must not restore.
     ///
     /// Throws `GoldenNuggetError` naming the domain and the payload, so
     /// the log says exactly which file was refused. Runs before any
     /// device work in the engine entry, and again here, so no caller of
-    /// this function can put a banned payload into a manifest.
+    /// this function can put a banned or unknown-domain payload into
+    /// a manifest. Checks, in order: the three-name ban (defence in
+    /// depth, own message), the PosterBoard refusal, then the
+    /// whitelist — an unknown domain is refused by default.
     static func validate(_ payloads: [TweakPayload]) throws {
         for payload in payloads {
             if bannedDomains.contains(payload.domain) {
@@ -123,6 +147,20 @@ enum IOS27PartialRestore {
                     + "subtree on the device (its firmware remove-on-restore list), "
                     + "it does not just write this file. Use the Normal Method for "
                     + "anything that targets \(payload.domain).")
+            }
+            if payload.domain.hasPrefix("AppDomain-") {
+                throw GoldenNuggetError(
+                    "iOS 27 Partial Restore refuses \(payload.label): "
+                    + "\(payload.domain) is a PosterBoard payload, and PosterBoard "
+                    + "on top of an MBDB branch on a 27 device is unproven. "
+                    + "Use the PosterBoard page's own Apply for it.")
+            }
+            if !allowedDomains.contains(payload.domain) {
+                throw GoldenNuggetError(
+                    "iOS 27 Partial Restore refuses \(payload.label): "
+                    + "\(payload.domain) is not a domain the tweak compiler emits, "
+                    + "so this method cannot vouch for what restoring it would do. "
+                    + "Use the Normal Method for anything outside the known tweak domains.")
             }
         }
     }
