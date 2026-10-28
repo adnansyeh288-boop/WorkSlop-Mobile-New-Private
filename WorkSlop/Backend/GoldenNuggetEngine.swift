@@ -120,6 +120,20 @@ class GoldenNuggetEngine {
     /// That is why `minimuxer.log` never existed and a failed mobilebackup2
     /// backup produced no Rust-side evidence.  Safe to call repeatedly — every
     /// call after the first returns -2 without changing anything.
+    /// The ONE place that arms Rust logging (root-fix #10, C-17).
+    /// The Rust logger latches on the first `idevice_init_logger`
+    /// call for the process: whoever calls `core.setLogging(true)`
+    /// first without this wins the race and the file log is lost
+    /// for the process lifetime. So no call site may call
+    /// `core.setLogging(true)` directly — it goes through here,
+    /// which arms the file logger first and only then enables
+    /// logging. `enableRustFileLogging` stays as the arming half
+    /// for the existing bootstrap call path.
+    func armRustLoggingAndEnable() {
+        _ = enableRustFileLogging()
+        Minimuxer.shared().core.setLogging(true)
+    }
+
     @discardableResult
     func enableRustFileLogging() -> Int32 {
         // One line per call was wrong twice over: `.onAppear` fires on every
@@ -1878,8 +1892,8 @@ class GoldenNuggetEngine {
     /// `GoldenNuggetError` for the operator-facing failures.
     private func prepareRun() async throws -> String {
         let minimuxer = Minimuxer.shared()
-        guard await testReady(minimuxer) else {
-            throw GoldenNuggetError("minimuxer is not ready. Ensure WiFi and a working tunnel (LocalDevVPN or WireGuard + em_proxy), then select a pairing file.")
+        if let readyError = await testReady(minimuxer) {
+            throw GoldenNuggetError("minimuxer is not ready: \(readyError.description). Ensure WiFi and a working tunnel (LocalDevVPN or WireGuard + em_proxy), then select a pairing file.")
         }
         guard let udid = try await minimuxer.core.fetchUDID() else {
             throw GoldenNuggetError("Could not fetch device UDID")
@@ -1946,10 +1960,28 @@ class GoldenNuggetEngine {
     ///
     /// The callback fires per file; logging every call appended thousands of
     /// lines and pushed the interesting ones out of the UI list.
+    /// Last time a progress line was logged, for the stall
+    /// diagnostic below. Progress lines are the run's heartbeat:
+    /// a long silence followed by a new line is the only
+    /// "last activity" signal the log has.
+    private var lastProgressLogAt: Date?
+
     private func logProgress(_ prefix: String, _ overall: Double) {
         let pct = overall < 0 ? 0 : min(overall, 100)
         reportProgress(pct)
-        log(String(format: "\(prefix): %.0f%%", pct))
+        // Root-fix #10 (C-24): when progress resumes after a long
+        // silence, say how long the run was quiet — a stalled run
+        // and a slow run look identical at a bare percent.
+        var gapNote = ""
+        let now = Date()
+        if let previous = lastProgressLogAt {
+            let gap = now.timeIntervalSince(previous)
+            if gap >= 30 {
+                gapNote = " (no progress for \(Int(gap))s)"
+            }
+        }
+        lastProgressLogAt = now
+        log(String(format: "\(prefix): %.0f%%\(gapNote)", pct))
     }
 
     /// Stage 4: one mobilebackup2 restore, with the iOS-27 transient-channel
@@ -1997,14 +2029,33 @@ class GoldenNuggetEngine {
 
     // MARK: - Readiness
 
-    private func testReady(_ minimuxer: Minimuxer) async -> Bool {
-        if case .success(true) = await minimuxer.core.isReady() {
-            return true
+    /// Readiness gate (root-fix #10, C-15/C-16). Returns nil when
+    /// ready, else the discriminating `MinimuxerError` to surface —
+    /// never a bare Bool that forces a generic message. The wait is
+    /// the same 20 s deadline with the same backoff shape (0.2 s →
+    /// 2 s cap) that bootstrap waits on, instead of two attempts
+    /// ~1 s apart: an Apply tapped while the tunnel is still coming
+    /// up no longer fails spuriously. A deadline reached with no
+    /// error at all (isReady kept answering false) reports
+    /// `.notStarted`, so the gate still refuses instead of
+    /// proceeding on an unknown state.
+    private func testReady(_ minimuxer: Minimuxer) async -> MinimuxerError? {
+        var delay: UInt64 = 200_000_000
+        let deadline = Date().addingTimeInterval(20)
+        var lastError: MinimuxerError?
+        while true {
+            switch await minimuxer.core.isReady() {
+            case .success(true):
+                return nil
+            case .success(false):
+                break
+            case .failure(let err):
+                lastError = err
+            }
+            if Date() >= deadline { break }
+            try? await Task.sleep(nanoseconds: delay)
+            delay = min(delay * 2, 2_000_000_000)
         }
-        try? await Task.sleep(nanoseconds: 500_000_000)
-        if case .success(true) = await minimuxer.core.isReady() {
-            return true
-        }
-        return false
+        return lastError ?? .notStarted("isReady() kept returning false with no error for 20 s")
     }
 }

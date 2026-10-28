@@ -125,13 +125,22 @@ enum FreeSpaceGuard {
         if purgeCount > 0 {
             parts.append(String(format: NSLocalizedString("The device asked for space to be freed %lld time(s) (purge requests).", comment: ""), purgeCount))
         }
-        // Both sources ultimately derive from a syslog capture — possibly
-        // an earlier run's — so both are labelled as log values, never
-        // presented as measured for the failed run itself.
+        // Root-fix #10 (C-21): show BOTH numbers the device
+        // logged — the inclusive gate size (counts repeated
+        // files/hardlinks, so it exceeds the real data) and the
+        // unique-bytes number — with their labels, and never
+        // present a fallback capture as this run's number: the
+        // fallback path is labelled "from an earlier run".
         if let uploadSize = defaults.object(forKey: key("lastFailureUploadSize")) as? NSNumber {
             parts.append(String(format: NSLocalizedString("The device's computed backup size (from its log) was %@.", comment: ""), formatBytes(uploadSize.int64Value)))
+            if let exclusive = defaults.object(forKey: key("uploadSizeExclusive")) as? NSNumber {
+                parts.append(String(format: NSLocalizedString("Unique bytes in that backup: %@.", comment: ""), formatBytes(exclusive.int64Value)))
+            }
         } else if let uploadSize = lastKnownUploadSize() {
-            parts.append(String(format: NSLocalizedString("The device's computed backup size (from its log) was %@.", comment: ""), formatBytes(uploadSize)))
+            parts.append(String(format: NSLocalizedString("The device's computed backup size (from an earlier run's log) was %@ (device gate size, counts repeated files).", comment: ""), formatBytes(uploadSize)))
+            if let exclusive = defaults.object(forKey: key("uploadSizeExclusive")) as? NSNumber {
+                parts.append(String(format: NSLocalizedString("Unique bytes in that earlier backup: %@.", comment: ""), formatBytes(exclusive.int64Value)))
+            }
         }
         if let freed = defaults.object(forKey: key("lastFreedByArm")) as? NSNumber, freed.int64Value > 0 {
             parts.append(String(format: NSLocalizedString("WorkSlop freed %@ of media copies it was holding; run Apply again.", comment: ""), formatBytes(freed.int64Value)))

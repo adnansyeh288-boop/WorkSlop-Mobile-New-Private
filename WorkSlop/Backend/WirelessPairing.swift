@@ -23,6 +23,11 @@ import Minimuxer
 /// on.  A service the daemon cannot recognise never becomes a "pair" row, which
 /// is exactly what the device showed.
 ///
+/// Root-fix #10 (C-04): the Airlift path below is the ONLY
+/// advertisement path. The old gateway `startWirelessPair` (hand-written
+/// `txtvers/id/model/name` TXT, missing `authTag`/`flags`/`ver`/`minVer`)
+/// has zero callers in app code and must never gain one — a bypass
+/// would silently restore the "no pair row" defect.
 /// `AirliftFFI`'s `al_pairing_run_host` is AirCard-iOS's proven fix for the same
 /// problem: Rust binds the listener and hands back the **full** TXT records
 /// (`PairableHostInfo::mdns_txt_records`), and the app publishes *that* with
@@ -276,6 +281,17 @@ final class WirelessPairing: NSObject, ObservableObject, NetServiceDelegate {
     }
 
     func netService(_ sender: NetService, didNotPublish errorDict: [String: NSNumber]) {
-        GoldenNuggetEngine.shared.log("wireless pair: Bonjour refused \(sender.name) — \(errorDict)")
+        // Root-fix #10 (C-03): a refused publication is a failure,
+        // not an informational line. Previously pairing sat in
+        // "advertising" forever, indistinguishable from "the device
+        // has not tapped the row yet". Fail the phase with the
+        // error dictionary in the message, stop advertising, and
+        // end the background task — the same teardown `finish`
+        // and `cancel` perform.
+        let message = "Bonjour refused \(sender.name) — \(errorDict). Pairing cannot be discovered; check the network and try again."
+        GoldenNuggetEngine.shared.log("wireless pair: \(message)")
+        stopAdvertising()
+        endBackgroundTask()
+        phase = .failed(message)
     }
 }

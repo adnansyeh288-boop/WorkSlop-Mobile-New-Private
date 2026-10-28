@@ -258,9 +258,20 @@ struct ApplyView: View {
                     case .cancelled:
                         Label("Cancelled", systemImage: "stop.circle")
                             .foregroundStyle(Color.orange)
-                        Text("The engine stopped at a checkpoint after your cancel request. If a restore was already in flight it may have finished or stopped part-way — re-run Apply to complete the changes, and restart your iPhone afterwards either way.")
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
+                        // Root-fix #10 (C-19): cancel stops the WAIT,
+                        // not the device call. Do not invite an
+                        // immediate re-run — the in-flight gate
+                        // would refuse it while the abandoned call
+                        // is still draining. Surface that state.
+                        if InFlightCall.shared.isBusy {
+                            Text("Cancelled. The device operation (\(InFlightCall.shared.abandonedDescription)) is still running in the background — Apply will be available when it returns, or restart the app.")
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                        } else {
+                            Text("Cancelled at a checkpoint. No device operation is still running — you can run Apply again.")
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                        }
                     case .backupExported(let name, let size):
                         Label("Backup file saved", systemImage: "checkmark.circle")
                             .foregroundStyle(Color.green)
@@ -340,7 +351,7 @@ struct ApplyView: View {
                 }
             } footer: {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("Cancel asks the engine to stop at its next checkpoint. If cancelled while a restore is in flight, re-run Apply to complete the changes.")
+                    Text("Cancel asks the engine to stop at its next checkpoint. If a restore is in flight, that device call keeps running in the background until it returns — Apply stays unavailable until then, or restart the app.")
                     Text("IMPORTANT: if Cancel does not respond or the app hangs, you MUST fully close WorkSlop (swipe it away from the app switcher). If the problem persists, restart your iPhone manually (Settings → General → Shut Down). This is required to keep your device safe.")
                 }
                 .font(.footnote)

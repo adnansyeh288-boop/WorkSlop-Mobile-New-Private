@@ -85,13 +85,16 @@ enum BackendBootstrap {
                 return
             }
             do {
-                // FIRST, before setLogging()/start(): the Rust logger
-                // latches on the first idevice_init_logger call in the
-                // process, and setLogging(true) installs
-                // console=Error/file=OFF.
-                GoldenNuggetEngine.shared.enableRustFileLogging()
+                // Root-fix #10 (C-17): Rust logging goes through
+                // the engine's single entry point, which arms the
+                // file logger BEFORE setLogging(true) — the Rust side
+                // latches on the first idevice_init_logger call in
+                // the process, and a bare setLogging(true) installs
+                // console=Error/file=OFF, losing minimuxer.log for
+                // the process lifetime. No other call site may call
+                // core.setLogging(true) directly.
+                GoldenNuggetEngine.shared.armRustLoggingAndEnable()
                 let minimuxer = Minimuxer.shared()
-                minimuxer.core.setLogging(true)
                 minimuxer.core.setDeviceProbeTimeout(3000)
                 // Bind the localVPN connection mode; the setters record
                 // what the connection manager resolved (see

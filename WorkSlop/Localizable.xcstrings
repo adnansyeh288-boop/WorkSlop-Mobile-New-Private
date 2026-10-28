@@ -30000,6 +30000,126 @@
           }
         }
       }
+    },
+    "The device's computed backup size (from an earlier run's log) was %@ (device gate size, counts repeated files).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The device's computed backup size (from an earlier run's log) was %@ (device gate size, counts repeated files)."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ukuran backup yang dihitung perangkat (dari log proses sebelumnya) adalah %@ (ukuran gerbang perangkat, menghitung file berulang)."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kích thước bản sao lưu do thiết bị tính (từ nhật ký của lần chạy trước) là %@ (kích thước cổng của thiết bị, tính cả các tệp lặp lại)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设备计算的备份大小（来自上一次运行的日志）为 %@（设备门限大小，包含重复文件）。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вычисленный устройством размер резервной копии (из журнала прошлого запуска): %@ (пороговый размер устройства, учитывает повторяющиеся файлы)."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "デバイスが計算したバックアップサイズ（前回の実行のログから）は %@（デバイスのゲートサイズ、重複ファイルを含む）です。"
+          }
+        }
+      }
+    },
+    "Unique bytes in that backup: %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unique bytes in that backup: %@."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Byte unik dalam backup itu: %@."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Số byte duy nhất trong bản sao lưu đó: %@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "该备份中的唯一字节数：%@。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Уникальных байтов в этой резервной копии: %@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "そのバックアップの一意のバイト数：%@。"
+          }
+        }
+      }
+    },
+    "Unique bytes in that earlier backup: %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unique bytes in that earlier backup: %@."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Byte unik dalam backup sebelumnya itu: %@."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Số byte duy nhất trong bản sao lưu trước đó: %@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上一次备份中的唯一字节数：%@。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Уникальных байтов в той предыдущей резервной копии: %@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "その前回のバックアップの一意のバイト数：%@。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
