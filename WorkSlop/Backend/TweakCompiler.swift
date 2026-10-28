@@ -171,6 +171,27 @@ enum TweakCompiler {
     /// shared model — forbidden in Job 1. So only the forced-keys overlay
     /// is adopted here, applied after the loop that already compiles this
     /// tree's daemon specs; the baseline/group rebuild is NOT reproduced.
+    ///
+    /// ROOT-FIX #5 — DAEMON POLARITY UNRESOLVED, DO NOT FLIP FROM COMMENTS.
+    /// Three in-tree conventions contradict each other for the launchd
+    /// `disabled.plist` boolean: the daemon spec writer maps on-groups
+    /// to `false`, the preset reader treats `true` as disabled (and so
+    /// drops a group exported as `false` on re-import), and the reset
+    /// stock file documents `true` as disabled for its own six keys
+    /// (which contain no OTA labels at all). None of those comments is
+    /// device evidence, and no value was changed by this fix. The ONLY
+    /// arbiter is the device read-back protocol (root-audit D §D.12,
+    /// pending device step): (1) stage ONLY dm-ota and run Normal on
+    /// iOS 27 to completion; (2) pull a fresh backup and read
+    /// `disabled.plist` from it, recording per OTA label exactly one
+    /// of `false` / `true` / absent — the FILE VALUE is the
+    /// discriminator; (3) check live effect separately; (4) run
+    /// Remove (protective) and re-read: the file must hold the six
+    /// stock keys and NO OTA keys; (5) only then align apply /
+    /// preset / reset to the one verdict. The pre-run baseline log
+    /// in `BackupInjector.pruneAndInject` prints what the pulled
+    /// backup actually carries, so step (2) has a log line to
+    /// compare against.
     /// Likewise NOT adopted (they need model/catalog fields this tree does
     /// not have): `reversibleBoolean` / `offValue` / `integerBoolean` /
     /// `factory` branches, SiriAI archives, `validationIssue()`, the

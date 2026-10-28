@@ -234,6 +234,13 @@ enum BackupInjector {
             AppLog.write("Partial Restore: synthesising the backup, nothing to prune.")
         }
 
+        // Root-fix #5 (read-only preparation, no polarity change):
+        // log what the pulled backup's disabled.plist actually
+        // carries BEFORE this run overwrites it. This is the
+        // baseline the D §D.12 read-back protocol compares against;
+        // it reads the pulled file and writes nothing.
+        logDaemonBaseline(deviceDir: deviceDir)
+
         let preservedDirectories: Set<String>
         let preservedFileMetadata: [String: Data]
         if let posterBoardSnapshot {
@@ -254,5 +261,32 @@ enum BackupInjector {
             AppLog.write("note: the \(domain) row shape is measured from the device's own "
                 + "backup but has not been confirmed by a run yet")
         }
+    }
+
+    /// Root-fix #5: read-only baseline for the daemon polarity
+    /// read-back protocol. Reads the pulled backup's
+    /// `disabled.plist` (if any) and logs, per label, exactly one
+    /// of the value / absent — the same vocabulary the protocol's
+    /// step (2) requires. Writes nothing, changes no payload, and
+    /// decides nothing about polarity: it only makes the
+    /// before-state visible in the run log.
+    private static func logDaemonBaseline(deviceDir: URL) {
+        guard let dest = TweakDomainMap.split(path: TweakFileLocation.disabledDaemons.rawValue) else { return }
+        let store = ManifestStore(deviceDir: deviceDir)
+        let url = store.payloadURL(forFileID: ManifestStore.fileID(domain: dest.domain,
+                                                                   relativePath: dest.relativePath))
+        guard let data = try? Data(contentsOf: url),
+              let dict = (try? PropertyListSerialization.propertyList(from: data, format: nil)) as? [String: Any] else {
+            AppLog.write("daemon baseline: no disabled.plist in the pulled backup (or it is not a plist) — no baseline to compare")
+            return
+        }
+        func show(_ label: String) -> String {
+            guard let value = dict[label] else { return "\(label)=absent" }
+            return "\(label)=\(value)"
+        }
+        let otaLabels = DaemonGroups.all.first(where: { $0.name == "OTA" })?.labels ?? []
+        let ota = otaLabels.map(show).joined(separator: ", ")
+        let stock = TweakReset.stockDisabledDaemons.keys.sorted().map(show).joined(separator: ", ")
+        AppLog.write("daemon baseline (pulled backup, before this run): OTA: \(ota); stock: \(stock)")
     }
 }
