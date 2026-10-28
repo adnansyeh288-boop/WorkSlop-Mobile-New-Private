@@ -132,6 +132,11 @@ def check():
     return 0
 
 def prune():
+    # Surgical text deletion, NOT a json round-trip: re-serializing
+    # the catalog rewrites every non-ASCII value's escaping and
+    # turns a 41-key deletion into a whole-file diff. Each key
+    # block is 4-space indented and ends at the first `    },`
+    # (or `    }` for the file's last key) after its header line.
     data = load()
     strings = data["strings"]
     files = swift_files()
@@ -140,10 +145,30 @@ def prune():
         q = quoted_literal(key)
         hits = [str(f) for f in files if q in f.read_text(encoding="utf-8", errors="replace")]
         assert not hits, f"allowlisted key IS a literal in source: {key!r} in {hits}"
+    lines = XCSTRINGS.read_text().splitlines(keepends=True)
+    spans = []
     for key in PRUNE_ALLOWLIST:
-        del strings[key]
-    XCSTRINGS.write_text(json.dumps(data, indent=2) + "\n")
-    print(f"pruned {len(PRUNE_ALLOWLIST)} keys; {len(strings)} remain")
+        header = None
+        for ascii_flag in (False, True):
+            pat = "    " + json.dumps(key, ensure_ascii=ascii_flag) + ": {"
+            for i, ln in enumerate(lines):
+                if ln.rstrip("\n") == pat:
+                    header = i
+                    break
+            if header is not None:
+                break
+        assert header is not None, f"block not found: {key!r}"
+        j = header + 1
+        while lines[j].rstrip("\n") not in ("    },", "    }"):
+            j += 1
+        spans.append((header, j))
+    for i, j in sorted(spans, reverse=True):
+        del lines[i:j + 1]
+    XCSTRINGS.write_text("".join(lines))
+    after = load()
+    assert set(after["strings"]) == set(strings) - set(PRUNE_ALLOWLIST)
+    assert all(after["strings"][k] == strings[k] for k in after["strings"])
+    print(f"pruned {len(PRUNE_ALLOWLIST)} keys; {len(after['strings'])} remain")
     return 0
 
 if __name__ == "__main__":
