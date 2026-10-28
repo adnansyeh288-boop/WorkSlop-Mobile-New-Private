@@ -649,6 +649,12 @@ class GoldenNuggetEngine {
             payloads: payloads,
             log: { AppLog.write($0) })
 
+        // Root-fix #3 disclosure (Partial-27 path): this backup is
+        // synthesised from nothing — there is no current device file
+        // to merge with — so every payload is a whole-file
+        // replacement. Keys the device had in a replaced file that
+        // this run did not stage are NOT preserved on this path.
+        log("Partial Restore disclosure: synthesised backup, whole-file payloads only — no merge with current device files is possible on this path.")
         try await runRestore(backupRoot: backupRoot, udid: udid,
                              label: "apply (iOS 27 partial restore)",
                              removeItemsNotRestored: false) {
@@ -1233,7 +1239,11 @@ class GoldenNuggetEngine {
             udid: udid,
             tweakPayloads: payloads,
             prune: prune,
-            ios27: ios27
+            ios27: ios27,
+            // Root-fix #3: apply only. Plist payloads merge over the
+            // file the pulled protective backup already carries, so
+            // unstaged keys in that file survive; staged keys win.
+            mergePlistPayloads: true
         )
 
         try await runRestore(backupRoot: backupRoot, udid: udid, label: label,

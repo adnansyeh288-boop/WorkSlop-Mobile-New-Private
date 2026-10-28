@@ -211,9 +211,23 @@ enum TweakInjector {
     }
 
     /// Inject every payload.  Rows are upserted, so re-running is idempotent.
+    ///
+    /// - Parameter mergePlistPayloads: root-fix #3, OFF by default.
+    ///   When true (apply path only — see `deliver()`), a payload that
+    ///   parses as a plist dictionary is merged over the file the
+    ///   pulled backup already carries for that domain + path, instead
+    ///   of replacing it whole: keys the device already had and this
+    ///   run did not stage survive; staged keys win on conflict. A
+    ///   payload that is not a plist dictionary, an existing file
+    ///   that is not one, or an empty staged dictionary passes
+    ///   through unmerged — so null/empty writes, archives, and
+    ///   non-plist payloads keep their exact whole-file meaning.
+    ///   Remove and page-reset paths never set this: their payloads
+    ///   ARE whole-file replacements by design (a null must null).
     static func inject(into deviceDir: URL, payloads: [TweakPayload],
                        preservedDirectories: Set<String> = [],
-                       preservedFileMetadata: [String: Data] = [:]) throws -> Report {
+                       preservedFileMetadata: [String: Data] = [:],
+                       mergePlistPayloads: Bool = false) throws -> Report {
         let store = ManifestStore(deviceDir: deviceDir)
         let fm = FileManager.default
         let now = Int(Date().timeIntervalSince1970)
@@ -230,7 +244,26 @@ enum TweakInjector {
             // Read once. A payload on disk is a mapped file, so the write, the
             // size and the digest all have to share one read — three reads of a
             // video wallpaper is three passes over hundreds of megabytes.
-            let bytes = try payload.bytes()
+            var bytes = try payload.bytes()
+            if mergePlistPayloads,
+               let staged = (try? PropertyListSerialization.propertyList(from: bytes, format: nil)) as? [String: Any],
+               !staged.isEmpty {
+                let rowID = ManifestStore.fileID(domain: payload.domain, relativePath: payload.relativePath)
+                let existingURL = store.payloadURL(forFileID: rowID)
+                if let existingData = try? Data(contentsOf: existingURL),
+                   let existing = (try? PropertyListSerialization.propertyList(from: existingData, format: nil)) as? [String: Any] {
+                    var merged = existing
+                    var overwritten = 0
+                    for (key, value) in staged {
+                        if merged[key] != nil { overwritten += 1 }
+                        merged[key] = value
+                    }
+                    if let mergedBytes = try? PropertyListSerialization.data(fromPropertyList: merged, format: .xml, options: 0) {
+                        bytes = mergedBytes
+                        AppLog.write("merged plist \(payload.domain)/\(payload.relativePath): kept \(existing.count) existing key(s), staged \(staged.count) key(s) (\(overwritten) overwritten)")
+                    }
+                }
+            }
 
             var rows: [(path: String, flags: Int32)] = [("", 2)]
             var accumulated = ""

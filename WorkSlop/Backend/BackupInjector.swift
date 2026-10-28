@@ -155,7 +155,11 @@ enum BackupInjector {
         tweakPayloads: [TweakPayload],
         posterBoardSnapshot: URL? = nil,
         prune: Bool = true,
-        ios27: Bool = true
+        ios27: Bool = true,
+        // Root-fix #3: true only from `deliver()` (apply). Remove /
+        // page-reset payloads are whole-file replacements and must
+        // never be merged over the pulled file.
+        mergePlistPayloads: Bool = false
     ) async throws {
         let deviceDir = AppPaths.deviceDir(backupRoot: backupRoot, udid: udid)
         let store = ManifestStore(deviceDir: deviceDir)
@@ -212,6 +216,12 @@ enum BackupInjector {
             try? FileManager.default.removeItem(at: deviceDir.appendingPathComponent("Manifest.db"))
             AppLog.write("Partial Restore: \(rows.count) MBDB row(s), "
                          + "\(tweakPayloads.count) payload(s) flat")
+            // Root-fix #3 disclosure (MBDB path): there is no current
+            // device file to merge with here — the backup is built
+            // from nothing — so every payload above is a whole-file
+            // replacement. Keys the device had in a replaced file
+            // that this run did not stage are NOT preserved on this
+            // path; only the protective (iOS 27) apply path merges.
             return
         }
 
@@ -236,7 +246,8 @@ enum BackupInjector {
         let tweakStage = StageTimer("inject tweaks")
         AppLog.write("Injecting \(tweakPayloads.count) tweak file(s)…")
         let report = try TweakInjector.inject(into: deviceDir, payloads: tweakPayloads, preservedDirectories: preservedDirectories,
-                                              preservedFileMetadata: preservedFileMetadata)
+                                              preservedFileMetadata: preservedFileMetadata,
+                                              mergePlistPayloads: mergePlistPayloads)
         tweakStage.done(report.summary)
         AppLog.write("Tweaks injected: \(report.summary)")
         for domain in report.unverifiedDomains {
