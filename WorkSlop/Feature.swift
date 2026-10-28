@@ -1,4 +1,5 @@
 import Foundation
+import SwiftUI
 
 /// Delivery route a tweak rides, decided by the engine per iOS
 /// version: the partial (sparse) restore on iOS 26; on iOS 27 a
@@ -54,7 +55,8 @@ enum Availability: Equatable {
         case .supported: return nil
         case .unsupported(let reason):
             if reason == "Not for this iOS" { return "Not for this iOS" }
-            if let rest = reason.stripPrefix("Requires ") {
+            if reason.hasPrefix("Requires ") {
+                let rest = reason.dropFirst("Requires ".count)
                 return "Requires \(String(rest))"
             }
             return LocalizedStringKey(reason)
