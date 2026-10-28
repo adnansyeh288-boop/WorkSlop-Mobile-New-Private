@@ -75,6 +75,25 @@ class GoldenNuggetEngine {
 
     func requestCancel() { CancelFlag.shared.request() }
 
+    // MARK: - Find My confirmation (root-fix #2)
+
+    /// One-shot, per-run confirmation that Find My is OFF, set by the
+    /// UI only after the user explicitly confirms it in a dialog.
+    /// Find My is NEVER read from lockdown by this app (no code path
+    /// reads it — the status is only ever UI text), so this flag is
+    /// the confirmation step: `prepareRun` refuses any run that
+    /// arrives without it, and consumes it, so one confirmation
+    /// authorises exactly one run and cannot silently carry over.
+    private var findMyConfirmedForNextRun = false
+
+    /// Called by a UI confirmation dialog, and only from there, after
+    /// the user confirms Find My is OFF on the device.
+    func confirmFindMyOff() { findMyConfirmedForNextRun = true }
+
+    /// Drops an unused confirmation (e.g. the user cancelled the
+    /// import picker after confirming), so it cannot arm a later run.
+    func clearFindMyConfirmation() { findMyConfirmedForNextRun = false }
+
     func clearCancel() { CancelFlag.shared.clear() }
 
     // MARK: - Paths facade
@@ -1813,6 +1832,18 @@ class GoldenNuggetEngine {
         log("UDID: \(udid)")
         log("Tunnel: \(Tunnel.describe())")
         try await Diagnostics.preflightBackupEncryption()
+        // Root-fix #2: the locked-device gate was written but never
+        // wired — it now runs on every method, through this shared
+        // entry, before any pull or restore starts.
+        try await Diagnostics.preflightDeviceUnlocked()
+        // Root-fix #2: Find My is never read from lockdown, so a run
+        // must arrive with an explicit user confirmation. Consumed
+        // here: one confirmation authorises exactly this run.
+        guard findMyConfirmedForNextRun else {
+            throw GoldenNuggetError("Find My confirmation is missing: confirm in the app that Find My is OFF before running. The app cannot read Find My from the device — if it is ON, a restore later in this run will be refused with error 211 after the backup has already run. Turn it off in Settings → your name → Find My → Find My iPhone, then confirm and run again.")
+        }
+        findMyConfirmedForNextRun = false
+        log("preflight: Find My OFF confirmed by the user for this run (user confirmation — Find My is not read from the device)")
         // Everything after this byte offset is this run's Rust output.
         markRustLog()
 

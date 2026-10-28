@@ -146,6 +146,16 @@ struct PosterBoardActionsView: View {
     @State private var outcome: String?
     @State private var outcomeIsError = false
     @State private var confirmingReset = false
+    /// Root-fix #2: the staged PosterBoard apply waiting on the
+    /// Find My confirmation alert. Nil when no apply is pending.
+    @State private var pendingApply: PendingPosterBoardRun?
+    /// Root-fix #2: same shape for the reset path is unnecessary —
+    /// its own dialog arms the confirmation (see below).
+    private struct PendingPosterBoardRun {
+        let selection: PosterBoardSelection
+        let successNote: String
+        let notes: [String]
+    }
     @State private var resetModes: Set<PosterBoardResetMode> = Set(PosterBoardResetMode.allCases)
     @State private var runTask: Task<Void, Never>?
 
@@ -251,10 +261,30 @@ struct PosterBoardActionsView: View {
             }
         }
         .alert("Remove PosterBoard wallpapers?", isPresented: $confirmingReset) {
-            Button("Remove", role: .destructive) { runReset() }
+            Button("Remove", role: .destructive) {
+                // Root-fix #2: this dialog is the explicit Find My
+                // confirmation for the reset run.
+                GoldenNuggetEngine.shared.confirmFindMyOff()
+                runReset()
+            }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("This clears ALL descriptors in these areas, including stock wallpapers — not just wallpapers this app delivered:\n\(resetDetail)\n\nPosterBoard rebuilds its index from what remains after a reboot. Per-wallpaper removal is not possible: delivered descriptors are randomised and no record maps them back to packs.")
+            Text("This clears ALL descriptors in these areas, including stock wallpapers — not just wallpapers this app delivered:\n\(resetDetail)\n\nPosterBoard rebuilds its index from what remains after a reboot. Per-wallpaper removal is not possible: delivered descriptors are randomised and no record maps them back to packs.\n\nFind My must be OFF — the app cannot read Find My from the device, and if it is ON the restore will be refused with error 211 after the work has already run.")
+        }
+        .alert("Is Find My OFF?", isPresented: Binding(
+            get: { pendingApply != nil },
+            set: { if !$0 { pendingApply = nil } })) {
+            Button("Find My is OFF — continue") {
+                GoldenNuggetEngine.shared.confirmFindMyOff()
+                if let pending = pendingApply {
+                    pendingApply = nil
+                    startRun(pending.selection, successNote: pending.successNote,
+                             notes: pending.notes)
+                }
+            }
+            Button("Cancel", role: .cancel) { pendingApply = nil }
+        } message: {
+            Text("Find My must be OFF before this run. The app cannot read Find My from the device — if it is ON, a restore later in this run will be refused with error 211 after the backup has already run. Turn it off in Settings → your name → Find My → Find My iPhone, then confirm.")
         }
     }
 
@@ -279,8 +309,10 @@ struct PosterBoardActionsView: View {
         let successNote = hasReset
             ? NSLocalizedString("PosterBoard areas cleared — reboot the device, then PosterBoard rebuilds from what remains.", comment: "")
             : NSLocalizedString("PosterBoard applied — reboot the device so the store picks the new wallpapers up.", comment: "")
-        startRun(build.selection, successNote: successNote,
-                 notes: notes)
+        // Root-fix #2: no run starts without an explicit Find My
+        // confirmation — the app cannot read Find My from the device.
+        pendingApply = PendingPosterBoardRun(selection: build.selection,
+                                              successNote: successNote, notes: notes)
     }
 
     private func runReset() {

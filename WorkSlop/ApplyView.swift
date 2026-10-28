@@ -31,6 +31,10 @@ struct ApplyView: View {
     @State private var lastLoggedPercent = -1
     @State private var result: ApplyResult?
     @State private var showRestartSheet = false
+    /// Root-fix #2: shown by the Apply button before any run starts.
+    /// The run only starts from the confirm button, which arms the
+    /// engine's one-shot Find My confirmation for that run.
+    @State private var showFindMyAlert = false
     @State private var applyTask: Task<Void, Never>?
 
     /// The v4 Apply method, persisted across launches. Defaults to
@@ -366,6 +370,15 @@ struct ApplyView: View {
             DocumentImportPicker(
                 onImported: { importPickerPicked($0) },
                 onCancelled: { importPickerCancelled() })
+        }
+        .alert("Is Find My OFF?", isPresented: $showFindMyAlert) {
+            Button("Find My is OFF — continue") {
+                GoldenNuggetEngine.shared.confirmFindMyOff()
+                beginRun()
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("Find My must be OFF before this run. The app cannot read Find My from the device — if it is ON, a restore later in this run will be refused with error 211 after the backup has already run. Turn it off in Settings → your name → Find My → Find My iPhone, then confirm.")
         }
         .onAppear {
             refreshFreeSpace()
@@ -726,7 +739,9 @@ struct ApplyView: View {
     /// itself, shown before the method can be chosen.
     private func startApply() {
         guard canStart, !running else { return }
-        beginRun()
+        // Root-fix #2: no run starts without an explicit Find My
+        // confirmation — the app cannot read Find My from the device.
+        showFindMyAlert = true
     }
 
     /// Dispatch to the selected method's run. Get Backup File and
@@ -831,6 +846,7 @@ struct ApplyView: View {
     }
 
     private func importPickerCancelled() {
+        GoldenNuggetEngine.shared.clearFindMyConfirmation()
         showImportPicker = false
         logLines.append("[WorkSlop] Restore All Data — no file picked, nothing was restored.")
     }

@@ -437,6 +437,11 @@ struct RemoveTweaksView: View {
             titleVisibility: .visible
         ) {
             Button("Remove", role: .destructive) {
+                // Root-fix #2: this dialog is the explicit Find My
+                // confirmation for Remove runs — the app cannot read
+                // Find My from the device, and the engine refuses a
+                // run that arrives without this confirmation.
+                GoldenNuggetEngine.shared.confirmFindMyOff()
                 if let target = confirmTarget { runRemove(target) }
                 confirmTarget = nil
             }
@@ -445,9 +450,9 @@ struct RemoveTweaksView: View {
             if confirmTarget?.isIconRemove == true {
                 Text("PARTIAL, NOT device-proven: this run strips this app's WebClip folders from the pulled protective package and clears the staged set so the next Apply cannot re-send them. Whether the device deletes the folders already on the Home Screen is unproven — reboot manually afterwards and verify. Back up the device fully first; Find My must be OFF and the VPN tunnel must be up.")
             } else if confirmTarget?.method == .ios27PartialRestore {
-                Text("iOS 27 Partial Restore: the stock files are restored WITHOUT a protective backup first. Back up the device fully first. This method is NOT device-proven. This cannot be undone except by applying the tweaks again.")
+                Text("iOS 27 Partial Restore: the stock files are restored WITHOUT a protective backup first. Back up the device fully first. Find My must be OFF — the app cannot read Find My from the device, and if it is ON the restore will be refused with error 211 after the work has already run. This method is NOT device-proven. This cannot be undone except by applying the tweaks again.")
             } else {
-                Text("The file(s) are reset to stock through the same pipeline as Apply. This cannot be undone except by applying the tweaks again.")
+                Text("The file(s) are reset to stock through the same pipeline as Apply. Find My must be OFF — the app cannot read Find My from the device, and if it is ON the restore will be refused with error 211 after the work has already run. This cannot be undone except by applying the tweaks again.")
             }
         }
     }

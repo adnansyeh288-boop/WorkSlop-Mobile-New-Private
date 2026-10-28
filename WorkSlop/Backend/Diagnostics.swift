@@ -160,8 +160,21 @@ enum Diagnostics {
             AppLog.write("preflight: encrypted local backup = OFF (plaintext Manifest.db, "
                          + "premise holds)")
         case .none:
-            AppLog.write("preflight: WillEncrypt could not be read (domain/key unavailable) "
-                         + "— continuing, but note that an encrypted backup breaks prune/inject")
+            // Root-fix #2: FAIL-CLOSED. An unreadable key used to behave
+            // like "off" (log and continue), and the run then failed
+            // late and opaquely at prune/inject. Unknown is now a
+            // refusal, with the remedy in the message, not a guess.
+            throw GoldenNuggetError("""
+                Could not read the backup-encryption state from the device \
+                (lockdown com.apple.mobile.backup / WillEncrypt did not answer).
+                The run is refused rather than guessed: an encrypted backup \
+                breaks prune/inject later in the run. Check the VPN tunnel, \
+                make sure the device is unlocked and awake, then run again. \
+                If the state is readable and encryption is on, turn \
+                "Encrypt local backup" off on a computer with this iPhone \
+                plugged in (Finder / iTunes / Apple Devices → Backups) and \
+                enter the backup password when asked.
+                """)
         }
     }
 
@@ -169,22 +182,28 @@ enum Diagnostics {
     /// `DeviceLocked` value.
     ///
     /// - Returns: `true`/`false`, or `nil` when the device could not be asked
-    ///   (a firmware that does not publish the key, a read error). An
-    ///   unreadable value must never block a run on its own.
+    ///   (a firmware that does not publish the key, a read error).
+    ///   Root-fix #2: an unreadable value now FAILS CLOSED in
+    ///   `preflightDeviceUnlocked` — the old "never block on its own"
+    ///   rule is gone, because it let locked devices burn a full run
+    ///   before the late MBErrorDomain/208 refusal.
     static func deviceLocked() async -> Bool? {
         guard let gateway = Minimuxer.shared().ideviceGateway else { return nil }
         return try? await gateway.getLockdownBool(key: "DeviceLocked", domain: "")
     }
 
-    /// Fail fast when the device says it is locked.
+    /// Fail fast when the device says it is locked, and fail closed
+    /// when the state cannot be read at all (root-fix #2).
     ///
     /// mobilebackup2 refuses to work against a locked device and says so only
     /// at the END of a long exchange (MBErrorDomain/208, "Device locked") —
     /// the 2026-10-23 tester log has two Remove runs die that way, after the
     /// full setup cost, looking for all the world like an app bug. When
     /// lockdown publishes the state up front, spend one query instead of the
-    /// whole run. When it does not, continue exactly as before: this is a
-    /// courtesy check, not a gate with a false refuse of its own.
+    /// whole run. When it does not publish it, the run is refused rather
+    /// than guessed: a locked device would fail late anyway, and an
+    /// unlocked device that simply did not answer needs the tunnel /
+    /// wakefulness checked before an expensive run starts.
     static func preflightDeviceUnlocked() async throws {
         switch await deviceLocked() {
         case .some(true):
@@ -197,9 +216,14 @@ enum Diagnostics {
         case .some(false):
             AppLog.write("preflight: device reports unlocked (DeviceLocked = false)")
         case .none:
-            AppLog.write("preflight: DeviceLocked could not be read (lockdown did "
-                         + "not publish it) — continuing; a locked device will "
-                         + "still refuse mid-run with MBErrorDomain/208")
+            throw GoldenNuggetError("""
+                Could not read the device-locked state from the device \
+                (lockdown DeviceLocked did not answer). The run is refused \
+                rather than guessed: a locked device refuses at the end of \
+                the run with MBErrorDomain/208 ("Device locked"). Unlock \
+                the device, keep it awake, check the VPN tunnel, then \
+                run again.
+                """)
         }
     }
 }
