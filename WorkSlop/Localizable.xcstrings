@@ -31120,6 +31120,526 @@
           }
         }
       }
+    },
+    "This device has \"Encrypt local backup\" turned on (lockdown com.apple.mobile.backup / WillEncrypt = true).\nThis method's premise is a plaintext Manifest.db: prune and inject rewrite it through bare sqlite3, and the vendored Rust library has no encrypt/keybag handling at all (pymobiledevice3's path decrypts first, prunes, then re-encrypts).\nTurn \"Encrypt local backup\" off on a computer with this iPhone plugged in: in Finder (Mac) open this device → General → Backups, or in iTunes / Apple Devices (Windows) open this device → Summary / General → Backups, uncheck \"Encrypt local backup\" and enter the backup password when asked, then run again. Backups already made while encryption was on stay encrypted and still need the old password — turning it off only makes FUTURE backups unencrypted (keychain data is still skipped and Health data, which is encrypted-only, is still excluded). If you forgot the backup password, reset it on the iPhone in Settings → General → Transfer or Reset → Reset All Settings (this does not delete photos or apps, but it resets Wi-Fi passwords, the Home Screen layout, and Apple Pay cards).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This device has \"Encrypt local backup\" turned on (lockdown com.apple.mobile.backup / WillEncrypt = true).\nThis method's premise is a plaintext Manifest.db: prune and inject rewrite it through bare sqlite3, and the vendored Rust library has no encrypt/keybag handling at all (pymobiledevice3's path decrypts first, prunes, then re-encrypts).\nTurn \"Encrypt local backup\" off on a computer with this iPhone plugged in: in Finder (Mac) open this device → General → Backups, or in iTunes / Apple Devices (Windows) open this device → Summary / General → Backups, uncheck \"Encrypt local backup\" and enter the backup password when asked, then run again. Backups already made while encryption was on stay encrypted and still need the old password — turning it off only makes FUTURE backups unencrypted (keychain data is still skipped and Health data, which is encrypted-only, is still excluded). If you forgot the backup password, reset it on the iPhone in Settings → General → Transfer or Reset → Reset All Settings (this does not delete photos or apps, but it resets Wi-Fi passwords, the Home Screen layout, and Apple Pay cards)."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perangkat ini mengaktifkan \"Encrypt local backup\" (lockdown com.apple.mobile.backup / WillEncrypt = true).\nPremis metode ini adalah Manifest.db teks biasa: prune dan inject menulis ulangnya lewat sqlite3 biasa, dan library Rust yang dibundel sama sekali tidak menangani encrypt/keybag (jalur pymobiledevice3 mendekripsi dulu, lalu prune, lalu mengenkripsi ulang).\nMatikan \"Encrypt local backup\" di komputer dengan iPhone ini terhubung: di Finder (Mac) buka perangkat ini → General → Backups, atau di iTunes / Apple Devices (Windows) buka perangkat ini → Summary / General → Backups, hapus centang \"Encrypt local backup\" dan masukkan password backup saat diminta, lalu jalankan lagi. Backup yang sudah dibuat saat enkripsi aktif tetap terenkripsi dan masih butuh password lama — mematikannya hanya membuat backup MENDATANG tidak terenkripsi (data keychain tetap dilewati dan data Health, yang hanya terenkripsi, tetap dikecualikan). Jika kamu lupa password backup, reset di iPhone di Settings → General → Transfer or Reset → Reset All Settings (ini tidak menghapus foto atau app, tapi mereset password Wi-Fi, tata letak Home Screen, dan kartu Apple Pay)."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thiết bị này đã bật \"Encrypt local backup\" (lockdown com.apple.mobile.backup / WillEncrypt = true).\nTiền đề của phương pháp này là Manifest.db dạng plaintext: prune và inject viết lại nó qua sqlite3 thuần, và thư viện Rust đi kèm hoàn toàn không xử lý encrypt/keybag (đường đi của pymobiledevice3 giải mã trước, prune, rồi mã hoá lại).\nTắt \"Encrypt local backup\" trên máy tính khi iPhone này đang cắm: trong Finder (Mac) mở thiết bị này → General → Backups, hoặc trong iTunes / Apple Devices (Windows) mở thiết bị này → Summary / General → Backups, bỏ chọn \"Encrypt local backup\" và nhập mật khẩu sao lưu khi được hỏi, rồi chạy lại. Các bản sao lưu đã tạo khi mã hoá đang bật vẫn giữ mã hoá và vẫn cần mật khẩu cũ — tắt nó chỉ khiến các bản sao lưu TƯƠNG LAI không mã hoá (dữ liệu keychain vẫn bị bỏ qua và dữ liệu Health, vốn chỉ mã hoá, vẫn bị loại trừ). Nếu bạn quên mật khẩu sao lưu, đặt lại trên iPhone trong Settings → General → Transfer or Reset → Reset All Settings (việc này không xoá ảnh hay app, nhưng đặt lại mật khẩu Wi-Fi, bố cục Home Screen và thẻ Apple Pay)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此设备已开启“Encrypt local backup”（lockdown com.apple.mobile.backup / WillEncrypt = true）。\n此方法的前提是明文 Manifest.db：prune 和 inject 通过纯 sqlite3 重写它，而捆绑的 Rust 库完全不处理 encrypt/keybag（pymobiledevice3 的路径是先解密、再 prune、再重新加密）。\n请在连接此 iPhone 的电脑上关闭“Encrypt local backup”：在 Finder（Mac）中打开此设备 → General → Backups，或在 iTunes / Apple Devices（Windows）中打开此设备 → Summary / General → Backups，取消勾选“Encrypt local backup”并在提示时输入备份密码，然后重新运行。加密开启期间已创建的备份仍保持加密并仍需要旧密码——关闭它只会使未来的备份不加密（keychain 数据仍会被跳过，而仅加密的 Health 数据仍会被排除）。如果你忘记了备份密码，请在 iPhone 上的 Settings → General → Transfer or Reset → Reset All Settings 中重置（这不会删除照片或 App，但会重置 Wi-Fi 密码、主屏幕布局和 Apple Pay 卡片）。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На этом устройстве включено «Encrypt local backup» (lockdown com.apple.mobile.backup / WillEncrypt = true).\nПредпосылка этого метода — открытый Manifest.db: prune и inject переписывают его через обычный sqlite3, а включённая библиотека Rust вообще не обрабатывает encrypt/keybag (путь pymobiledevice3 сначала расшифровывает, затем выполняет prune, затем снова шифрует).\nОтключите «Encrypt local backup» на компьютере, к которому подключён этот iPhone: в Finder (Mac) откройте это устройство → General → Backups, или в iTunes / Apple Devices (Windows) откройте это устройство → Summary / General → Backups, снимите флажок «Encrypt local backup» и введите пароль резервной копии, когда попросят, затем запустите снова. Резервные копии, созданные при включённом шифровании, остаются зашифрованными и по-прежнему требуют старый пароль — отключение делает незашифрованными только БУДУЩИЕ резервные копии (данные keychain по-прежнему пропускаются, а данные Health, которые бывают только зашифрованными, по-прежнему исключаются). Если вы забыли пароль резервной копии, сбросьте его на iPhone в Settings → General → Transfer or Reset → Reset All Settings (это не удаляет фото или приложения, но сбрасывает пароли Wi-Fi, раскладку Home Screen и карты Apple Pay)."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このデバイスでは「Encrypt local backup」がオンになっています（lockdown com.apple.mobile.backup / WillEncrypt = true）。\nこの方法の前提はプレーンテキストの Manifest.db です。prune と inject は素の sqlite3 で書き換えますが、バンドルされた Rust ライブラリは encrypt/keybag を一切処理しません（pymobiledevice3 の経路はまず復号し、prune し、再暗号化します）。\nこの iPhone を接続したコンピュータで「Encrypt local backup」をオフにしてください。Finder（Mac）でこのデバイスを開き → General → Backups、または iTunes / Apple Devices（Windows）でこのデバイスを開き → Summary / General → Backups で、「Encrypt local backup」のチェックを外し、求められたらバックアップパスワードを入力して、もう一度実行してください。暗号化がオンの間に作成されたバックアップは暗号化されたままで、古いパスワードが引き続き必要です。オフにしても、今後のバックアップが暗号化されなくなるだけです（keychain データは引き続きスキップされ、暗号化専用の Health データは引き続き除外されます）。バックアップパスワードを忘れた場合は、iPhone の Settings → General → Transfer or Reset → Reset All Settings でリセットしてください（写真や App は削除されませんが、Wi-Fi パスワード、ホーム画面のレイアウト、Apple Pay カードがリセットされます）。"
+          }
+        }
+      }
+    },
+    "The last backup was stopped by the device over free space: %@ was free.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The last backup was stopped by the device over free space: %@ was free."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup terakhir dihentikan perangkat karena ruang kosong: %@ tersedia."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bản sao lưu gần nhất đã bị thiết bị dừng do dung lượng trống: còn trống %@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上一次备份因可用空间不足而被设备停止：可用空间为 %@。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Последняя резервная копия была остановлена устройством из-за нехватки места: свободно было %@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前回のバックアップは空き容量不足のためデバイスによって停止されました。空き容量は %@ でした。"
+          }
+        }
+      }
+    },
+    "The last backup was stopped by the device over free space.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The last backup was stopped by the device over free space."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup terakhir dihentikan perangkat karena ruang kosong."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bản sao lưu gần nhất đã bị thiết bị dừng do dung lượng trống."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上一次备份因可用空间不足而被设备停止。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Последняя резервная копия была остановлена устройством из-за нехватки места."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前回のバックアップは空き容量不足のためデバイスによって停止されました。"
+          }
+        }
+      }
+    },
+    "The device asked for space to be freed %lld time(s) (purge requests).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The device asked for space to be freed %lld time(s) (purge requests)."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perangkat meminta ruang dibebaskan %lld kali (permintaan purge)."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thiết bị đã yêu cầu giải phóng dung lượng %lld lần (yêu cầu purge)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设备曾 %lld 次要求释放空间（purge 请求）。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Устройство %lld раз запрашивало освобождение места (запросы purge)."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "デバイスは %lld 回、空き容量の解放を要求しました（purge リクエスト）。"
+          }
+        }
+      }
+    },
+    "The device's computed backup size (from its log) was %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The device's computed backup size (from its log) was %@."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ukuran backup yang dihitung perangkat (dari log-nya) adalah %@."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kích thước sao lưu do thiết bị tính (từ log của nó) là %@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设备计算的备份大小（来自其日志）为 %@。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вычисленный устройством размер резервной копии (из его журнала) составил %@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "デバイスが算出したバックアップサイズ（ログ由来）は %@ でした。"
+          }
+        }
+      }
+    },
+    "WorkSlop freed %@ of media copies it was holding; run Apply again.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WorkSlop freed %@ of media copies it was holding; run Apply again."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WorkSlop membebaskan %@ salinan media yang ditahannya; jalankan Apply lagi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WorkSlop đã giải phóng %@ bản sao media mà nó đang giữ; hãy chạy Apply lại."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WorkSlop 已释放其持有的 %@ 媒体副本；请再次运行 Apply。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WorkSlop освободил %@ медиа-копий, которые удерживал; запустите Apply ещё раз."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WorkSlop は保持していたメディアコピーを %@ 解放しました。Apply をもう一度実行してください。"
+          }
+        }
+      }
+    },
+    "Device error: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Device error: %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error perangkat: %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lỗi thiết bị: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设备错误：%@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ошибка устройства: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "デバイスエラー：%@"
+          }
+        }
+      }
+    },
+    "Could not clear media copies: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not clear media copies: %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak bisa menghapus salinan media: %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể xoá các bản sao media: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法清除媒体副本：%@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось очистить медиа-копии: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メディアコピーを消去できませんでした：%@"
+          }
+        }
+      }
+    },
+    "Raw %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raw %lld"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mentah %lld"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thô %lld"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "原始值 %lld"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сырое %lld"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "生値 %lld"
+          }
+        }
+      }
+    },
+    "Raw value: %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raw value: %lld"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nilai mentah: %lld"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giá trị thô: %lld"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "原始值：%lld"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сырое значение: %lld"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "生値：%lld"
+          }
+        }
+      }
+    },
+    "Import failed: could not copy %@: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import failed: could not copy %@: %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impor gagal: tidak bisa menyalin %@: %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhập thất bại: không thể sao chép %@: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导入失败：无法复制 %@：%@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Импорт не удался: не удалось скопировать %@: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "インポートに失敗しました：%@ をコピーできませんでした：%@"
+          }
+        }
+      }
+    },
+    "Import failed: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import failed: %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impor gagal: %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhập thất bại: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导入失败：%@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Импорт не удался: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "インポートに失敗しました：%@"
+          }
+        }
+      }
+    },
+    "Export failed: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export failed: %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekspor gagal: %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xuất thất bại: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出失败：%@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Экспорт не удался: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "エクスポートに失敗しました：%@"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

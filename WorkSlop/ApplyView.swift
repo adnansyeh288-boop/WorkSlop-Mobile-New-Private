@@ -595,7 +595,7 @@ struct ApplyView: View {
             _ = try FreeSpaceGuard.clearMediaStore()
             mediaClearError = nil
         } catch {
-            mediaClearError = "Could not clear media copies: \(error.localizedDescription)"
+            mediaClearError = String(format: NSLocalizedString("Could not clear media copies: %@", comment: ""), error.localizedDescription)
         }
         refreshFreeSpace()
     }

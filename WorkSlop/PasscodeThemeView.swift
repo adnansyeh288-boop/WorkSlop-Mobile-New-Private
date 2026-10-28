@@ -284,7 +284,7 @@ struct PasscodeThemeView: View {
                 do {
                     try FileManager.default.copyItem(at: url, to: stagedURL)
                 } catch {
-                    note = "Import failed: could not copy \(displayName) (\(error.localizedDescription))"
+                    note = String(format: NSLocalizedString("Import failed: could not copy %@: %@", comment: ""), displayName, error.localizedDescription)
                     return
                 }
                 Task {
@@ -300,7 +300,7 @@ struct PasscodeThemeView: View {
                         }
                     } catch {
                         await MainActor.run {
-                            note = "Import failed: \(error.localizedDescription)"
+                            note = String(format: NSLocalizedString("Import failed: %@", comment: ""), error.localizedDescription)
                         }
                     }
                 }
@@ -372,7 +372,7 @@ struct PasscodeThemeView: View {
                 }
             } catch {
                 await MainActor.run {
-                    note = "Flash failed: \(error.localizedDescription)"
+                    note = String(format: NSLocalizedString("Flash failed: %@", comment: ""), error.localizedDescription)
                     log.append("passcode: flash failed: \(error.localizedDescription)")
                     flashing = false
                 }
@@ -395,7 +395,7 @@ struct PasscodeThemeView: View {
             exporting = true
             log.append("passcode: exported .passthm (\(data.count) bytes, stored zip).")
         } catch {
-            note = "Export failed: \(error.localizedDescription)"
+            note = String(format: NSLocalizedString("Export failed: %@", comment: ""), error.localizedDescription)
         }
     }
 }

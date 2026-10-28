@@ -117,28 +117,27 @@ enum FreeSpaceGuard {
         let purgeCount = defaults.integer(forKey: key("lastFailurePurgeCount"))
         let finalError = defaults.string(forKey: key("lastFailureError")) ?? ""
         var parts: [String] = []
-        var headline = "The last backup was stopped by the device over free space"
         if let reportedFree {
-            headline += ": \(formatBytes(reportedFree.int64Value)) was free"
+            parts.append(String(format: NSLocalizedString("The last backup was stopped by the device over free space: %@ was free.", comment: ""), formatBytes(reportedFree.int64Value)))
+        } else {
+            parts.append(NSLocalizedString("The last backup was stopped by the device over free space.", comment: ""))
         }
-        headline += "."
-        parts.append(headline)
         if purgeCount > 0 {
-            parts.append("The device asked for space to be freed \(purgeCount) time(s) (purge requests).")
+            parts.append(String(format: NSLocalizedString("The device asked for space to be freed %lld time(s) (purge requests).", comment: ""), purgeCount))
         }
         // Both sources ultimately derive from a syslog capture — possibly
         // an earlier run's — so both are labelled as log values, never
         // presented as measured for the failed run itself.
         if let uploadSize = defaults.object(forKey: key("lastFailureUploadSize")) as? NSNumber {
-            parts.append("The device's computed backup size (from its log) was \(formatBytes(uploadSize.int64Value)).")
+            parts.append(String(format: NSLocalizedString("The device's computed backup size (from its log) was %@.", comment: ""), formatBytes(uploadSize.int64Value)))
         } else if let uploadSize = lastKnownUploadSize() {
-            parts.append("The device's computed backup size (from its log) was \(formatBytes(uploadSize)).")
+            parts.append(String(format: NSLocalizedString("The device's computed backup size (from its log) was %@.", comment: ""), formatBytes(uploadSize)))
         }
         if let freed = defaults.object(forKey: key("lastFreedByArm")) as? NSNumber, freed.int64Value > 0 {
-            parts.append("WorkSlop freed \(formatBytes(freed.int64Value)) of media copies it was holding; run Apply again.")
+            parts.append(String(format: NSLocalizedString("WorkSlop freed %@ of media copies it was holding; run Apply again.", comment: ""), formatBytes(freed.int64Value)))
         }
         if !finalError.isEmpty {
-            parts.append("Device error: \(finalError)")
+            parts.append(String(format: NSLocalizedString("Device error: %@", comment: ""), finalError))
         }
         return parts.joined(separator: " ")
     }

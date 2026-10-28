@@ -211,12 +211,12 @@ struct StatusBarView: View {
                         Text(name).tag(value)
                     }
                     if !named.contains(where: { $0.1 == field.wrappedValue.value }) {
-                        Text("Raw \(field.wrappedValue.value)").tag(field.wrappedValue.value)
+                        Text(String(format: NSLocalizedString("Raw %lld", comment: ""), field.wrappedValue.value)).tag(field.wrappedValue.value)
                     }
                 }
                 .pickerStyle(.segmented)
                 Stepper(value: field.value, in: 0...30) {
-                    Text("Raw value: \(field.wrappedValue.value)")
+                    Text(String(format: NSLocalizedString("Raw value: %lld", comment: ""), field.wrappedValue.value))
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }

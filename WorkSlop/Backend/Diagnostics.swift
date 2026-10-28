@@ -140,7 +140,7 @@ enum Diagnostics {
     static func preflightBackupEncryption() async throws {
         switch await backupEncryptionEnabled() {
         case .some(true):
-            throw GoldenNuggetError("""
+            throw GoldenNuggetError(NSLocalizedString("""
                 This device has "Encrypt local backup" turned on (lockdown \
                 com.apple.mobile.backup / WillEncrypt = true).
                 This method's premise is a plaintext Manifest.db: prune and inject rewrite it \
@@ -155,7 +155,7 @@ enum Diagnostics {
                 is encrypted-only, is still excluded). If you forgot the backup password, reset it on the \
                 iPhone in Settings → General → Transfer or Reset → Reset All Settings (this does not \
                 delete photos or apps, but it resets Wi-Fi passwords, the Home Screen layout, and Apple Pay cards).
-                """)
+                """, comment: ""))
         case .some(false):
             AppLog.write("preflight: encrypted local backup = OFF (plaintext Manifest.db, "
                          + "premise holds)")
