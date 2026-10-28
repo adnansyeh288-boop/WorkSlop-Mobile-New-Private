@@ -30320,6 +30320,86 @@
           }
         }
       }
+    },
+    "Accept partial delivery on iOS 27": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accept partial delivery on iOS 27"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terima pengiriman parsial di iOS 27"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chấp nhận gửi từng phần trên iOS 27"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "接受 iOS 27 上的部分交付"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Принимать частичную доставку на iOS 27"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27 での部分配信を受け入れる"
+          }
+        }
+      }
+    },
+    "On iOS 27 only the carrier name, service badge and signal bars can be applied. When this is off, a selection that sets anything else is refused rather than partly delivered. When it is on, the undeliverable fields are dropped and the rest is applied — and an enabled-but-empty selection still resets the carrier overrides already on the device.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On iOS 27 only the carrier name, service badge and signal bars can be applied. When this is off, a selection that sets anything else is refused rather than partly delivered. When it is on, the undeliverable fields are dropped and the rest is applied — and an enabled-but-empty selection still resets the carrier overrides already on the device."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Di iOS 27 hanya nama operator, badge layanan, dan bar sinyal yang bisa diterapkan. Bila ini mati, pilihan yang mengatur hal lain ditolak alih-alih terkirim sebagian. Bila ini hidup, field yang tidak bisa dikirim dibuang dan sisanya diterapkan — dan pilihan aktif-tapi-kosong tetap mereset override operator yang sudah ada di perangkat."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trên iOS 27 chỉ tên nhà mạng, huy hiệu dịch vụ và vạch sóng mới áp dụng được. Khi tắt, lựa chọn đặt thêm thứ khác sẽ bị từ chối thay vì gửi từng phần. Khi bật, các trường không gửi được sẽ bị bỏ và phần còn lại được áp dụng — và lựa chọn đã bật nhưng trống vẫn xóa các ghi đè nhà mạng đã có trên thiết bị."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 iOS 27 上只能应用运营商名称、服务徽章和信号格。关闭时，设置了其他内容的选项将被拒绝，而不是部分交付。开启时，无法交付的字段将被丢弃，其余字段将被应用——而已启用但为空的选项仍会清除设备上已有的运营商覆盖。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На iOS 27 можно применить только имя оператора, значок службы и уровень сигнала. Когда выключено, выбор, задающий что-то ещё, отклоняется, а не доставляется частично. Когда включено, недоставляемые поля отбрасываются, а остальные применяются — а включённый, но пустой выбор всё равно сбрасывает уже имеющиеся на устройстве переопределения оператора."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27 ではキャリア名、サービスバッジ、信号バーのみ適用できます。オフの場合、それ以外を設定した選択は部分配信されず拒否されます。オンの場合、配信できないフィールドは破棄され、残りが適用されます。また、有効だが空の選択はデバイス上の既存のキャリアオーバーライドをリセットします。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

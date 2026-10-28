@@ -51,29 +51,34 @@ enum StatusBarMechanism: Equatable {
     /// dropped names for the log rather than silently pretending the whole
     /// struct went out.
     ///
-    /// One case is refused outright: a selection whose archive would be the
-    /// **reset** record (no cellular entries) while carrying fields the format
-    /// cannot hold. An enabled-but-empty selection is a deliberate reset and
-    /// still goes out; but a user who set only silly mode, raw wifi signal or
-    /// other uncarriable fields asked for overrides, not a reset — and the
-    /// empty archive would wipe the carrier overrides already on the device.
-    /// The refusal names the selection's full dropped list — every field it
-    /// set that the format cannot carry. Refusing, loudly, is the only honest
-    /// answer. (Removal never hits this: it builds from empty overrides,
-    /// whose dropped list is empty.)
-    func payload(for overrides: StatusBarOverrides) throws -> (data: Data, dropped: [String]) {
+    /// Root-fix #13 (a): on iOS 27, ANY selection with a non-empty
+    /// dropped list is refused unless the user explicitly accepted
+    /// partial delivery (`acceptPartialDelivery`). The old rule
+    /// refused only the reset-record case, keyed on the *result* —
+    /// so a mixed selection (carrier plus undeliverable fields)
+    /// sailed through with silent partial loss. The new rule keys
+    /// on the *input*: dropped non-empty without acceptance throws,
+    /// naming every dropped field and how to accept. With
+    /// acceptance, the deliverable fields go out and the dropped
+    /// ones are logged by the caller — including the reset case,
+    /// whose wipe of existing carrier overrides the acceptance
+    /// toggle text states outright. (Removal never hits this: it
+    /// builds from empty overrides, whose dropped list is empty.)
+    func payload(for overrides: StatusBarOverrides,
+                 acceptPartialDelivery: Bool = false) throws -> (data: Data, dropped: [String]) {
         switch self {
         case .classic:
             return (overrides.serialiseClassic(), [])
         case .archive:
             let dropped = StatusBarArchive.droppedFields(overrides)
             let data = try StatusBarArchive.build(overrides)
-            if StatusBarArchive.isReset(data), !dropped.isEmpty {
+            if !dropped.isEmpty, !acceptPartialDelivery {
                 throw GoldenNuggetError("Status Bar: on iOS 27 only the carrier name, "
                     + "service badge and signal bars can be applied. This selection sets "
-                    + "only \(dropped.joined(separator: ", ")), which the iOS 27 format "
-                    + "cannot carry — and sending it would reset the status bar overrides "
-                    + "already on the device. Nothing was sent.")
+                    + "\(dropped.joined(separator: ", ")), which the iOS 27 format "
+                    + "cannot carry. Nothing was sent — enable 'Accept partial delivery "
+                    + "on iOS 27' on the Status Bar page to apply the deliverable fields "
+                    + "and drop the rest.")
             }
             return (data, dropped)
         }
@@ -105,6 +110,13 @@ struct StatusBarSelection {
     /// closed does not silently reset a status bar the user set on the desktop.
     var enabled = false
 
+    /// Root-fix #13 (a): explicit partial-delivery acceptance for
+    /// iOS 27. Default off (fail closed): a selection restored
+    /// from an old preset or stored file has no acceptance, so the
+    /// engine refuses a dropped selection until the user turns
+    /// this on. Consulted only on the archive branch.
+    var acceptPartialDeliveryOn27 = false
+
     var overrides = StatusBarOverrides()
 
     /// The reference's "silly mode": every status-bar item on regardless of what
@@ -124,8 +136,11 @@ struct StatusBarSelection {
     var isActive: Bool { enabled }
 
     /// The payload, plus anything the chosen mechanism cannot carry.
+    /// The selection's own acceptance flag rides along, so every
+    /// engine path that builds through here (Normal apply,
+    /// Partial-27 apply, ApplyPreview) enforces the same gate.
     func payload(for mechanism: StatusBarMechanism) throws -> (data: Data, dropped: [String]) {
-        try mechanism.payload(for: overrides)
+        try mechanism.payload(for: overrides, acceptPartialDelivery: acceptPartialDeliveryOn27)
     }
 
     /// Restore a stored selection.
@@ -135,6 +150,7 @@ struct StatusBarSelection {
     /// is not restored here either.
     mutating func restore(from stored: StatusBarStoredSelection) {
         enabled = stored.enabled
+        acceptPartialDeliveryOn27 = stored.acceptPartialDeliveryOn27
         overrides = StatusBarOverrides()
         overrides.sillyMode = stored.sillyMode
         for (referenceName, field) in stored.fields {
@@ -160,6 +176,7 @@ struct StatusBarSelection {
         }
         return StatusBarStoredSelection(
             enabled: enabled,
+            acceptPartialDeliveryOn27: acceptPartialDeliveryOn27,
             sillyMode: overrides.sillyMode,
             rawSignalShown: overrides.rawSignalShown,
             rawWifiSignalShown: overrides.rawWifiSignalShown,
@@ -258,6 +275,10 @@ struct StatusBarStoredSelection: Codable, Equatable {
     /// as this default rather than failing: a saved selection has to survive the
     /// port adding a control to the page.
     var enabled = false
+    /// Root-fix #13 (a). Absent in files written before this flag
+    /// existed, which decode as this default (off) rather than
+    /// failing — an old selection never gains silent acceptance.
+    var acceptPartialDeliveryOn27 = false
     var sillyMode = false
     var rawSignalShown = false
     var rawWifiSignalShown = false

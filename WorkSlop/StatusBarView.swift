@@ -69,6 +69,20 @@ struct StatusBarView: View {
                     Text("Overrides ride along with the next Apply run — nothing is sent from this page alone. iOS 26 receives the classic status bar struct, iOS 27 the overrides archive.")
                 }
 
+                Section {
+                    Toggle("Accept partial delivery on iOS 27", isOn: $selection.acceptPartialDeliveryOn27)
+                        .onChange(of: selection.acceptPartialDeliveryOn27) { _, _ in persist() }
+                } header: {
+                    Text("iOS 27 Partial Delivery")
+                } footer: {
+                    // Root-fix #13 (a): the explicit acceptance the
+                    // engine gate requires. Without it, any selection
+                    // that sets a field the iOS 27 archive cannot
+                    // carry is REFUSED at Apply time, not partly
+                    // delivered — the old silent-loss shape.
+                    Text("On iOS 27 only the carrier name, service badge and signal bars can be applied. When this is off, a selection that sets anything else is refused rather than partly delivered. When it is on, the undeliverable fields are dropped and the rest is applied — and an enabled-but-empty selection still resets the carrier overrides already on the device.")
+                }
+
                 Section("Carrier") {
                     carrierNameRow()
                     networkRow("Data network type", .dataNetworkType)

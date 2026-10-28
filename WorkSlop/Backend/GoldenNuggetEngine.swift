@@ -328,6 +328,14 @@ class GoldenNuggetEngine {
                 + " \(statusBar.overrides.activeCount == 0 ? "(a reset)" : "") via "
                 + "\(mechanism == .classic ? "the classic struct" : "the iOS 27 archive") "
                 + "→ \(statusBarPayloads[0].label) (\(built.data.count) B)")
+            // Root-fix #13 (a): an accepted partial delivery says
+            // so on its own line, before the per-field drops — so a
+            // reader of the log can tell an accepted partial from a
+            // refused run at a glance. (Without acceptance this
+            // point is unreachable: payload() throws first.)
+            if !built.dropped.isEmpty, statusBar.acceptPartialDeliveryOn27 {
+                log("Status bar: partial delivery ACCEPTED on iOS 27 — the fields below were not delivered")
+            }
             for field in built.dropped {
                 log("  ⚠️ \(field) has no counterpart in the iOS 27 archive and was not delivered")
             }
@@ -574,6 +582,14 @@ class GoldenNuggetEngine {
                 + " \(statusBar.overrides.activeCount == 0 ? "(a reset)" : "") via "
                 + "\(mechanism == .classic ? "the classic struct" : "the iOS 27 archive") "
                 + "→ \(statusBarPayloads[0].label) (\(built.data.count) B)")
+            // Root-fix #13 (a): an accepted partial delivery says
+            // so on its own line, before the per-field drops — so a
+            // reader of the log can tell an accepted partial from a
+            // refused run at a glance. (Without acceptance this
+            // point is unreachable: payload() throws first.)
+            if !built.dropped.isEmpty, statusBar.acceptPartialDeliveryOn27 {
+                log("Status bar: partial delivery ACCEPTED on iOS 27 — the fields below were not delivered")
+            }
             for field in built.dropped {
                 log("  ⚠️ \(field) has no counterpart in the iOS 27 archive and was not delivered")
             }
