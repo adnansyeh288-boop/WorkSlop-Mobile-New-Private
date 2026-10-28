@@ -15,21 +15,17 @@ enum RestoreRunner {
     /// `restoreIncomplete` for anything short.  Returning a constant 0 from here
     /// is safe only because of that check — the previous version returned 0
     /// unconditionally, which is how a 55 % restore was reported as a success.
-    /// - Parameter removeItemsNotRestored: nil (the default) omits the
-    ///   `RemoveItemsNotRestored` key entirely — the historical
-    ///   behaviour. A non-nil value sends it explicitly; Restore All
-    ///   Data passes false so files created after the backup are not
-    ///   deleted by the restore.
+    /// - Parameter removeItemsNotRestored: REQUIRED since root-fix #1.
+    ///   There is no silent nil default: the key is always sent
+    ///   explicitly to the device. Current policy is false for every
+    ///   method (non-deleting), so a restore never deletes files
+    ///   that are not in the package.
     @discardableResult
     static func run(backupRoot: URL, sourceIdentifier: String,
-                    removeItemsNotRestored: Bool? = nil) async throws -> Int32 {
+                    removeItemsNotRestored: Bool) async throws -> Int32 {
         let minimuxer = Minimuxer.shared()
-        if let removeItemsNotRestored {
-            AppLog.write("Restoring backup at \(backupRoot.path) (source \(sourceIdentifier)) via mobilebackup2… "
-                + "RemoveItemsNotRestored=\(removeItemsNotRestored) (explicit)")
-        } else {
-            AppLog.write("Restoring backup at \(backupRoot.path) (source \(sourceIdentifier)) via mobilebackup2…")
-        }
+        AppLog.write("Restoring backup at \(backupRoot.path) (source \(sourceIdentifier)) via mobilebackup2… "
+            + "RemoveItemsNotRestored=\(removeItemsNotRestored) (explicit)")
 
         let beat = Heartbeat()
         let stage = StageTimer("restore")

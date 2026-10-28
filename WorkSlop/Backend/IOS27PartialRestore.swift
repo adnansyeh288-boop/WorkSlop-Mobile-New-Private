@@ -81,8 +81,9 @@ import Minimuxer
 /// user can choose it, and the engine entry logs it again. The clone
 /// calls this method "a diagnostic switch, not a fix", "expected to
 /// fail at the restore step on a real iOS 27 device" — wire
-/// `RemoveItemsNotRestored=false` (proven for the shared restore stack,
-/// see the build-13 report) does not make it safe.
+/// `RemoveItemsNotRestored=false` (now sent explicitly by code for
+/// every method, root-fix #1; wire capture still pending) does not
+/// make it safe.
 ///
 /// The restore itself is the shared stack: the engine entry hands the
 /// built root to its `runRestore`, i.e. `RestoreRunner` with

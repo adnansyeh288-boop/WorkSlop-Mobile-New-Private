@@ -442,12 +442,17 @@ class GoldenNuggetEngine {
     // (TweakCompiler + SkipSetup + the status-bar mechanism chosen from
     // the device version) and the restore itself, the same `runRestore` /
     // `RestoreRunner` stack — byte-for-byte the proven one. (The Swift
-    // options dictionary sets `RestoreShouldReboot: false` and
-    // `RestoreSystemFiles: true` only; `RemoveItemsNotRestored` is not
-    // set in Swift and comes from the vendored Rust RestoreOptions
-    // default — false, proven for this tree's own gateway binary, which
-    // is byte-identical to the clone's: see the build-13 report's wire
-    // gate. That false does NOT make this method safe — it is RISKY,
+    // options dictionary sets `RestoreShouldReboot: false`,
+    // `RestoreSystemFiles: true`, and — since the root-audit fix
+    // (branch workslop-v4-root-fixes, fix #1) — `RemoveItemsNotRestored:
+    // false`, sent explicitly for EVERY method through the shared
+    // `runRestore` stack. The old comment here claimed the key came
+    // from a vendored Rust RestoreOptions default; that claim was
+    // WRONG for this tree, whose restore path is Swift `IdeviceGateway`
+    // with no Rust RestoreOptions object, and omission used to leave
+    // the device's own (unproven) default in charge. No method now
+    // relies on that default. That false does NOT make this method safe
+    // — it is RISKY,
     // it pulls no backup, and the clone calls it a diagnostic switch,
     // not a fix, expected to fail at the restore step on a real
     // iOS 27 device.)
@@ -626,7 +631,8 @@ class GoldenNuggetEngine {
             log: { AppLog.write($0) })
 
         try await runRestore(backupRoot: backupRoot, udid: udid,
-                             label: "apply (iOS 27 partial restore)") {
+                             label: "apply (iOS 27 partial restore)",
+                             removeItemsNotRestored: false) {
             log("Apply succeeded (iOS 27 Partial Restore): the device confirmed it finished.")
             log("Reboot the device so the injected preferences take effect.")
             // No PosterBoard tail here: the gate above guarantees no PB
@@ -1212,6 +1218,7 @@ class GoldenNuggetEngine {
         )
 
         try await runRestore(backupRoot: backupRoot, udid: udid, label: label,
+                             removeItemsNotRestored: false,
                              onSuccess: onSuccess)
     }
 
@@ -1337,7 +1344,8 @@ class GoldenNuggetEngine {
             ios27: ios27
         )
 
-        try await runRestore(backupRoot: backupRoot, udid: udid, label: "page reset") {
+        try await runRestore(backupRoot: backupRoot, udid: udid, label: "page reset",
+                             removeItemsNotRestored: false) {
             log("Reset succeeded: the device confirmed it finished.")
             log("The pages above are back to their defaults. The selections in this app are "
                 + "untouched — applying again would write the tweaks back.")
@@ -1447,7 +1455,8 @@ class GoldenNuggetEngine {
             ios27: ios27
         )
 
-        try await runRestore(backupRoot: backupRoot, udid: udid, label: "remove tweaks") {
+        try await runRestore(backupRoot: backupRoot, udid: udid, label: "remove tweaks",
+                             removeItemsNotRestored: false) {
             log("Remove succeeded: the device confirmed it finished.")
             log("The files above are back to their defaults. Reboot the device "
                 + "so the change takes effect.")
@@ -1476,15 +1485,19 @@ class GoldenNuggetEngine {
     /// * Strip every `WorkSlop_*` WebClip row + payload from the
     ///   pruned manifest (`ManifestStore.stripWorkSlopWebClips`).
     ///   Other web clips are untouched.
-    /// * Restore with the Protective run's historical options (the
-    ///   `RemoveItemsNotRestored` key omitted, as every Protective
-    ///   run already does). The device's removing phase is the only
-    ///   mechanism that can delete folders omitted from a package,
-    ///   and whether it deletes these WebClip folders is NOT proven
-    ///   by code — the run log says so, and the device test must
-    ///   answer it. This run therefore never claims "icons deleted"
-    ///   on its own; it claims the package no longer carries them
-    ///   and the app will not re-send them (below).
+    /// * Restore with `RemoveItemsNotRestored=false` sent explicitly
+    ///   (root-fix #1, same as every method now). CONSEQUENCE, stated
+    ///   plainly: this run used to rely on the device's removing
+    ///   phase deleting folders omitted from the package, and that
+    ///   mechanism is neutralised by an explicit false — the device
+    ///   is told NOT to delete files absent from the package. Whether
+    ///   omitted WebClip folders disappear anyway is NOT proven by
+    ///   code, and under false they are NOT expected to. This run
+    ///   therefore never claims "icons deleted" on its own; it claims
+    ///   the package no longer carries them and the app will not
+    ///   re-send them (below). If a device test shows the folders
+    ///   persist, icon Remove needs a different mechanism — that is
+    ///   a pending decision, not something this fix invents.
     /// * On success only, clear the app-side icon state so the next
     ///   Apply cannot re-deliver the same bookmarks: the staged set
     ///   (`IconThemeStore`) and the recorded bundle IDs. Clearing
@@ -1559,7 +1572,8 @@ class GoldenNuggetEngine {
                 + "they were not delivered by this app's WebClip folders, or the pull did not see them.")
         }
 
-        try await runRestore(backupRoot: backupRoot, udid: udid, label: "remove icon themes") {
+        try await runRestore(backupRoot: backupRoot, udid: udid, label: "remove icon themes",
+                             removeItemsNotRestored: false) {
             log("Icon removal restore succeeded: the package no longer carried the WorkSlop WebClips.")
             log("Folder deletion on the device is NOT claimed by this log — reboot manually, "
                 + "then verify the bookmarks are gone and do NOT come back after restart.")
@@ -1607,9 +1621,9 @@ class GoldenNuggetEngine {
     ///   but the ban is enforced on the payloads actually built, not
     ///   assumed from that table.
     /// * `RemoveItemsNotRestored` is sent EXPLICITLY as false to the
-    ///   shared restore stack (unlike Apply Partial-27, where Swift
-    ///   omits the key and the value comes from the vendored Rust
-    ///   default). The reset therefore never depends on the device's
+    ///   shared restore stack (as with every method since root-fix
+    ///   #1; the old "unlike Apply Partial-27" contrast no longer
+    ///   exists). The reset therefore never depends on the device's
     ///   default deletion behaviour: the package carries clean files
     ///   for every file it touches, and files NOT in the package are
     ///   not deleted by this restore. A reset package is never empty
@@ -1709,9 +1723,10 @@ class GoldenNuggetEngine {
             log: { AppLog.write($0) })
 
         // Explicit false: files not in the reset package are NOT
-        // deleted by this restore. This is the answer to the empty-
-        // package question that Apply Partial-27 leaves to the Rust
-        // default — here it is on the wire, in the run log.
+        // deleted by this restore. Since root-fix #1 every method
+        // sends this explicitly, so Apply Partial-27 no longer leaves
+        // the question to any default — here it is on the wire, in
+        // the run log.
         try await runRestore(backupRoot: backupRoot, udid: udid,
                              label: "remove tweaks (iOS 27 partial restore)",
                              removeItemsNotRestored: false) {
@@ -1860,7 +1875,10 @@ class GoldenNuggetEngine {
         backupRoot: URL,
         udid: String,
         label: String,
-        removeItemsNotRestored: Bool? = nil,
+        // REQUIRED since root-fix #1: there is no silent default. Every
+        // caller passes an explicit value; the current policy is false
+        // for all methods (non-deleting, same as Restore All Data).
+        removeItemsNotRestored: Bool,
         onSuccess: () -> Void
     ) async throws {
         // Say what is being offered before offering it.  Every recorded "the

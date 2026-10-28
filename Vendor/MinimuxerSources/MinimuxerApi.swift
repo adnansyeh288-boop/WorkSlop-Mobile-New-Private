@@ -314,7 +314,9 @@ public extension Minimuxer {
         sourceIdentifier: String,
         shouldReboot: Bool = false,
         systemFiles: Bool = true,
-        removeItemsNotRestored: Bool? = nil,
+        // REQUIRED since root-fix #1: no silent nil default anywhere
+        // on the restore path; the key is always sent explicitly.
+        removeItemsNotRestored: Bool,
         onProgress: ((Double) -> Void)? = nil,
         delegateLog: ((String) -> Void)? = nil
     ) async throws {

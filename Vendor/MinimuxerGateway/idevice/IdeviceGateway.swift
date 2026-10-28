@@ -3216,7 +3216,8 @@ public final class IdeviceGateway: BaseDeviceGateway, DeviceGatewayAPI {
         sourceIdentifier: String,
         shouldReboot: Bool,
         systemFiles: Bool,
-        removeItemsNotRestored: Bool? = nil,
+        // REQUIRED since root-fix #1: always sent, never omitted.
+        removeItemsNotRestored: Bool,
         onProgress: (@Sendable (Double) -> Void)?,
         delegateLog: (@Sendable (String) -> Void)? = nil
     ) throws {
@@ -3251,16 +3252,14 @@ public final class IdeviceGateway: BaseDeviceGateway, DeviceGatewayAPI {
             defer { plist_free(options) }
             plist_dict_set_item(options, "RestoreShouldReboot", plist_new_bool(shouldReboot ? 1 : 0))
             plist_dict_set_item(options, "RestoreSystemFiles", plist_new_bool(systemFiles ? 1 : 0))
-            // `RemoveItemsNotRestored` is optional ON PURPOSE: nil omits
-            // the key entirely, which is the historical behaviour every
-            // existing caller relies on. A non-nil value writes it
-            // explicitly — Restore All Data passes false so the device
-            // does not delete files that are not in the backup, and the
-            // wire log line below is the confirmation it was sent.
-            if let removeItemsNotRestored {
-                plist_dict_set_item(options, "RemoveItemsNotRestored", plist_new_bool(removeItemsNotRestored ? 1 : 0))
-                debugLog("[IdeviceGateway] syncRestoreBackup: RemoveItemsNotRestored=\(removeItemsNotRestored) (explicit)")
-            }
+            // `RemoveItemsNotRestored` is ALWAYS sent since root-fix #1.
+            // The old code omitted it when nil (the historical default),
+            // leaving the device's own unproven default in charge; the
+            // parameter is now required at every layer of the restore
+            // stack, and current policy is false for every method so
+            // no restore deletes files absent from the package.
+            plist_dict_set_item(options, "RemoveItemsNotRestored", plist_new_bool(removeItemsNotRestored ? 1 : 0))
+            debugLog("[IdeviceGateway] syncRestoreBackup: RemoveItemsNotRestored=\(removeItemsNotRestored) (explicit)")
 
             let rootC = strdup(backupRoot)
             let sourceC = strdup(sourceIdentifier)
@@ -3623,7 +3622,9 @@ extension IdeviceGateway {
         sourceIdentifier: String,
         shouldReboot: Bool = false,
         systemFiles: Bool = true,
-        removeItemsNotRestored: Bool? = nil,
+        // REQUIRED since root-fix #1: no silent nil default anywhere
+        // on the restore path; the key is always sent explicitly.
+        removeItemsNotRestored: Bool,
         onProgress: (@Sendable (Double) -> Void)? = nil,
         delegateLog: (@Sendable (String) -> Void)? = nil
     ) async throws {
