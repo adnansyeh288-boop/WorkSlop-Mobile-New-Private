@@ -107,9 +107,23 @@ enum ProtectiveBackup {
                     }
                     let dir = AppPaths.deviceDir(backupRoot: backupRoot, udid: udid)
                     try HostManifests.ensure(deviceDir: dir, udid: udid, ios27: ios27, isFullBackup: true)
-                    try HostManifests.writeSQLiteManifest(deviceDir: dir, ios27: ios27)
-                    AppLog.write("host manifests ready: full backup, Manifest.db written "
-                        + "(\((dir.appendingPathComponent("Manifest.db")).path))")
+                    // Root-fix #12 (b): on a retry the kept payload
+                    // shards belong to a manifest that already has
+                    // rows — rewriting the empty placeholder would
+                    // throw that away and force a full re-upload
+                    // while the log still claimed incrementality.
+                    // A populated manifest means the retry is
+                    // genuinely payload-incremental, so keep it.
+                    // (Attempt 1 always wipes first, so it never
+                    // sees rows; an empty/missing manifest still
+                    // gets the placeholder as before.)
+                    if let rows = HostManifests.manifestRowCount(deviceDir: dir), rows > 0 {
+                        AppLog.write("host manifests ready: keeping device-authored Manifest.db (\(rows) row(s)) — retry is payload-incremental, manifest NOT rewritten")
+                    } else {
+                        try HostManifests.writeSQLiteManifest(deviceDir: dir, ios27: ios27)
+                        AppLog.write("host manifests ready: full backup, Manifest.db written "
+                            + "(\((dir.appendingPathComponent("Manifest.db")).path))")
+                    }
                 }
             ) {
                 // 120 s of *nothing* — no host callback AND no DeviceLink message

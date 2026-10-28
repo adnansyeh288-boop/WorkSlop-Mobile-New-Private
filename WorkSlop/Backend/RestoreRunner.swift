@@ -20,12 +20,26 @@ enum RestoreRunner {
     ///   explicitly to the device. Current policy is false for every
     ///   method (non-deleting), so a restore never deletes files
     ///   that are not in the package.
+    /// - Parameter shouldReboot / systemFiles: root-fix #12 (c).
+    ///   Formerly literals (`false` / `true`) buried in this runner;
+    ///   they are now parameters so a caller states them. Every
+    ///   current caller passes the old values, so device behaviour
+    ///   is unchanged — only the decision is visible at the call
+    ///   site instead of hidden here.
+    /// - Parameter onProgress: raw per-file overall percent, for a
+    ///   caller that must know how far a FAILED attempt got (the
+    ///   restore-retry abort decision, root-fix #12 (a)). Fires
+    ///   before the 5 % throttle, so it sees every callback.
     @discardableResult
     static func run(backupRoot: URL, sourceIdentifier: String,
-                    removeItemsNotRestored: Bool) async throws -> Int32 {
+                    removeItemsNotRestored: Bool,
+                    shouldReboot: Bool = false,
+                    systemFiles: Bool = true,
+                    onProgress: ((Double) -> Void)? = nil) async throws -> Int32 {
         let minimuxer = Minimuxer.shared()
         AppLog.write("Restoring backup at \(backupRoot.path) (source \(sourceIdentifier)) via mobilebackup2… "
-            + "RemoveItemsNotRestored=\(removeItemsNotRestored) (explicit)")
+            + "RemoveItemsNotRestored=\(removeItemsNotRestored) (explicit), "
+            + "shouldReboot=\(shouldReboot), systemFiles=\(systemFiles)")
 
         let beat = Heartbeat()
         let stage = StageTimer("restore")
@@ -64,10 +78,11 @@ enum RestoreRunner {
             try await minimuxer.restoreBackup(
                 backupRoot: backupRoot.path(percentEncoded: false),
                 sourceIdentifier: sourceIdentifier,
-                shouldReboot: false,
-                systemFiles: true,
+                shouldReboot: shouldReboot,
+                systemFiles: systemFiles,
                 removeItemsNotRestored: removeItemsNotRestored,
                 onProgress: { overall in
+                    onProgress?(overall)
                     let pct = overall < 0 ? 0 : min(overall, 100)
                     if let step = progress.step(pct) {
                         AppLog.write("restore progress: \(step)%")

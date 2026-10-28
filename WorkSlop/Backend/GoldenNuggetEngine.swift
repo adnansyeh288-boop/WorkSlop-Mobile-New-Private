@@ -880,13 +880,17 @@ class GoldenNuggetEngine {
     /// File), but the manifest seed IS version-aware: the resolved
     /// major chooses `ios27` for the host seed, and an unreadable
     /// version stops the run rather than guessing.
-    func allDataBackup(deviceVersion: String) async throws -> URL {
+    /// Returns the package plus, when pruning dropped rows, the
+    /// partial-package note the result must show (root-fix #12 (c)):
+    /// a package that lost payload-less rows is partial state, and
+    /// that belongs in the result, not only in the log.
+    func allDataBackup(deviceVersion: String) async throws -> (package: URL, pruneNote: String?) {
         try await loggedRun("all data backup") {
             try await allDataBackupRun(deviceVersion: deviceVersion)
         }
     }
 
-    private func allDataBackupRun(deviceVersion: String) async throws -> URL {
+    private func allDataBackupRun(deviceVersion: String) async throws -> (package: URL, pruneNote: String?) {
         AppLog.shared.memory.reset()
         clearCancel()
         clearProgress()
@@ -945,9 +949,13 @@ class GoldenNuggetEngine {
             // else — including every CameraRoll/Media row whose
             // payload IS on disk. The protective prune must never
             // run here: it would delete exactly those rows.
+            var pruneNote: String?
             if let report = ManifestStore(deviceDir: pulledDir).prunePayloadLessOnly() {
                 log("All Data prune: \(report.kept) of \(report.rows) row(s) kept, "
                     + "\(report.missingPayloads) payload-less file row(s) dropped.")
+                if report.missingPayloads > 0 {
+                    pruneNote = String(format: NSLocalizedString("Partial package: %lld payload-less file row(s) were dropped during pruning (%lld of %lld rows kept). Files whose payloads never landed are not in this backup.", comment: ""), report.missingPayloads, report.kept, report.rows)
+                }
             }
 
             let formatter = DateFormatter()
@@ -964,7 +972,23 @@ class GoldenNuggetEngine {
             try fm.createDirectory(at: wrapper, withIntermediateDirectories: true)
             try fm.moveItem(at: pulledDir, to: wrapper.appendingPathComponent(udid))
             try AllDataPackage.writeMarker(into: wrapper, udid: udid)
+            // Root-fix #12 (c): verify staging cleanup before
+            // reporting success. A leftover staging dir used to
+            // vanish silently into the next run's sweep; now the
+            // removal is checked, falls back to Trash, and if both
+            // fail the leftover path is named in the log BEFORE
+            // the package is returned — so success never hides it.
+            // The verified package is still returned: failing a
+            // multi-gigabyte verified pull over a staging dir the
+            // next run sweeps would destroy the backup for no
+            // safety gain.
             try? fm.removeItem(at: stagingRoot)
+            if fm.fileExists(atPath: stagingRoot.path) {
+                try? fm.trashItem(at: stagingRoot, resultingItemURL: nil)
+            }
+            if fm.fileExists(atPath: stagingRoot.path) {
+                log("All Data staging cleanup FAILED: leftover staging directory remains at \(stagingRoot.path) — the package above is complete and verified, but this leftover will be cleared by the next run's stale-staging sweep.")
+            }
 
             // Root-fix #8 backup gate: the restore already refused
             // a 0-payload package — the backup must refuse to
@@ -988,7 +1012,7 @@ class GoldenNuggetEngine {
                 + "\(rows) manifest row(s), \(cameraRollPayloads) CameraRoll file payload(s). "
                 + "The wrapper holds the All Data marker plus the <udid>/ device directory; "
                 + "zipping it (see the view) keeps that shape, so Restore All Data can verify it.")
-            return wrapper
+            return (wrapper, pruneNote)
         } catch {
             try? fm.removeItem(at: stagingRoot)
             throw error
@@ -1997,6 +2021,10 @@ class GoldenNuggetEngine {
         // caller passes an explicit value; the current policy is false
         // for all methods (non-deleting, same as Restore All Data).
         removeItemsNotRestored: Bool,
+        // Root-fix #12 (c): formerly literals in RestoreRunner;
+        // every current caller takes these defaults (old behaviour).
+        shouldReboot: Bool = false,
+        systemFiles: Bool = true,
         onSuccess: () -> Void
     ) async throws {
         // Say what is being offered before offering it.  Every recorded "the
@@ -2009,13 +2037,49 @@ class GoldenNuggetEngine {
 
         clearProgress()
         log("Restoring backup… (this is the stage that finalizes on the device)")
+        // Root-fix #12 (a): a restore is a REPLAY, not a resume. A
+        // backup retry reuses a partial baseline safely; a restore
+        // retry re-sends a package the device may already have
+        // partly applied. So the served percent of each attempt is
+        // tracked, logged per attempt, and a failed attempt that
+        // served anything (> 0%) refuses auto-retry: the operator
+        // re-runs explicitly, knowing it is a fresh restore, not a
+        // silent replay. A drop at 0% (negotiation, nothing
+        // written) still retries like before.
+        var attemptServed: Double = 0
+        // Ever-served across attempts, never reset: the abort
+        // decision is about the RESTORE, not one attempt. Without
+        // this, an attempt that served 50% followed by an attempt
+        // that died at 0% would retry — replaying a package the
+        // device already partly holds.
+        var everServed: Double = 0
         let code = try await ChannelRecovery.retry(
             label: label,
             attempts: 3,
-            diagnostics: { await Diagnostics.report() }
+            diagnostics: { await Diagnostics.report() },
+            beforeAttempt: { attempt in
+                if attempt > 1 {
+                    log("restore attempt \(attempt)/3 starting — previous attempt served up to \(Int(attemptServed))% before the drop")
+                } else {
+                    log("restore attempt 1/3 starting")
+                }
+                attemptServed = 0
+            },
+            abortRetry: { _ in
+                if everServed > 0 {
+                    log("restore served up to \(Int(everServed))% before the drop (this attempt: \(Int(attemptServed))%) — NOT auto-retrying: replaying a partially applied restore would rewrite files the device may already hold. Run again explicitly for a fresh restore.")
+                }
+                return everServed > 0
+            }
         ) {
             try await RestoreRunner.run(backupRoot: backupRoot, sourceIdentifier: udid,
-                                        removeItemsNotRestored: removeItemsNotRestored)
+                                        removeItemsNotRestored: removeItemsNotRestored,
+                                        shouldReboot: shouldReboot,
+                                        systemFiles: systemFiles,
+                                        onProgress: { overall in
+                                            attemptServed = max(attemptServed, overall)
+                                            everServed = max(everServed, overall)
+                                        })
         }
 
         if code == 0 {

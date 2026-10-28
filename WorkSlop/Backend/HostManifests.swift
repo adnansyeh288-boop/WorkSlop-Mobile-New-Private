@@ -203,6 +203,27 @@ enum HostManifests {
     /// the device sends the full set rather than a delta against a backup that
     /// does not exist. A populated table here would be worse than an error --
     /// the device would stream only the rows it finds and stop.
+    /// Row count of the `Manifest.db` in `deviceDir`, or nil when
+    /// there is none or it cannot be read. Root-fix #12 (b): the
+    /// retry skip decision reads state, not the attempt number —
+    /// rows > 0 means pulled state is already in the manifest.
+    static func manifestRowCount(deviceDir: URL) -> Int? {
+        let url = deviceDir.appendingPathComponent("Manifest.db")
+        guard FileManager.default.fileExists(atPath: url.path) else { return nil }
+        var db: OpaquePointer?
+        guard sqlite3_open(url.path, &db) == SQLITE_OK, let db else {
+            sqlite3_close(db)
+            return nil
+        }
+        defer { sqlite3_close(db) }
+        var stmt: OpaquePointer?
+        guard sqlite3_prepare_v2(db, "SELECT COUNT(*) FROM ManifestEntry;", -1, &stmt, nil) == SQLITE_OK,
+              let stmt else { return nil }
+        defer { sqlite3_finalize(stmt) }
+        guard sqlite3_step(stmt) == SQLITE_ROW else { return nil }
+        return Int(sqlite3_column_int64(stmt, 0))
+    }
+
     static func writeSQLiteManifest(deviceDir: URL, ios27: Bool) throws {
         guard ios27 else { return }
         let url = deviceDir.appendingPathComponent("Manifest.db")

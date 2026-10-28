@@ -59,6 +59,12 @@ struct ApplyView: View {
     /// user to pick where in Files to save it. The result is only set
     /// when the picker answers (saved or cancelled) — never before.
     @State private var exportZipURL: URL?
+    /// Root-fix #12 (c): the All Data prune note, carried from the
+    /// engine run through the Files-picker result so partial state
+    /// shows in the RESULT, not only in the log. Nil for Get Backup
+    /// File and for runs with no dropped rows; reset at every run
+    /// start so a stale note can never leak into another run.
+    @State private var allDataPruneNote: String?
     @State private var showExportPicker = false
     /// All Data only: the directory package the exported zip was
     /// made from. Set only by the All Data run, so a successful
@@ -90,8 +96,8 @@ struct ApplyView: View {
         case succeeded
         case failed(String)
         case cancelled
-        case backupExported(name: String, size: Int64)
-        case allDataExportedToFiles(name: String, size: Int64)
+        case backupExported(name: String, size: Int64, note: String? = nil)
+        case allDataExportedToFiles(name: String, size: Int64, note: String? = nil)
         case restoredAllData
     }
 
@@ -272,12 +278,17 @@ struct ApplyView: View {
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
                         }
-                    case .backupExported(let name, let size):
+                    case .backupExported(let name, let size, let note):
                         Label("Backup file saved", systemImage: "checkmark.circle")
                             .foregroundStyle(Color.green)
                         Text("\(name) (\(formattedBytes(size))) — saved in WorkSlop's storage on this phone as a safety copy you keep outside any restore. Nothing on the phone was changed or restored, so there is nothing to restart for.")
                             .font(.footnote)
                             .foregroundStyle(.secondary)
+                        if let note {
+                            Text(note)
+                                .font(.footnote)
+                                .foregroundStyle(.orange)
+                        }
                         if let shareZipURL, FileManager.default.fileExists(atPath: shareZipURL.path) {
                             ShareLink(item: shareZipURL) {
                                 Label("Share backup zip", systemImage: "square.and.arrow.up")
@@ -303,12 +314,17 @@ struct ApplyView: View {
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
                         }
-                    case .allDataExportedToFiles(let name, let size):
+                    case .allDataExportedToFiles(let name, let size, let note):
                         Label("All Data saved to Files", systemImage: "checkmark.circle")
                             .foregroundStyle(Color.green)
                         Text("\(name) (\(formattedBytes(size))) — saved in Files. The local All Data package and zip were deleted, so this Files copy is the kept backup. Nothing on the phone was changed or restored, so there is nothing to restart for.")
                             .font(.footnote)
                             .foregroundStyle(.secondary)
+                        if let note {
+                            Text(note)
+                                .font(.footnote)
+                                .foregroundStyle(.orange)
+                        }
                     case .restoredAllData:
                         Label("All Data restored", systemImage: "checkmark.circle")
                             .foregroundStyle(Color.green)
@@ -683,7 +699,8 @@ struct ApplyView: View {
             } else {
                 logLines.append("[WorkSlop] Saved to Files: \(destination.lastPathComponent) — deleted local All Data package and zip (\(formattedBytes(freed)) freed).")
             }
-            result = .allDataExportedToFiles(name: destination.lastPathComponent, size: zipSize)
+            result = .allDataExportedToFiles(name: destination.lastPathComponent, size: zipSize, note: allDataPruneNote)
+            allDataPruneNote = nil
             return
         }
         logLines.append("[WorkSlop] Saved a copy to Files: \(destination.lastPathComponent)")
@@ -715,7 +732,7 @@ struct ApplyView: View {
         if wasAllData {
             logLines.append("[WorkSlop] All Data backup is still local only — it is not in Files yet. Share or save it to Files; it will be lost if the app is removed.")
         }
-        result = .backupExported(name: zipURL.lastPathComponent, size: BackupExportStore.size(of: zipURL))
+        result = .backupExported(name: zipURL.lastPathComponent, size: BackupExportStore.size(of: zipURL), note: allDataPruneNote)
     }
 
     /// Sheet dismissal with no delegate answer (a swipe the delegate
@@ -826,6 +843,7 @@ struct ApplyView: View {
         result = nil
         shareZipURL = nil
         exportAllDataPackageURL = nil
+        allDataPruneNote = nil
         progressPercent = nil
         etaText = ""
         lastLoggedPercent = -1
@@ -838,7 +856,7 @@ struct ApplyView: View {
             let identity = await DeviceIdentity.read()
             let version = identity.version.isEmpty ? DeviceInfoEx.fullVersion : identity.version
             do {
-                let package = try await engine.allDataBackup(deviceVersion: version)
+                let (package, pruneNote) = try await engine.allDataBackup(deviceVersion: version)
                 let dirSize = BackupExportStore.size(of: package)
                 do {
                     let zipURL = try BackupExportZip.zip(package: package)
@@ -847,7 +865,9 @@ struct ApplyView: View {
                         finishRun()
                         refreshFreeSpace()
                         logLines.append("[100%] Done — all data package saved: \(package.lastPathComponent)")
+                        if let pruneNote { logLines.append("[WorkSlop] \(pruneNote)") }
                         logLines.append("[WorkSlop] Zipped package: \(zipURL.lastPathComponent) (\(formattedBytes(zipSize))) — choose where to save it in Files.")
+                        allDataPruneNote = pruneNote
                         exportZipURL = zipURL
                         exportAllDataPackageURL = package
                         shareZipURL = zipURL
@@ -860,8 +880,9 @@ struct ApplyView: View {
                         finishRun()
                         refreshFreeSpace()
                         logLines.append("[100%] Done — all data package saved: \(package.lastPathComponent)")
+                        if let pruneNote { logLines.append("[WorkSlop] \(pruneNote)") }
                         logLines.append("[WorkSlop] Could not zip the package: \(message). The directory package stays in WorkSlop's storage.")
-                        result = .backupExported(name: package.lastPathComponent, size: dirSize)
+                        result = .backupExported(name: package.lastPathComponent, size: dirSize, note: pruneNote)
                     }
                 }
             } catch {
@@ -954,6 +975,7 @@ struct ApplyView: View {
         result = nil
         shareZipURL = nil
         exportAllDataPackageURL = nil
+        allDataPruneNote = nil
         progressPercent = nil
         etaText = ""
         lastLoggedPercent = -1

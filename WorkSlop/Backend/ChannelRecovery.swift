@@ -21,6 +21,13 @@ enum ChannelRecovery {
     ///   caller can do the expensive reset only on the first try.
     /// - Parameter diagnostics: produces the failure dump.  Injected rather than
     ///   reached for, so this file does not depend on the engine.
+    /// - Parameter abortRetry: root-fix #12 (a). A caller whose body
+    ///   MUTATES the device (a restore) passes this to refuse a
+    ///   replay after a partially applied attempt; callers whose
+    ///   body only pulls (a backup resume) pass nothing, because
+    ///   resuming a partial baseline is safe there. Evaluated only
+    ///   for failures the classifier would otherwise retry — a
+    ///   fail-fast failure keeps its own message and path.
     @discardableResult
     static func retry<T>(
         label: String,
@@ -28,6 +35,7 @@ enum ChannelRecovery {
         delaySeconds: UInt64 = 1,
         diagnostics: (() async -> String)? = nil,
         beforeAttempt: ((Int) async throws -> Void)? = nil,
+        abortRetry: ((Error) -> Bool)? = nil,
         _ body: () async throws -> T
     ) async throws -> T {
         var attempt = 0
@@ -58,6 +66,11 @@ enum ChannelRecovery {
                     throw error
 
                 case .retry(let floor, let why):
+                    if let abortRetry, abortRetry(error) {
+                        AppLog.write("\(label) not auto-retrying: the abort hook refused a replay of this attempt.")
+                        if let diagnostics { AppLog.write(await diagnostics()) }
+                        throw error
+                    }
                     if attempt >= attempts {
                         AppLog.write("\(label) did not get through in \(attempt) attempts — giving up.")
                         if let diagnostics { AppLog.write(await diagnostics()) }

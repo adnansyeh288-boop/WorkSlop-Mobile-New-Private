@@ -30280,6 +30280,46 @@
           }
         }
       }
+    },
+    "Partial package: %lld payload-less file row(s) were dropped during pruning (%lld of %lld rows kept). Files whose payloads never landed are not in this backup.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partial package: %lld payload-less file row(s) were dropped during pruning (%lld of %lld rows kept). Files whose payloads never landed are not in this backup."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paket parsial: %lld baris file tanpa payload dibuang saat pruning (%lld dari %lld baris dipertahankan). File yang payload-nya tidak pernah sampai tidak ada di backup ini."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gói từng phần: %lld hàng tệp không có payload đã bị loại khi cắt tỉa (%lld trên %lld hàng được giữ). Các tệp mà payload không bao giờ đến nơi không có trong bản sao lưu này."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "部分包：在修剪期间丢弃了 %lld 个无负载文件行（保留了 %lld / %lld 行）。负载从未到达的文件不在此备份中。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Частичный пакет: при обрезке удалено %lld строк файлов без полезной нагрузки (сохранено %lld из %lld строк). Файлы, чьи полезные данные так и не поступили, в этой резервной копии отсутствуют."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "部分パッケージ：プルーニング中にペイロードのないファイル行が %lld 件破棄されました（%lld / %lld 行を保持）。ペイロードが届かなかったファイルはこのバックアップに含まれていません。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
