@@ -183,27 +183,23 @@ enum Diagnostics {
     ///
     /// - Returns: `true`/`false`, or `nil` when the device could not be asked
     ///   (a firmware that does not publish the key, a read error).
-    ///   Root-fix #2: an unreadable value now FAILS CLOSED in
-    ///   `preflightDeviceUnlocked` — the old "never block on its own"
-    ///   rule is gone, because it let locked devices burn a full run
-    ///   before the late MBErrorDomain/208 refusal.
+    ///   Device-audit 2026-10-28: `nil` does NOT block in
+    ///   `preflightDeviceUnlocked` — iOS 27.0.1 does not answer this key
+    ///   even unlocked, so fail-closed on `nil` refused every run.
     static func deviceLocked() async -> Bool? {
         guard let gateway = Minimuxer.shared().ideviceGateway else { return nil }
         return try? await gateway.getLockdownBool(key: "DeviceLocked", domain: "")
     }
 
-    /// Fail fast when the device says it is locked, and fail closed
-    /// when the state cannot be read at all (root-fix #2).
-    ///
-    /// mobilebackup2 refuses to work against a locked device and says so only
-    /// at the END of a long exchange (MBErrorDomain/208, "Device locked") —
-    /// the 2026-10-23 tester log has two Remove runs die that way, after the
-    /// full setup cost, looking for all the world like an app bug. When
-    /// lockdown publishes the state up front, spend one query instead of the
-    /// whole run. When it does not publish it, the run is refused rather
-    /// than guessed: a locked device would fail late anyway, and an
-    /// unlocked device that simply did not answer needs the tunnel /
-    /// wakefulness checked before an expensive run starts.
+    /// Fail fast when the device says it is locked. When the state
+    /// cannot be read at all, DO NOT block (device-audit 2026-10-28):
+    /// on iOS 27.0.1 the base-domain `DeviceLocked` key does not
+    /// answer even on an unlocked device with a healthy tunnel
+    /// (its sibling `WillEncrypt` read fine in the same run), so
+    /// treating "no answer" as a refusal blocks every run, locked
+    /// or not. A genuinely locked device is still refused late by
+    /// mobilebackup2 with MBErrorDomain/208 — the nil case only
+    /// gives up the early refusal, not the refusal itself.
     static func preflightDeviceUnlocked() async throws {
         switch await deviceLocked() {
         case .some(true):
@@ -216,14 +212,7 @@ enum Diagnostics {
         case .some(false):
             AppLog.write("preflight: device reports unlocked (DeviceLocked = false)")
         case .none:
-            throw GoldenNuggetError("""
-                Could not read the device-locked state from the device \
-                (lockdown DeviceLocked did not answer). The run is refused \
-                rather than guessed: a locked device refuses at the end of \
-                the run with MBErrorDomain/208 ("Device locked"). Unlock \
-                the device, keep it awake, check the VPN tunnel, then \
-                run again.
-                """)
+            AppLog.write("preflight: DeviceLocked did not answer (key not published by this firmware or read failed) — NOT blocking: an unlocked device must not be refused for an unreadable key, and a locked device will still be refused late with MBErrorDomain/208.")
         }
     }
 }
