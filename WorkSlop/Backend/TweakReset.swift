@@ -49,6 +49,14 @@ enum ResetPage: String, CaseIterable, Identifiable, Sendable {
     /// port writes that copy. It is kept because the reference clears it, and
     /// dropping it would make this a *different* reset rather than a port of
     /// the same one.
+    /// Root-fix #4 (B-35): the Springboard section's specs live in
+    /// six files, but this page resets only two of them. Expanding
+    /// it to `.globalPreferences` would null Liquid Glass + Internal
+    /// keys as a side effect, so the scope is DISCLOSED instead of
+    /// expanded: footnote, NanoRegistry, AirDrop, and
+    /// GlobalPreferences keys of SpringBoard features are NOT reset
+    /// by this page — remove those features per-location instead.
+    /// See `scopeNote` and the reset run log.
     var locations: [TweakFileLocation] {
         switch self {
         case .statusBar:
@@ -60,6 +68,18 @@ enum ResetPage: String, CaseIterable, Identifiable, Sendable {
                     .backboardd, .coreMotion, .pasteboard, .notes]
         case .daemons:
             return [.disabledDaemons]
+        }
+    }
+
+    /// What this page does NOT reset, for the run log. Only the
+    /// Springboard page has a scope gap (see the note on
+    /// `locations`); the other pages cover their sections' files.
+    var scopeNote: String? {
+        switch self {
+        case .springboard:
+            return "Springboard page scope: resets only the springboard and uikit files. Footnote, NanoRegistry, AirDrop, and GlobalPreferences keys of SpringBoard features are NOT reset by this page — remove those features per-location instead."
+        default:
+            return nil
         }
     }
 }

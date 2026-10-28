@@ -18,6 +18,10 @@ import Foundation
 /// absolute path, and `TweakDomainMap` turns it into the
 /// `(backup domain, relative path)` pair a restorable row needs.
 enum TweakFileLocation: String, CaseIterable, Sendable {
+    // Root-fix #4 (B-38): DEAD — no spec uses this location, and the
+    // delivery channel is closed on retail firmware (see the audit).
+    // Kept only so existing raw values still decode; never attach a
+    // spec to it. A future spec must use a live location instead.
     case featureflags = "/var/preferences/FeatureFlags/Global.plist"
     case springboard = "/var/Managed Preferences/mobile/com.apple.springboard.plist"
     case footnote = "/var/containers/Shared/SystemGroup/systemgroup.com.apple.configurationprofiles/Library/ConfigurationProfiles/SharedDeviceConfiguration.plist"
@@ -2131,13 +2135,23 @@ enum TweakCatalog {
             ipadOnly: false,
             disabled: false,
             detail: "Removes the minimum watchOS pairing check in NanoRegistry so you can pair an Apple Watch running any watchOS version with your iPhone.",
+            // Root-fix #4 (B-08): the two device identifiers below
+            // used to be hardcoded constants from another device
+            // (lastRestoreIdentifier, AdvertisingIdentifierSeed).
+            // They are DROPPED, not replaced: this app has no read
+            // of the device's own NanoRegistry at compile time, and
+            // writing another device's identifiers is wrong in form
+            // even if the device ignores them. Only the
+            // version-bound keys are staged now; on the protective
+            // path the fix-#3 merge preserves whatever identifiers
+            // the pulled backup already carries. Whether the
+            // version keys alone deliver the pairing behaviour is
+            // unproven — device test pending.
             multiValues: [
                 "IOS_PAIRING_EOL_MIN_PAIRING_COMPATIBILITY_VERSION_CHIPIDS": .string(""),
                 "maxPairingCompatibilityVersion": .int(37),
-                "lastRestoreIdentifier": .string("CD97EEB8-BCD2-486B-BC13-C384E6B916C4"),
                 "minPairingCompatibilityVersionWithChipID": .int(1),
                 "lastRestoreIdentifier_state": .int(0),
-                "AdvertisingIdentifierSeed": .string("85E70251-1960-4DA0-A321-B68AC118FAB5"),
                 "minPairingCompatibilityVersion": .int(1),
             ]
         ),

@@ -1332,6 +1332,9 @@ class GoldenNuggetEngine {
         }
 
         log("Reset: \(pages.count) page(s) — \(plan.targets.count) file(s) on iOS \(version)")
+        for page in pages.sorted(by: { $0.rawValue < $1.rawValue }) {
+            if let note = page.scopeNote { log(note) }
+        }
         for target in plan.targets {
             log("  → \(target.path) [\(target.kind.rawValue), "
                 + "\(target.contents.count) bytes]")

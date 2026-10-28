@@ -144,6 +144,10 @@ struct TweakImportReport {
     var skippedUnported: [(id: String, reason: String)] = []
     var skippedIncompatible: [String] = []
     var skippedUnknown: [String] = []
+    /// Root-fix #4: entries whose spec has no feature row (row-less).
+    /// They used to be staged silently and could then never be
+    /// unstaged from the UI. They are now skipped, and reported here.
+    var skippedRowLess: [String] = []
     var ignoredPayload: [(id: String, keys: [String])] = []
     var metadataLine: String = ""
 
@@ -163,6 +167,11 @@ struct TweakImportReport {
         if !skippedUnknown.isEmpty {
             out.append("  unknown tweak ids (ignored, like the reference): "
                 + skippedUnknown.joined(separator: ", "))
+        }
+        if !skippedRowLess.isEmpty {
+            out.append("  skipped — no feature row can show or unstage them "
+                + "(root-fix #4 preset gate): "
+                + skippedRowLess.joined(separator: ", "))
         }
         for item in ignoredPayload {
             out.append("  note: \(item.id) carries \(item.keys.joined(separator: ", ")) — "
@@ -253,6 +262,19 @@ enum GoldenNuggetPresetImport {
             }
             guard spec.isCompatible(deviceVersion: deviceVersion, isIPhone: isIPhone) else {
                 report.skippedIncompatible.append(entry.id)
+                continue
+            }
+            // Root-fix #4: presets speak spec ids, the UI speaks
+            // feature ids. An entry with no feature mapping would be
+            // staged with no row, no toggle, and no way to unstage
+            // it — and the applied record (feature ids) could never
+            // name it for Remove. Gate it out here, and report it,
+            // instead of staging it silently. The Daemons entry is
+            // handled above and never reaches this check; daemon
+            // group specs themselves ARE feature-mapped (dm-*).
+            let mappedSpecIDs = Set(GNMapping.specIDsByFeature.values.joined())
+            guard mappedSpecIDs.contains(spec.id) else {
+                report.skippedRowLess.append(entry.id)
                 continue
             }
             if !entry.ignoredPayloadKeys.isEmpty {
