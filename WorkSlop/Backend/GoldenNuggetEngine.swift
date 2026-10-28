@@ -271,11 +271,37 @@ class GoldenNuggetEngine {
         let runStage = StageTimer("RUN apply")
         defer { runStage.done() }
 
+        // Normal-100pct: source-order validation + source compile. The
+        // source runs HotLoad warnings first; this tree has no HotLoad
+        // policy (StartupServices/HotLoadService not imported — see the
+        // branch report), so that step is the only one skipped here.
+        // `validationIssue()` is the source model's own check (requires /
+        // exclusive / unavailable / bundle-id shape); with WorkSlop's
+        // catalog it returns nil today, but the gate is now source code.
+        if let issue = selection.validationIssue() {
+            throw GoldenNuggetError(issue)
+        }
+        // deviceModel for the source compiler's compatibility gates
+        // (supportedModels / hardware gates). Best-effort read: when the
+        // tunnel is not up yet this is "" and device-scoped gates are
+        // inert, exactly as the source treats a missing identity.
+        let deviceModel = await DeviceIdentity.read().productType
         let compiled = TweakCompiler.compile(selection: selection,
                                              deviceVersion: deviceVersion,
-                                             isIPhone: isIPhone)
+                                             isIPhone: isIPhone,
+                                             deviceModel: deviceModel)
 
-        let tweakPayloads = compiled.payloads
+        // Normal-100pct: source `merging(community:builtIn:)` replaces the
+        // old plain append of caller payloads. Caller payloads (currently
+        // the Icon Themes WebClips) ride as the community side: non-
+        // colliding files are appended unchanged, a colliding plist is
+        // merged with built-in keys winning, and on iOS 27 a
+        // ManagedPreferences payload gains its HomeDomain mirror. The
+        // final array below therefore no longer appends extraPayloads a
+        // second time.
+        let tweakPayloads = try TweakCompiler.merging(community: extraPayloads,
+                                                      builtIn: compiled.payloads,
+                                                      deviceVersion: deviceVersion)
 
         // The status bar is built here, on the version the page already read, and
         // for the same reason the plist compile is: a payload that cannot be built
@@ -323,11 +349,10 @@ class GoldenNuggetEngine {
                 + "nothing selected on the PosterBoard page.")
         }
         if !extraPayloads.isEmpty {
-            // WorkSlop addition (not upstream): caller-built payloads
-            // that ride the same delivery — currently the Icon Themes
-            // WebClip files. The machinery below treats them exactly
-            // like compiled payloads; nothing about the delivery
-            // itself changes.
+            // Normal-100pct: caller-built payloads (currently the Icon
+            // Themes WebClip files) were merged into tweakPayloads above
+            // via the source `merging(community:builtIn:)`; this block only
+            // logs them, it no longer implies a second append below.
             log("Extra payloads: \(extraPayloads.count) file(s) from the caller")
             for payload in extraPayloads {
                 log("  → \(payload.domain):\(payload.relativePath)")
@@ -413,8 +438,11 @@ class GoldenNuggetEngine {
         // ahead of the tweaks, and `apply_classic_tweak` / `apply_ios27_tweak`
         // before the wallpapers — and it only actually matters for the two
         // skip-setup files, which land in the order they are appended.
+        // Normal-100pct: extraPayloads are already inside tweakPayloads
+        // via merging() above — appending them here again would send
+        // every caller payload twice.
         let payloads = skipSetup.payloads + tweakPayloads + statusBarPayloads
-            + posterBoardPayloads + extraPayloads
+            + posterBoardPayloads
 
         try await deliver(payloads: payloads, udid: udid, version: version, label: "apply") {
             log("Apply succeeded: the device confirmed it finished.")

@@ -69,27 +69,12 @@ enum TweakValue: Equatable, Sendable {
             case .string(let s): return .bool((s as NSString).boolValue)
             }
         case .number:
-            // Whichever numeric case the registry default uses is the one the
-            // device was always meant to see.
-            switch spec.value {
-            case .double:
-                switch self {
-                case .int(let i): return .double(Double(i))
-                case .double(let d): return .double(d)
-                case .bool(let b): return .double(b ? 1 : 0)
-                case .string(let s): return .double(Double(s) ?? 0)
-                }
-            default:
-                switch self {
-                case .int(let i): return .int(i)
-                case .double(let d): return d == d.rounded() ? .int(Int(d)) : .double(d)
-                case .bool(let b): return .int(b ? 1 : 0)
-                case .string(let s):
-                    if let i = Int(s) { return .int(i) }
-                    if let d = Double(s) { return .double(d) }
-                    return .int(0)
-                }
-            }
+            // Imports obey the same finite/range/type rules as the editor.
+            // Int(Double) traps for large JSON numbers before any later clamp.
+            let raw: String
+            if case .bool(let b) = self { raw = b ? "1" : "0" }
+            else { raw = display }
+            return spec.numberValue(from: raw) ?? spec.value
         case .text:
             return .string(display)
         }
@@ -121,6 +106,22 @@ struct TweakSpec: Sendable {
     let disabled: Bool
     let detail: String?
     let multiValues: [String: TweakValue]?
+    /// ReversibleBooleanPlistTweak writes false on a subsequent disabled apply.
+    var reversibleBoolean: Bool = false
+    var requiresDynamicIsland: Bool = false
+
+    var factory: String = "BasicPlistTweak"
+    var offValue: TweakValue? = nil
+    var integerBoolean: Bool = false
+    var requiresCameraControl: Bool = false
+    var requiresActionButton: Bool = false
+    var requiresHomeButton: Bool = false
+    var requiresAlwaysOn: Bool = false
+    var warning: String? = nil
+    var requires: [String] = []
+    var exclusiveWith: String? = nil
+    var unavailableReason: String? = nil
+    var supportedModels: [String] = []
 
     /// Whether this tweak writes a whole dict rather than a single key.
     var writesWholeDict: Bool { multiValues != nil }
@@ -163,6 +164,18 @@ enum TweakVersion {
     }
 }
 
+/// Desktop's opt-in bypasses version bounds only on iOS 26; hardware gates stay active.
+enum UntestedTweaks {
+    static let enabledKey = "enable_incompatible_tweaks"
+    static let choiceKey = "incompatible_tweaks_choice_done"
+    static func isIOS26(_ version: String) -> Bool {
+        guard let range = version.range(of: "[0-9]+(\\.[0-9]+){0,3}", options: .regularExpression) else { return false }
+        let version = String(version[range])
+        return (TweakVersion.compare(version, "26") ?? -1) >= 0
+            && TweakVersion.compare(version, "27") == -1
+    }
+}
+
 extension TweakSpec {
     /// The verdict of the reference's `is_tweak_compatible`
     /// (`src/gui/ios/compat.py:11`), plus the registry's own `disabled` flag.
@@ -175,16 +188,31 @@ extension TweakSpec {
     /// `deviceVersion` is the device's `ProductVersion` (`27.0`), read from
     /// lockdown; `isIPhone` is `ProductType.hasPrefix("iPhone")`, which is how
     /// the reference derives it (`src/gui/ios/tweaks.py:107`).
-    func isCompatible(deviceVersion: String, isIPhone: Bool) -> Bool {
-        if disabled { return false }
+    func isCompatible(deviceVersion: String, isIPhone: Bool, deviceModel: String = "") -> Bool {
+        if disabled || unavailableReason != nil { return false }
+        if !supportedModels.isEmpty && !supportedModels.contains(deviceModel) { return false }
+        // Opaque Siri archives have a stricter delivery gate than ordinary preferences.
+        if factory == "SiriAITweak" {
+            guard let minimum = TweakVersion.compare(deviceVersion, "27"), minimum >= 0,
+                  TweakVersion.compare(deviceVersion, "28") == -1 else { return false }
+        }
+        if deviceVersion.isEmpty && deviceModel.isEmpty { return true }
         if !deviceVersion.isEmpty {
-            if let minVersion,
+            guard let range = deviceVersion.range(of: "[0-9]+(\\.[0-9]+){0,3}", options: .regularExpression) else { return false }
+            let deviceVersion = String(deviceVersion[range])
+            let allowUntested = UntestedTweaks.isIOS26(deviceVersion) && UserDefaults.standard.bool(forKey: UntestedTweaks.enabledKey)
+            if !allowUntested, let minVersion,
                let cmp = TweakVersion.compare(deviceVersion, minVersion), cmp < 0 { return false }
-            if let maxVersion,
+            if !allowUntested, let maxVersion,
                let cmp = TweakVersion.compare(deviceVersion, maxVersion), cmp > 0 { return false }
         }
         if ipadOnly && isIPhone { return false }
         if iphoneOnly && !isIPhone { return false }
+        if requiresDynamicIsland && !TweakDeviceCapabilities.hasDynamicIsland(deviceModel) { return false }
+        if requiresCameraControl && !TweakDeviceCapabilities.hasCameraControl(deviceModel) { return false }
+        if requiresActionButton && !TweakDeviceCapabilities.hasActionButton(deviceModel) { return false }
+        if requiresHomeButton && !TweakDeviceCapabilities.hasHomeButton(deviceModel) { return false }
+        if requiresAlwaysOn && !TweakDeviceCapabilities.hasAlwaysOn(deviceModel) { return false }
         return true
     }
 
@@ -200,7 +228,8 @@ extension TweakSpec {
         guard !trimmed.isEmpty, let parsed = Double(trimmed), parsed.isFinite else { return nil }
         let clamped = Swift.min(Swift.max(parsed, minValue), maxValue)
         if case .double = value { return .double(clamped) }
-        return .int(Int(clamped.rounded()))
+        guard let integer = Int(exactly: clamped.rounded()) else { return nil }
+        return .int(integer)
     }
 
     /// The units line under a `.number` editor.
@@ -217,6 +246,8 @@ extension TweakSpec {
 /// `enabled = False`, and editing a value turns it on — the reference's
 /// `Tweak.set_value(..., toggle_enabled: True)`.
 struct TweakSelection: Equatable {
+    /// A real apply gate, independent of the retained per-group choices.
+    var daemonModificationsEnabled = false
     private(set) var enabled: Set<String> = []
     private(set) var values: [String: TweakValue] = [:]
     /// Imported overrides for the specs whose reference definition writes a
@@ -237,7 +268,12 @@ struct TweakSelection: Equatable {
     }
 
     mutating func setOn(_ on: Bool, for spec: TweakSpec) {
+        if on && spec.section == .daemons { daemonModificationsEnabled = true }
         if on { enabled.insert(spec.id) } else { enabled.remove(spec.id) }
+        if spec.offValue != nil { values[spec.id] = on ? spec.value : spec.offValue }
+        if on {
+            if let id = spec.exclusiveWith, let other = TweakCatalog.byID[id], isOn(other) { setOn(false, for: other) }
+        }
     }
 
     /// Set a value and switch the tweak on, like `Tweak.set_value`.
@@ -252,6 +288,7 @@ struct TweakSelection: Equatable {
     }
 
     mutating func removeAll() {
+        daemonModificationsEnabled = false
         enabled.removeAll()
         values.removeAll()
         multiOverrides.removeAll()
@@ -264,11 +301,173 @@ struct TweakSelection: Equatable {
                           value: TweakValue?,
                           multiValues: [String: TweakValue]?,
                           for spec: TweakSpec) {
+        if enabled && spec.section == .daemons { daemonModificationsEnabled = true }
         if enabled { self.enabled.insert(spec.id) } else { self.enabled.remove(spec.id) }
         if let value { values[spec.id] = value } else { values.removeValue(forKey: spec.id) }
         if let multiValues { multiOverrides[spec.id] = multiValues }
         else { multiOverrides.removeValue(forKey: spec.id) }
     }
 
+    /// Validate dependencies before staging files, including presets that bypass editors.
+    func validationIssue() -> String? {
+        for spec in TweakCatalog.all where isOn(spec) {
+            if let reason = spec.unavailableReason { return "\(spec.title): \(reason)" }
+            if let peer = spec.exclusiveWith, enabled.contains(peer) {
+                return "\(spec.title) cannot be combined with \(TweakCatalog.byID[peer]?.title ?? peer)."
+            }
+            if spec.kind != .number || value(for: spec) != spec.value {
+                for id in spec.requires where !enabled.contains(id) {
+                    return "Enable \(TweakCatalog.byID[id]?.title ?? id) before applying \(spec.title)."
+                }
+            }
+            if spec.factory == "OptionalBundlePreferenceTweak" {
+                let text = value(for: spec).display
+                if text.count > 255 || text.range(of: "^(?:[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)+)?$", options: .regularExpression) == nil {
+                    return "Enter a valid app bundle identifier for \(spec.title), or clear the field."
+                }
+            }
+        }
+        return nil
+    }
+
     var enabledCount: Int { enabled.count }
+    var hasPendingWrites: Bool {
+        !enabled.isEmpty || TweakCatalog.all.contains { $0.offValue != nil && values[$0.id] != nil }
+    }
+}
+
+/// SHIM (Normal-100pct branch only, not part of the verbatim source
+/// TweakModel copy above): `TweakDeviceCapabilities` lives in the source's
+/// TweakCatalog.swift, which this branch deliberately does NOT copy
+/// verbatim (catalog content is WorkSlop-curated and keyed to xcstrings).
+/// The enum below is copied verbatim from source TweakCatalog.swift:8616-8734
+/// so the verbatim TweakModel's hardware gates compile. It contains no
+/// tweak content, only device-model lists.
+enum TweakDeviceCapabilities {
+    static func hasDynamicIsland(_ model: String) -> Bool {
+        let models: Set<String> = [
+            "iPhone15,2",
+            "iPhone15,3",
+            "iPhone15,4",
+            "iPhone15,5",
+            "iPhone16,1",
+            "iPhone16,2",
+            "iPhone17,1",
+            "iPhone17,2",
+            "iPhone17,3",
+            "iPhone17,4",
+            "iPhone18,1",
+            "iPhone18,2",
+            "iPhone18,3",
+            "iPhone18,4",
+        ]
+        return models.contains(model.trimmingCharacters(in: .whitespacesAndNewlines))
+    }
+    static func hasCameraControl(_ model: String) -> Bool {
+        let models: Set<String> = [
+            "iPhone17,1",
+            "iPhone17,2",
+            "iPhone17,3",
+            "iPhone17,4",
+            "iPhone18,1",
+            "iPhone18,2",
+            "iPhone18,3",
+            "iPhone18,4",
+            "iPhone19,2",
+            "iPhone19,3",
+            "iPhone19,7",
+        ]
+        return models.contains(model.trimmingCharacters(in: .whitespacesAndNewlines))
+    }
+    static func hasActionButton(_ model: String) -> Bool {
+        let models: Set<String> = [
+            "iPhone16,1",
+            "iPhone16,2",
+            "iPhone17,1",
+            "iPhone17,2",
+            "iPhone17,3",
+            "iPhone17,4",
+            "iPhone17,5",
+            "iPhone18,1",
+            "iPhone18,2",
+            "iPhone18,3",
+            "iPhone18,4",
+            "iPhone18,5",
+            "iPhone19,2",
+            "iPhone19,3",
+            "iPhone19,7",
+        ]
+        return models.contains(model.trimmingCharacters(in: .whitespacesAndNewlines))
+    }
+    static func hasHomeButton(_ model: String) -> Bool {
+        let models: Set<String> = [
+            "iPad11,1",
+            "iPad11,2",
+            "iPad11,3",
+            "iPad11,4",
+            "iPad11,6",
+            "iPad11,7",
+            "iPad12,1",
+            "iPad12,2",
+            "iPad5,1",
+            "iPad5,2",
+            "iPad5,3",
+            "iPad5,4",
+            "iPad6,11",
+            "iPad6,12",
+            "iPad6,3",
+            "iPad6,4",
+            "iPad6,7",
+            "iPad6,8",
+            "iPad7,1",
+            "iPad7,11",
+            "iPad7,12",
+            "iPad7,2",
+            "iPad7,3",
+            "iPad7,4",
+            "iPad7,5",
+            "iPad7,6",
+            "iPhone10,1",
+            "iPhone10,2",
+            "iPhone10,4",
+            "iPhone10,5",
+            "iPhone12,8",
+            "iPhone14,6",
+            "iPhone8,1",
+            "iPhone8,2",
+            "iPhone8,4",
+            "iPhone9,1",
+            "iPhone9,2",
+            "iPhone9,3",
+            "iPhone9,4",
+        ]
+        return models.contains(model.trimmingCharacters(in: .whitespacesAndNewlines))
+    }
+    static func hasAlwaysOn(_ model: String) -> Bool {
+        let models: Set<String> = [
+            "iPhone15,2",
+            "iPhone15,3",
+            "iPhone16,1",
+            "iPhone16,2",
+            "iPhone17,1",
+            "iPhone17,2",
+            "iPhone18,1",
+            "iPhone18,2",
+            "iPhone18,3",
+            "iPhone18,4",
+            "iPhone19,2",
+            "iPhone19,3",
+            "iPhone19,7",
+        ]
+        return models.contains(model.trimmingCharacters(in: .whitespacesAndNewlines))
+    }
+}
+
+extension TweakCatalog {
+    /// SHIM (Normal-100pct branch only): the source compiler's SiriAI branch
+    /// reads `TweakCatalog.siriAIArchives`. WorkSlop's catalog has no SiriAI
+    /// spec (factory defaults to BasicPlistTweak), so the empty map makes
+    /// that branch unreachable without importing the source's archived
+    /// eligibility blobs.
+    static let siriAIArchives: [String: Data] = [:]
 }
