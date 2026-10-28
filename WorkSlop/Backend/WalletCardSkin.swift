@@ -191,11 +191,21 @@ enum WalletCardSkin {
         return cards
     }
 
-    static func saveCards(_ cards: [StoredCard]) {
-        let fm = FileManager.default
-        try? fm.createDirectory(at: storeDir, withIntermediateDirectories: true)
-        guard let data = try? JSONEncoder().encode(cards) else { return }
-        try? data.write(to: storeDir.appendingPathComponent(storeFile), options: .atomic)
+    /// Persists the card list. Returns false — instead of silently
+    /// dropping the failure as the old `try?` version did (root-fix
+    /// #11, B-30) — when the directory, the encoding, or the atomic
+    /// write fails, so every caller can say so instead of treating
+    /// the save as success.
+    @discardableResult
+    static func saveCards(_ cards: [StoredCard]) -> Bool {
+        do {
+            try FileManager.default.createDirectory(at: storeDir, withIntermediateDirectories: true)
+            let data = try JSONEncoder().encode(cards)
+            try data.write(to: storeDir.appendingPathComponent(storeFile), options: .atomic)
+            return true
+        } catch {
+            return false
+        }
     }
 
     /// Persists a 1536×969 skin PNG for a card; returns the stored filename.

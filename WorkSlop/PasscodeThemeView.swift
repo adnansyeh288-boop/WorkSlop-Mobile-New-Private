@@ -313,7 +313,15 @@ struct PasscodeThemeView: View {
             Task {
                 if let img = await item.loadAirCardImage() {
                     await MainActor.run { posterImage = img }
+                } else {
+                    // Root-fix #11 (B-30): silent photo-load failure,
+                    // same as the Wallet picker.
+                    await MainActor.run {
+                        note = NSLocalizedString("Could not load this photo. Pick a different photo.", comment: "")
+                        log.append("passcode: poster photo load failed (transfer returned no image).")
+                    }
                 }
+                await MainActor.run { posterItem = nil }
             }
         }
         .onChange(of: keyItem) { _, item in
@@ -327,7 +335,16 @@ struct PasscodeThemeView: View {
                         loadedName = nil
                         log.append("passcode: key \(digit) set from photo (circular crop).")
                     }
+                } else {
+                    // Root-fix #11 (B-30): covers both the photo-load
+                    // failure and the circular-crop failure, both
+                    // previously silent.
+                    await MainActor.run {
+                        note = NSLocalizedString("Could not load this photo. Pick a different photo.", comment: "")
+                        log.append("passcode: key \(digit) photo load or circular crop failed.")
+                    }
                 }
+                await MainActor.run { keyItem = nil }
             }
         }
         .sheet(isPresented: $exporting) {
@@ -338,6 +355,11 @@ struct PasscodeThemeView: View {
                 } onCancelled: {
                     exporting = false
                 }
+            } else {
+                // Root-fix #11 (B-30): same empty-sheet shape as
+                // the Wallet crop sheet — say the file was lost.
+                Text(NSLocalizedString("The exported file is no longer available. Export again.", comment: ""))
+                    .padding()
             }
         }
     }

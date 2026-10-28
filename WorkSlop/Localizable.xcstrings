@@ -30120,6 +30120,166 @@
           }
         }
       }
+    },
+    "Could not load this photo. Pick a different photo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not load this photo. Pick a different photo."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foto ini tidak bisa dimuat. Pilih foto lain."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể tải ảnh này. Hãy chọn ảnh khác."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法加载这张照片。请另选一张。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось загрузить это фото. Выберите другое."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この写真を読み込めませんでした。別の写真を選んでください。"
+          }
+        }
+      }
+    },
+    "The picked photo was lost before it could be used. Pick it again.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The picked photo was lost before it could be used. Pick it again."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foto yang dipilih hilang sebelum bisa dipakai. Pilih lagi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ảnh đã chọn bị mất trước khi sử dụng được. Hãy chọn lại."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所选照片在使用前已丢失。请重新选择。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выбранное фото было потеряно до использования. Выберите его снова."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選択した写真は使用前に失われました。もう一度選んでください。"
+          }
+        }
+      }
+    },
+    "Could not save the card list. Changes may be lost.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not save the card list. Changes may be lost."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daftar kartu tidak bisa disimpan. Perubahan mungkin hilang."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể lưu danh sách thẻ. Các thay đổi có thể bị mất."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法保存卡片列表。更改可能会丢失。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось сохранить список карт. Изменения могут быть потеряны."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カード一覧を保存できませんでした。変更が失われた可能性があります。"
+          }
+        }
+      }
+    },
+    "The exported file is no longer available. Export again.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The exported file is no longer available. Export again."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File yang diekspor sudah tidak tersedia. Ekspor lagi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tệp đã xuất không còn khả dụng. Hãy xuất lại."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出的文件已不可用。请重新导出。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Экспортированный файл больше недоступен. Экспортируйте снова."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "エクスポートしたファイルはもう利用できません。もう一度エクスポートしてください。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

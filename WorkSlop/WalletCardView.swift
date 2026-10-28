@@ -115,7 +115,10 @@ struct WalletCardView: View {
                     }
                     .onDelete { offsets in
                         cards.remove(atOffsets: offsets)
-                        WalletCardSkin.saveCards(cards)
+                        if !WalletCardSkin.saveCards(cards) {
+                            note = NSLocalizedString("Could not save the card list. Changes may be lost.", comment: "")
+                            log.append("wallet: FAILED to save card list after delete.")
+                        }
                         if let selectedId, !cards.contains(where: { $0.id == selectedId }) {
                             self.selectedId = nil
                         }
@@ -206,7 +209,17 @@ struct WalletCardView: View {
                         pickedImage = img
                         showingCrop = true
                     }
+                } else {
+                    // Root-fix #11 (B-30): a failed photo load used
+                    // to do nothing at all — no note, no log line.
+                    await MainActor.run {
+                        note = NSLocalizedString("Could not load this photo. Pick a different photo.", comment: "")
+                        log.append("wallet: photo load failed (transfer returned no image).")
+                    }
                 }
+                // Clear the item after handling so re-picking the
+                // same photo changes the value and fires onChange.
+                await MainActor.run { photoItem = nil }
             }
         }
         .sheet(isPresented: $showingCrop) {
@@ -214,6 +227,12 @@ struct WalletCardView: View {
                 WalletPhotoCropView(image: pickedImage) { cropped in
                     self.pickedImage = cropped
                 }
+            } else {
+                // Root-fix #11 (B-30): the sheet used to present
+                // empty when the picked image was lost between
+                // picker and sheet. Say so instead.
+                Text(NSLocalizedString("The picked photo was lost before it could be used. Pick it again.", comment: ""))
+                    .padding()
             }
         }
     }
@@ -250,13 +269,19 @@ struct WalletCardView: View {
                             if let idx = cards.firstIndex(where: { $0.id == card.id }) {
                                 if cards[idx].network == nil, let net = card.network {
                                     cards[idx].network = net
-                                    WalletCardSkin.saveCards(cards)
+                                    if !WalletCardSkin.saveCards(cards) {
+                                        note = NSLocalizedString("Could not save the card list. Changes may be lost.", comment: "")
+                                        log.append("wallet: FAILED to save card list after scan update.")
+                                    }
                                 }
                             } else {
                                 cards.append(WalletCardSkin.StoredCard(id: card.id,
                                                                        network: card.network,
                                                                        skinFile: nil))
-                                WalletCardSkin.saveCards(cards)
+                                if !WalletCardSkin.saveCards(cards) {
+                                    note = NSLocalizedString("Could not save the card list. Changes may be lost.", comment: "")
+                                    log.append("wallet: FAILED to save card list after scan find.")
+                                }
                                 log.append("wallet: found card \(card.id)"
                                     + (card.network.map { " (\($0))" } ?? ""))
                                 if selectedId == nil { selectedId = card.id }
@@ -282,8 +307,12 @@ struct WalletCardView: View {
         stopScan?()
         stopScan = nil
         scanning = false
-        WalletCardSkin.saveCards(cards)
-        log.append("wallet: scan stopped (\(cards.count) card(s) saved).")
+        if WalletCardSkin.saveCards(cards) {
+            log.append("wallet: scan stopped (\(cards.count) card(s) saved).")
+        } else {
+            note = NSLocalizedString("Could not save the card list. Changes may be lost.", comment: "")
+            log.append("wallet: scan stopped but FAILED to save card list.")
+        }
     }
 
     // MARK: - Skin + flash
@@ -296,9 +325,16 @@ struct WalletCardView: View {
         }
         if let idx = cards.firstIndex(where: { $0.id == card.id }) {
             cards[idx].skinFile = file
-            WalletCardSkin.saveCards(cards)
+            if !WalletCardSkin.saveCards(cards) {
+                note = NSLocalizedString("Could not save the card list. Changes may be lost.", comment: "")
+                log.append("wallet: FAILED to save card list after skin assign.")
+            }
         }
         pickedImage = nil
+        // Root-fix #11 (B-30): clear the picker item too, or
+        // re-picking the SAME photo sets an unchanged value and
+        // produces no onChange — the crop sheet never reopens.
+        photoItem = nil
         note = String(format: NSLocalizedString("Skin saved for %@. Flash it to write it to the card.", comment: ""), card.title)
         log.append("wallet: skin staged for \(card.id) (\(png.count) bytes, 1536×969).")
     }
