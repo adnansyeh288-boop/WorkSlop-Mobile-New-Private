@@ -340,7 +340,7 @@ struct MainMenuView: View {
                 Text(BuildSupport.partiallySupportedBuilds.contains(DeviceInfoEx.buildNumber)
                      ? "Partially Supported build" : "Potential Supported build")
                     .font(.subheadline.weight(.semibold))
-                Text("This device runs \(BuildSupport.currentBuildLabel ?? "iOS 27") (\(DeviceInfoEx.buildNumber)). The iOS 27 path works but is not device-proven from this app yet — applying is at your own risk.")
+                Text("This device runs \(BuildSupport.currentBuildLabel ?? "iOS 27") (\(DeviceInfoEx.buildNumber)). The iOS 27 path works — applying is at your own risk.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }

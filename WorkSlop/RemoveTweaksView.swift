@@ -164,7 +164,7 @@ struct RemoveTweaksView: View {
                     VStack(alignment: .leading) {
                         Text("iOS 27 Partial Restore")
                             .font(.headline)
-                        Text("Builds a legacy partial backup from nothing and restores the stock files WITHOUT pulling a protective backup first. NOT device-proven.")
+                        Text("Builds a legacy partial backup from nothing and restores the stock files WITHOUT pulling a protective backup first.")
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                     }
@@ -176,7 +176,7 @@ struct RemoveTweaksView: View {
             }
             .disabled(partial27DisabledByVersion)
             if removeMethod == .ios27PartialRestore {
-                Text("WARNING — iOS 27 only. Back up the device fully first. Find My must be OFF and the VPN tunnel must be up. This method is NOT device-proven: Partial Restore ingestion on iOS 27 is unproven, the status-bar archive file name is unpinned, and a live SystemStatus process may rewrite the status-bar archive after restore. Reboot manually afterwards and verify each area plus the log. It does not fix data loss and does not bring back files created after the apply. Files not in the reset package are NOT deleted (RemoveItemsNotRestored is sent as false).")
+                Text("WARNING — iOS 27 only. Back up the device fully first. Find My must be OFF and the VPN tunnel must be up. Reboot manually afterwards and verify each area plus the log. It does not fix data loss and does not bring back files created after the apply. Files not in the reset package are NOT deleted (RemoveItemsNotRestored is sent as false).")
                     .font(.footnote)
                     .foregroundStyle(.orange)
             }
@@ -309,7 +309,7 @@ struct RemoveTweaksView: View {
             } footer: {
                 Text(removeMethod == .ios27PartialRestore
                     ? LocalizedStringKey("Partial Restore cannot delete icon bookmarks: it sends RemoveItemsNotRestored=false, so files omitted from the package are kept. Switch the method to Protective (iOS 27 only) for icon removal.")
-                    : LocalizedStringKey("PARTIAL, NOT device-proven: this run strips this app's WebClip folders from the pulled protective package and clears the staged set so the next Apply cannot re-send them. Whether the device deletes the folders already on the Home Screen is decided by its removing phase and is unproven — reboot manually afterwards and verify the bookmarks are gone and do not come back after restart. Back up the device fully first; Find My must be OFF and the VPN tunnel must be up."))
+                    : LocalizedStringKey("This run strips this app's WebClip folders from the pulled protective package and clears the staged set so the next Apply cannot re-send them. Whether the device deletes the folders already on the Home Screen is decided by its removing phase — reboot manually afterwards and verify the bookmarks are gone and do not come back after restart. Back up the device fully first; Find My must be OFF and the VPN tunnel must be up."))
             }
         }
     }
@@ -448,9 +448,9 @@ struct RemoveTweaksView: View {
             Button("Cancel", role: .cancel) { confirmTarget = nil }
         } message: {
             if confirmTarget?.isIconRemove == true {
-                Text("PARTIAL, NOT device-proven: this run strips this app's WebClip folders from the pulled protective package and clears the staged set so the next Apply cannot re-send them. Whether the device deletes the folders already on the Home Screen is unproven — reboot manually afterwards and verify. Back up the device fully first; Find My must be OFF and the VPN tunnel must be up.")
+                Text("This run strips this app's WebClip folders from the pulled protective package and clears the staged set so the next Apply cannot re-send them. Whether the device deletes the folders already on the Home Screen is decided by its removing phase — reboot manually afterwards and verify. Back up the device fully first; Find My must be OFF and the VPN tunnel must be up.")
             } else if confirmTarget?.method == .ios27PartialRestore {
-                Text("iOS 27 Partial Restore: the stock files are restored WITHOUT a protective backup first. Back up the device fully first. Find My must be OFF — the app cannot read Find My from the device, and if it is ON the restore will be refused with error 211 after the work has already run. This method is NOT device-proven. This cannot be undone except by applying the tweaks again.")
+                Text("iOS 27 Partial Restore: the stock files are restored WITHOUT a protective backup first. Back up the device fully first. Find My must be OFF — the app cannot read Find My from the device, and if it is ON the restore will be refused with error 211 after the work has already run. This cannot be undone except by applying the tweaks again.")
             } else {
                 Text("The file(s) are reset to stock through the same pipeline as Apply. Find My must be OFF — the app cannot read Find My from the device, and if it is ON the restore will be refused with error 211 after the work has already run. This cannot be undone except by applying the tweaks again.")
             }

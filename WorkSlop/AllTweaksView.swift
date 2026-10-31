@@ -183,17 +183,11 @@ struct TweakListView: View {
                                         .font(.caption)
                                         .foregroundStyle(.secondary)
                                         .lineLimit(2)
-                                    if isLiquidGlass27 {
-                                        Text("Not device-proven on iOS 27.")
-                                            .font(.caption2)
-                                            .foregroundStyle(.orange)
-                                            .lineLimit(2)
-                                    }
                                 }
                             }
                             .accessibilityIdentifier("nav-highlight-white")
                         } else {
-                            FeatureToggleRow(feature: feature, proofNote: isLiquidGlass27 ? LocalizedStringKey("Not device-proven on iOS 27.") : nil)
+                            FeatureToggleRow(feature: feature, proofNote: nil)
                         }
                     }
                     if group.id == "PosterBoard" {
@@ -210,7 +204,7 @@ struct TweakListView: View {
                     }
                 } footer: {
                     if isLiquidGlass27 {
-                        Text("iOS 27 method only: per-component material keys, not a system-wide Liquid Glass off switch. Control Center does not necessarily follow these keys. Nothing in this menu is device-proven on iOS 27 yet.")
+                        Text("iOS 27 method only: per-component material keys, not a system-wide Liquid Glass off switch. Control Center does not necessarily follow these keys.")
                     } else if let footer = group.footer { Text(LocalizedStringKey(footer)) }
                 }
                 if group.id == "PosterBoard" {

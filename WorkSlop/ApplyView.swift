@@ -377,7 +377,7 @@ struct ApplyView: View {
                 }
 
                 if ota27NoteShown {
-                    Text("⚠️ Disable OTA on iOS 27: the app attempts to disable OTA daemons via disabled.plist, but this is NOT device-proven on iOS 27. Disabling daemons is not the same as a permanent block — this is NOT a permanent OTA block, and there is no permanent unsupervised OTA block that an app can deliver on iOS 27. What can only delay updates: turn off Automatic Updates in Settings (delay only, not a block) and, on a supervised device with MDM, a deferral of up to 90 days (delay only).")
+                    Text("⚠️ Disable OTA on iOS 27: the app attempts to disable OTA daemons via disabled.plist. Disabling daemons is not the same as a permanent block — this is NOT a permanent OTA block, and there is no permanent unsupervised OTA block that an app can deliver on iOS 27. What can only delay updates: turn off Automatic Updates in Settings (delay only, not a block) and, on a supervised device with MDM, a deferral of up to 90 days (delay only).")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                         .accessibilityIdentifier("ota27-note")
@@ -613,9 +613,9 @@ struct ApplyView: View {
         case .getBackupFile:
             return "Copies a backup package onto this phone as a safety copy you keep outside any restore. It changes nothing on the phone, but it needs free space while it runs and the package stays in WorkSlop's storage until you delete it. After the pull, WorkSlop zips the package and offers it in Files, so you can keep a copy outside the app."
         case .allDataBackup:
-            return "Copies an UNFILTERED backup of this phone — including photos, videos and app data — as a safety copy you keep outside any restore. It changes nothing on the phone, but it can be tens of gigabytes, takes a long time. This can take minutes, even hours, because this is a full backup of your iPhone. iOS only allows the backup when free space is larger than the backup's computed size. It is UNENCRYPTED, so keychain data is skipped and Health data (encrypted-only) is excluded. After the pull, WorkSlop zips the package and offers it in Files. NOT device-proven yet."
+            return "Copies an UNFILTERED backup of this phone — including photos, videos and app data — as a safety copy you keep outside any restore. It changes nothing on the phone, but it can be tens of gigabytes, takes a long time. This can take minutes, even hours, because this is a full backup of your iPhone. iOS only allows the backup when free space is larger than the backup's computed size. It is UNENCRYPTED, so keychain data is skipped and Health data (encrypted-only) is excluded. After the pull, WorkSlop zips the package and offers it in Files."
         case .restoreAllData:
-            return "Restores a zip made by All Data Backup, picked in Files. The zip is verified first (All Data marker, made from this iPhone, CameraRoll payloads present) — protective Get Backup File zips are rejected. Restoring REPLACES the Photos on this phone with the backup's Photos, and files created after the backup are NOT deleted (RemoveItemsNotRestored is sent as false). Find My must be OFF, the VPN tunnel must be up, and you must not interrupt the restore. NOT device-proven yet."
+            return "Restores a zip made by All Data Backup, picked in Files. The zip is verified first (All Data marker, made from this iPhone, CameraRoll payloads present) — protective Get Backup File zips are rejected. Restoring REPLACES the Photos on this phone with the backup's Photos, and files created after the backup are NOT deleted (RemoveItemsNotRestored is sent as false). Find My must be OFF, the VPN tunnel must be up, and you must not interrupt the restore."
         }
     }
 
