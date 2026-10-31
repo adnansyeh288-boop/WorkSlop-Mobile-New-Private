@@ -44,16 +44,18 @@ import Foundation
 /// report version "26.6.1") through iOS 27.2 beta 2, per the user's order
 /// 2026-10-31. 27.2 beta 3 and later are proven patched (the fork's own
 /// README), so they are blocked. A bare version number cannot tell 27.2
-/// beta 2 from beta 3 or the 27.2 final, so a 27.2 device is admitted only
-/// when its build is in the evidenced beta-2 set below — fail-closed.
-/// That set is empty today because no 27.2-beta-2 build number has been
-/// evidenced yet (it is not guessed); add a build here only when a real
-/// 27.2-beta-2 device reports it, e.g. from the app's own log.
+/// beta 1/2 from beta 3 or the 27.2 final, so a 27.2 device is admitted
+/// only when its build is in the evidenced beta set below — fail-closed.
+/// Builds below are the user's own list, supplied 2026-10-31 (not
+/// independently re-verified against firmware on disk — no 27.2 IPSW
+/// is held here); add a build here only from such a user-supplied or
+/// device-reported value, never a guess.
 enum PosterBoardAirliftGate {
     static let lowerBound = "26.6.1"
 
-    /// Evidenced iOS 27.2 beta 2 build numbers. Empty until evidenced.
-    static let beta2Builds27_2: Set<String> = []
+    /// Evidenced iOS 27.2 beta builds (user list 2026-10-31):
+    /// beta 1 = 24B5084k (16 Sep 2026), beta 2 = 24B5089g (21 Sep 2026).
+    static let betaBuilds27_2: Set<String> = ["24B5084k", "24B5089g"]
 
     static func isSupported(version: String, build: String) -> Bool {
         guard let low = PosterBoard.compareVersion(version, lowerBound),
@@ -61,17 +63,17 @@ enum PosterBoardAirliftGate {
               let upper = PosterBoard.compareVersion(version, "27.2")
         else { return false }
         if upper < 0 { return true }
-        if upper == 0 { return beta2Builds27_2.contains(build) }
+        if upper == 0 { return betaBuilds27_2.contains(build) }
         return false
     }
 
     static func refusalReason(version: String, build: String) -> String {
         if PosterBoard.compareVersion(version, "27.2") == 0
-            && !beta2Builds27_2.contains(build) {
-            return "PosterBoard (AirCard) on iOS 27.2 needs an evidenced 27.2 beta 2 "
-                + "build; this device reports build \(build), which is not in the "
-                + "evidenced beta-2 set (27.2 beta 3 and later are patched). No "
-                + "PosterBoard run was started."
+            && !betaBuilds27_2.contains(build) {
+            return "PosterBoard (AirCard) on iOS 27.2 needs an evidenced 27.2 "
+                + "beta 1 (24B5084k) or beta 2 (24B5089g) build; this device "
+                + "reports build \(build), which is not in that set (27.2 "
+                + "beta 3 and later are patched). No PosterBoard run was started."
         }
         return "PosterBoard (AirCard) runs only on iOS 26.6.1 through iOS 27.2 "
             + "beta 2; this device reports iOS \(version) (\(build)). No "

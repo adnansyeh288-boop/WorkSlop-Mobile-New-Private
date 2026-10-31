@@ -27,9 +27,28 @@ enum BuildSupportLevel: Equatable {
 }
 
 enum BuildSupport {
+    /// Builds that display "Partially Supported" instead of the 27
+    /// line's usual "Potential Supported" (user order 2026-10-31, for
+    /// these two builds only). Same level (`.partial`), same faded
+    /// green check — only the words differ, and only here. The rest
+    /// of the 27 line keeps "Potential Supported" (user order
+    /// 2026-10-27). Builds are the user's own list 2026-10-31.
+    static let partiallySupportedBuilds: Set<String> = ["24B5084k", "24B5089g"]
+
+    /// Display text for this device: "Partially Supported" on the two
+    /// 27.2 beta builds above, otherwise the level's display text.
+    /// (New key: shows in English until a later language pass keys it.)
+    static var currentDisplayText: String {
+        partiallySupportedBuilds.contains(DeviceInfoEx.buildNumber)
+            ? "Partially Supported"
+            : current.displayText
+    }
+
     /// The iOS 27.0 train + 27.0.1, newest first (user order
     /// 2026-10-22: developer betas 1–8, the public betas, RC, the
-    /// official stable, and 27.0.1 on top — all Potential Supported).
+    /// official stable, and 27.0.1 on top — all Potential Supported),
+    /// with the iOS 27.2 betas on top (user list 2026-10-31: beta 1
+    /// 24B5084k, 16 Sep 2026; beta 2 24B5089g, 21 Sep 2026).
     ///
     /// Build numbers are the user's own verified list, the same one
     /// WorkSlop Desktop ships (its SUPPORTED_BUILDS, verified
@@ -40,6 +59,8 @@ enum BuildSupport {
     /// here still resolves to `.partial` by the version rule below,
     /// so no 27.0 public beta can fall through.
     static let partialBuilds: [(build: String, label: String)] = [
+        ("24B5089g", "iOS 27.2 Developer Beta 2"),
+        ("24B5084k", "iOS 27.2 Developer Beta 1"),
         ("24A446", "iOS 27.0.1"),
         ("24A437", "iOS 27.0 (official stable)"),
         ("24A435", "iOS 27.0 RC"),

@@ -170,7 +170,7 @@ struct ApplyView: View {
                                      : "off — not delivered")
                 }
                 preflightRow("Build support", ok: BuildSupport.current != .unsupported,
-                             detail: LocalizedStringKey(BuildSupport.current.displayText))
+                             detail: LocalizedStringKey(BuildSupport.currentDisplayText))
                 preflightRow("Pairing file imported", ok: status.pairingImported, detail: nil)
                 preflightRow("VPN tunnel detected", ok: status.vpnDetected, detail: nil)
                 Text("⚠️ Find My iPhone must be OFF before applying. With it on, the device refuses the restore (error 211) after the backup has already run. Turn it off in Settings → your name → Find My → Find My iPhone.")

@@ -315,6 +315,12 @@ struct MainMenuView: View {
     // values go through xcstrings lookup; Text(String) never did.
     // The "Status : " label itself stays as-is (fase 2 decision).
     private var statusWord: LocalizedStringKey {
+        // The two 27.2 beta builds display "Partially Supported"
+        // (user order 2026-10-31); the rest of the 27 line keeps
+        // "Potential Supported". One source of truth: BuildSupport.
+        if BuildSupport.partiallySupportedBuilds.contains(DeviceInfoEx.buildNumber) {
+            return "Partially Supported"
+        }
         switch BuildSupport.current {
         case .supported: return "Supported"
         case .partial: return "Potential Supported"
@@ -322,7 +328,8 @@ struct MainMenuView: View {
         }
     }
 
-    /// Shown only on Potential Supported builds (the iOS 27 line):
+    /// Shown only on partial-tier builds (the iOS 27 line — "Potential
+    /// Supported", or "Partially Supported" on the two 27.2 betas):
     /// the app works, but that path is not device-proven from this
     /// app yet — the warning is the point of the tier.
     private var partialSupportCard: some View {
@@ -330,7 +337,8 @@ struct MainMenuView: View {
             Image(systemName: "exclamationmark.triangle.fill")
                 .foregroundStyle(.orange)
             VStack(alignment: .leading, spacing: 2) {
-                Text("Potential Supported build")
+                Text(BuildSupport.partiallySupportedBuilds.contains(DeviceInfoEx.buildNumber)
+                     ? "Partially Supported build" : "Potential Supported build")
                     .font(.subheadline.weight(.semibold))
                 Text("This device runs \(BuildSupport.currentBuildLabel ?? "iOS 27") (\(DeviceInfoEx.buildNumber)). The iOS 27 path works but is not device-proven from this app yet — applying is at your own risk.")
                     .font(.footnote)
