@@ -27,6 +27,7 @@ struct ApplyView: View {
     /// reported yet (it reports NaN when a run's progress clears).
     @State private var progressPercent: Double?
     @State private var etaText = ""
+    @State private var fileStatus: GoldenNuggetEngine.FileStatusUpdate?
     @State private var logLines: [String] = []
     @State private var lastLoggedPercent = -1
     @State private var result: ApplyResult?
@@ -228,6 +229,25 @@ struct ApplyView: View {
                     }
                     .padding(.vertical, 4)
                 }
+
+            if let fileStatus {
+                Section {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(fileStatus.title)
+                            .font(.subheadline.weight(.semibold))
+                        Text(fileStatus.detail)
+                            .font(.subheadline)
+                            .monospacedDigit()
+                        // The line the user asked for: blue while the phase
+                        // runs, green once it finished.
+                        Rectangle()
+                            .fill(fileStatus.finished ? Color.green : Color.blue)
+                            .frame(height: 6)
+                            .clipShape(Capsule())
+                    }
+                    .padding(.vertical, 4)
+                }
+            }
 
                 Section("Log") {
                     ScrollViewReader { proxy in
@@ -856,6 +876,7 @@ struct ApplyView: View {
         allDataPruneNote = nil
         progressPercent = nil
         etaText = ""
+        fileStatus = nil
         lastLoggedPercent = -1
         logLines = ["[WorkSlop] All Data Backup started — iOS \(DeviceInfoEx.fullVersion) (\(DeviceInfoEx.buildNumber))",
                     "[WorkSlop] Method: \(ApplyMethod.allDataBackup.label)"]
@@ -946,6 +967,7 @@ struct ApplyView: View {
         result = nil
         progressPercent = nil
         etaText = ""
+        fileStatus = nil
         lastLoggedPercent = -1
         logLines = ["[WorkSlop] Restore All Data started — iOS \(DeviceInfoEx.fullVersion) (\(DeviceInfoEx.buildNumber))",
                     "[WorkSlop] Method: \(ApplyMethod.restoreAllData.label)",
@@ -988,6 +1010,7 @@ struct ApplyView: View {
         allDataPruneNote = nil
         progressPercent = nil
         etaText = ""
+        fileStatus = nil
         lastLoggedPercent = -1
         logLines = ["[WorkSlop] Get Backup File started — iOS \(DeviceInfoEx.fullVersion) (\(DeviceInfoEx.buildNumber))",
                     "[WorkSlop] Method: \(ApplyMethod.getBackupFile.label)"]
@@ -1058,6 +1081,7 @@ struct ApplyView: View {
         result = nil
         progressPercent = nil
         etaText = ""
+        fileStatus = nil
         lastLoggedPercent = -1
         logLines = ["[WorkSlop] Apply started — iOS \(DeviceInfoEx.fullVersion) (\(DeviceInfoEx.buildNumber))"]
         if runMethod != .normal {
@@ -1195,6 +1219,11 @@ struct ApplyView: View {
         engine.onEta = { eta in
             DispatchQueue.main.async { etaText = eta }
         }
+        engine.onFileStatus = { status in
+            DispatchQueue.main.async {
+                fileStatus = status
+            }
+        }
     }
 
     /// Sets the engine's cancel flag. The run stops at the engine's
@@ -1215,5 +1244,6 @@ struct ApplyView: View {
         engine.onLog = nil
         engine.onProgress = nil
         engine.onEta = nil
+        engine.onFileStatus = nil
     }
 }

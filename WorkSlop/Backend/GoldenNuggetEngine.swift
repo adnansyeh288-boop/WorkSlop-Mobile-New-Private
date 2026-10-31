@@ -245,6 +245,32 @@ class GoldenNuggetEngine {
         onEta?("")
     }
 
+    // MARK: - File status (backup / restore GB block, 2026-10-31)
+
+    /// One status-block update for the Apply screen. `title` is exactly
+    /// "Your iPhone Backup File Status" during a backup phase and
+    /// "Your iPhone Restore File Status" during a restore phase; `detail`
+    /// carries the GB figure; `finished` flips the bar colour
+    /// (in-progress blue, finished green).
+    struct FileStatusUpdate {
+        var title: String
+        var detail: String
+        var finished: Bool
+    }
+
+    /// Route file-status updates into the UI, same story as `onProgress`:
+    /// fired from engine flows, the UI hops to the main actor itself.
+    var onFileStatus: ((FileStatusUpdate) -> Void)?
+
+    /// The last file-status update, or nil when no run has reported one.
+    private(set) var fileStatus: FileStatusUpdate?
+
+    private func reportFileStatus(title: String, detail: String, finished: Bool) {
+        let update = FileStatusUpdate(title: title, detail: detail, finished: finished)
+        fileStatus = update
+        onFileStatus?(update)
+    }
+
     // MARK: - Run: apply the ported GoldenNugget tweaks
 
     /// Apply everything this app can deliver: the compiled plist tweaks, the skip-setup
@@ -948,6 +974,12 @@ class GoldenNuggetEngine {
         do {
             try await AllDataBackup.run(backupRoot: stagingRoot, udid: udid, ios27: ios27) { overall in
                 self.logProgress("backup progress", overall)
+                // GB block: bytes actually landed on disk in the pull so far.
+                // Sampled only on the forwarded 5 % steps, never per file.
+                let landed = BackupByteMeter.bytesUnder(AppPaths.deviceDir(backupRoot: stagingRoot, udid: udid))
+                self.reportFileStatus(title: "Your iPhone Backup File Status",
+                                      detail: "\(BackupByteMeter.format(landed)) saved so far",
+                                      finished: false)
             }
             log("All data backup pull complete — pruning and packaging it for export.")
             clearProgress()
@@ -1028,6 +1060,10 @@ class GoldenNuggetEngine {
                 + "\(rows) manifest row(s), \(cameraRollPayloads) CameraRoll file payload(s). "
                 + "The wrapper holds the All Data marker plus the <udid>/ device directory; "
                 + "zipping it (see the view) keeps that shape, so Restore All Data can verify it.")
+            // GB block, finished: the pull is done and the package is kept.
+            self.reportFileStatus(title: "Your iPhone Backup File Status",
+                                  detail: "\(BackupByteMeter.format(size)) saved",
+                                  finished: true)
             return (wrapper, pruneNote)
         } catch {
             try? fm.removeItem(at: stagingRoot)
@@ -1916,6 +1952,12 @@ class GoldenNuggetEngine {
         try resetDirectory(backupRoot)
         try await ProtectiveBackup.run(backupRoot: backupRoot, udid: udid, captureUploadSize: true) { overall in
             self.logProgress("backup progress", overall)
+            // GB block: bytes actually landed on disk in the pull so far.
+            // Sampled only on the forwarded 5 % steps, never per file.
+            let landed = BackupByteMeter.bytesUnder(AppPaths.deviceDir(backupRoot: backupRoot, udid: udid))
+            self.reportFileStatus(title: "Your iPhone Backup File Status",
+                                  detail: "\(BackupByteMeter.format(landed)) saved so far",
+                                  finished: false)
         }
         log("Protective backup complete.")
         clearProgress()
@@ -2053,6 +2095,14 @@ class GoldenNuggetEngine {
 
         clearProgress()
         log("Restoring backup… (this is the stage that finalizes on the device)")
+        // GB block: the host cannot measure device-side bytes (no read
+        // primitive), so the figure is the ON-DISK package total paired
+        // with the device-reported served percent — never a fake
+        // "restored X GB" counter. One walk, at restore start.
+        let restorePackageBytes = BackupByteMeter.bytesUnder(AppPaths.deviceDir(backupRoot: backupRoot, udid: udid))
+        reportFileStatus(title: "Your iPhone Restore File Status",
+                         detail: "Package \(BackupByteMeter.format(restorePackageBytes)) · served 0%",
+                         finished: false)
         // Root-fix #12 (a): a restore is a REPLAY, not a resume. A
         // backup retry reuses a partial baseline safely; a restore
         // retry re-sends a package the device may already have
@@ -2095,10 +2145,18 @@ class GoldenNuggetEngine {
                                         onProgress: { overall in
                                             attemptServed = max(attemptServed, overall)
                                             everServed = max(everServed, overall)
+                                            let pct = overall < 0 ? 0 : min(overall, 100)
+                                            self.reportFileStatus(title: "Your iPhone Restore File Status",
+                                                                  detail: "Package \(BackupByteMeter.format(restorePackageBytes)) · served \(Int(pct))%",
+                                                                  finished: false)
                                         })
         }
 
         if code == 0 {
+            // GB block, finished: the device confirmed the restore.
+            reportFileStatus(title: "Your iPhone Restore File Status",
+                             detail: "Package \(BackupByteMeter.format(restorePackageBytes)) · restore complete",
+                             finished: true)
             onSuccess()
         } else {
             // Unreachable while RestoreRunner verifies its own outcome, but kept
