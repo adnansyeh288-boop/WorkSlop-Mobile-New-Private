@@ -330,7 +330,7 @@ struct RemoveTweaksView: View {
             .disabled(!canRemove)
         } footer: {
             Text(removeMethod == .ios27PartialRestore
-                ? "Removal via iOS 27 Partial Restore builds a legacy partial backup from nothing and restores the stock files WITHOUT a protective backup first. NOT device-proven. Restart the iPhone manually afterwards so the change takes effect."
+                ? "Removal via iOS 27 Partial Restore builds a legacy partial backup from nothing and restores the stock files WITHOUT a protective backup first. Restart the iPhone manually afterwards so the change takes effect."
                 : "Removal runs the same delivery pipeline as Apply (protective backup first on iOS 27) and writes stock files. Restart the iPhone afterwards so the change takes effect.")
         }
     }
@@ -487,7 +487,7 @@ struct RemoveTweaksView: View {
                     await MainActor.run {
                         running = false
                         record = AppliedTweaksStore.load()
-                        outcome = NSLocalizedString("Icon removal restore succeeded. Restart your iPhone and verify the bookmarks are gone and do not come back — folder deletion on the device is NOT device-proven yet.", comment: "")
+                        outcome = NSLocalizedString("Icon removal restore succeeded. Restart your iPhone and verify the bookmarks are gone and do not come back.", comment: "")
                     }
                     return
                 }

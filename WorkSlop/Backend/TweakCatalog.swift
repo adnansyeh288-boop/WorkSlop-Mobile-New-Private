@@ -79,7 +79,7 @@ enum TweakCatalog {
             iphoneOnly: false,
             ipadOnly: false,
             disabled: false,
-            detail: "Requests the DesignLibrary legacy material spec for the components that honour it. This is a per-component fallback, not a system-wide Liquid Glass off switch: Control Center does not necessarily follow it. Not device-proven on iOS 27.",
+            detail: "Requests the DesignLibrary legacy material spec for the components that honour it. This is a per-component fallback, not a system-wide Liquid Glass off switch: Control Center does not necessarily follow it.",
             multiValues: nil
         ),
         TweakSpec(
@@ -117,7 +117,7 @@ enum TweakCatalog {
             iphoneOnly: false,
             ipadOnly: false,
             disabled: false,
-            detail: "Forces the experimental Solarium 'Intelligence' rendering features (adaptive, machine-driven effects). New in iOS 27: the key sits in the DesignLibrary recipe table, but its visible effect is not device-proven on iOS 27.",
+            detail: "Forces the experimental Solarium 'Intelligence' rendering features (adaptive, machine-driven effects). New in iOS 27: the key sits in the DesignLibrary recipe table.",
             multiValues: nil
         ),
         TweakSpec(
@@ -136,7 +136,7 @@ enum TweakCatalog {
             iphoneOnly: false,
             ipadOnly: false,
             disabled: false,
-            detail: "Enables the enhanced specular (highlight and reflection) rendering pass. New in iOS 27: the key sits in the DesignLibrary recipe table, but its visible effect is not device-proven on iOS 27.",
+            detail: "Enables the enhanced specular (highlight and reflection) rendering pass. New in iOS 27: the key sits in the DesignLibrary recipe table.",
             multiValues: nil
         ),
         TweakSpec(
@@ -2442,7 +2442,7 @@ enum TweakCatalog {
             iphoneOnly: false,
             ipadOnly: false,
             disabled: false,
-            detail: "Turns off the cascade animation that flies Home Screen icons in when the Home Screen appears. The same key WorkSlop Desktop writes; not device-proven yet.",
+            detail: "Turns off the cascade animation that flies Home Screen icons in when the Home Screen appears. The same key WorkSlop Desktop writes.",
             multiValues: nil
         ),
         TweakSpec(
