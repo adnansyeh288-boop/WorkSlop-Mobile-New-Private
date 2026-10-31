@@ -37,6 +37,42 @@ struct SettingsView: View {
             }
 
             Section {
+                LabeledContent("iOS 16", value: "Full access")
+                Text("16.0 (20A362) – 16.7.16 (20H392).")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                LabeledContent("iOS 17", value: "Full access")
+                Text("17.0 (21A329) – 17.7.x (~21H221).")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                LabeledContent("iOS 18", value: "Full access")
+                Text("18.0 (22A3354) – 18.7.x (22H20 – 22H384).")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                LabeledContent("iOS 26", value: "Full access")
+                Text("26.0 (23A341, preinstall 23A330) – 26.7.2 (23H128), including 26.6.1 (23G83), 26.6.2 (23G90), 26.7 (23H24), 26.7.1 (23H30).")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                LabeledContent("iOS 27.0 – 27.0.1", value: "Potential Supported")
+                Text("27.0 (24A437), 27.0.1 (24A446). Adjusted per WorkSlop's iOS 27 gates.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                LabeledContent("iOS 27.2 beta 1 – beta 2", value: "Partially Supported")
+                Text("Beta 1 (24B5084k), beta 2 (24B5089g).")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                LabeledContent("iOS 27.2 beta 3 and later", value: "Patched")
+                Text("AirCard channel closed; PosterBoard via AirCard is blocked.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                Text("Per-feature blocks still apply — for example, PosterBoard via AirCard runs only on iOS 26.6.1 – 27.2 beta 2. This app itself requires iOS 26.0 or later to install; lines below 26 describe the support scope.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            } header: {
+                Text("Supported iOS")
+            }
+
+            Section {
                 Toggle("Skip Setup", isOn: $skipSetupEnabled)
                     .onChange(of: skipSetupEnabled) { _, newValue in
                         SkipSetupSettings.shared.setSkipSetup(newValue)
