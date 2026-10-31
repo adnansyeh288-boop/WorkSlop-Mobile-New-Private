@@ -109,7 +109,13 @@ struct ApplyView: View {
                 // `methodRaw` the picker used to write. Selection state,
                 // preflight, gates and dispatch are untouched — only
                 // how the method is picked and displayed changes.
-                ForEach(ApplyMethod.allCases) { candidate in
+                // Get Backup File is NOT offered here (user order
+                // 2026-10-31): its engine code stays in the repo, but no
+                // UI card, no toggle, and no route may select it — a
+                // stray route into it would be dangerous now that All
+                // Data Backup owns the backup story. The stored-value
+                // redirect in `method` below is the second half of that.
+                ForEach(ApplyMethod.allCases.filter { $0 != .getBackupFile }) { candidate in
                     VStack(alignment: .leading, spacing: 8) {
                         HStack {
                             Text(LocalizedStringKey(candidate.label))
@@ -447,9 +453,13 @@ struct ApplyView: View {
     // MARK: - State
 
     /// The selected Apply method (persisted as `methodRaw`).
-    /// An unknown stored value falls back to `.normal`.
+    /// An unknown stored value falls back to `.normal` — and so does a
+    /// stored `.getBackupFile` value from before its UI was removed
+    /// (2026-10-31): nothing that can still hold that raw value may
+    /// reactivate the method through this view.
     private var method: ApplyMethod {
-        ApplyMethod(rawValue: methodRaw) ?? .normal
+        let stored = ApplyMethod(rawValue: methodRaw) ?? .normal
+        return stored == .getBackupFile ? .normal : stored
     }
 
     private var hasStagedContent: Bool {

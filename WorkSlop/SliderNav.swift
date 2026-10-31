@@ -2,9 +2,10 @@ import SwiftUI
 
 /// The two-slider navigation (owner's design, 2026-10-22): the old
 /// All Tweaks menu is gone. A glass slider under each page's header
-/// carries the top group (Home, Liquid Glass, Recommend, SpringBoard,
-/// Icon Themes) and a floating glass slider at the bottom carries
-/// Icon Themes, Apple Internal, Status Bar, Daemons, PosterBoard.
+/// carries the top group (Home, Liquid Glass, SpringBoard,
+/// Icon Themes — Recommend removed 2026-10-31) and a floating glass
+/// slider at the bottom carries Icon Themes, Apple Internal,
+/// Status Bar (hidden on iOS 27, 2026-10-31), Daemons, PosterBoard.
 ///
 /// This file is pure chrome: it switches which EXISTING page is on
 /// screen. Every page keeps its own SkyBackground and its own stores;
@@ -73,8 +74,23 @@ enum MainPage: Hashable, CaseIterable {
         }
     }
 
-    static let topGroup: [MainPage] = [.home, .liquidGlass, .recommend, .springBoard, .iconThemes]
-    static let bottomGroup: [MainPage] = [.iconThemes, .appleInternal, .statusBar, .daemons, .posterBoard]
+    /// Top slider. The Recommend pill is GONE (user order 2026-10-31:
+    /// delete the Recommend menu — its tweaks already exist as
+    /// individual switches in Daemons). The `.recommend` page case
+    /// remains in the enum only so an already-selected page cannot
+    /// crash the shell switch; no slider pill can reach it.
+    static let topGroup: [MainPage] = [.home, .liquidGlass, .springBoard, .iconThemes]
+
+    /// Bottom slider. The Status Bar pill is hidden on iOS 27 (user
+    /// order 2026-10-31: delete the iOS 27 Status Bar MENU only — the
+    /// engine code is shared with iOS 26 and stays).
+    static var bottomGroup: [MainPage] {
+        var pages: [MainPage] = [.iconThemes, .appleInternal, .statusBar, .daemons, .posterBoard]
+        if DeviceInfo.iosVersion.major >= 27 {
+            pages.removeAll { $0 == .statusBar }
+        }
+        return pages
+    }
 }
 
 /// Clearances so a page's list can scroll under the floating header

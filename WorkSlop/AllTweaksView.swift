@@ -3,21 +3,31 @@ import SwiftUI
 /// All Tweaks: one row per tweak group. Tapping a row opens that
 /// group's tweak options as a plain list.
 struct AllTweaksView: View {
-    private let groups: [TweakGroup] = [
-        TweakGroup(id: "Liquid Glass", icon: "sparkles",
-                   footer: "Partial restore on iOS 26; on iOS 27 a protective backup is taken first, then the modified backup is restored."),
-        TweakGroup(id: "Status Bar", icon: "antenna.radiowaves.left.and.right",
-                   footer: "Carrier name, fake 5G, signal bars, custom time text and per-item show/hide — written by the status bar override engine and delivered with Apply."),
-        TweakGroup(id: "SpringBoard", icon: "square.grid.2x2", footer: nil),
-        TweakGroup(id: "Daemons", icon: "gearshape.2",
-                   footer: "Daemon toggles stage the same disabled-daemons list the desktop manages."),
-        TweakGroup(id: "Recommended", icon: "star",
-                   footer: "The desktop one-tap Recommended analytics set, as individual switches."),
-        TweakGroup(id: "Apple Internal", icon: "hammer", footer: nil),
-        TweakGroup(id: "PosterBoard", icon: "rectangle.on.rectangle", footer: nil),
-        TweakGroup(id: "Custom Icons", icon: "apps.iphone",
-                   footer: "The iOS 18 icon pack by catwithabaloon, delivered as Home Screen web clips — the original app icons are never modified."),
-    ]
+    /// Groups shown in the list. Two user orders 2026-10-31 shape it:
+    /// - Status Bar is REMOVED from the menu on iOS 27 (menu only — the
+    ///   engine code is shared with iOS 26 and is NOT deleted).
+    /// - The Recommended group is removed entirely; its one switch
+    ///   (dm-recommended) was a bundle of daemon toggles that already
+    ///   exist individually in the Daemons group, so nothing is lost.
+    private var groups: [TweakGroup] {
+        var list: [TweakGroup] = [
+            TweakGroup(id: "Liquid Glass", icon: "sparkles",
+                       footer: "Partial restore on iOS 26; on iOS 27 a protective backup is taken first, then the modified backup is restored."),
+            TweakGroup(id: "SpringBoard", icon: "square.grid.2x2", footer: nil),
+            TweakGroup(id: "Daemons", icon: "gearshape.2",
+                       footer: "Daemon toggles stage the same disabled-daemons list the desktop manages."),
+            TweakGroup(id: "Apple Internal", icon: "hammer", footer: nil),
+            TweakGroup(id: "PosterBoard", icon: "rectangle.on.rectangle", footer: nil),
+            TweakGroup(id: "Custom Icons", icon: "apps.iphone",
+                       footer: "The iOS 18 icon pack by catwithabaloon, delivered as Home Screen web clips — the original app icons are never modified."),
+        ]
+        if DeviceInfo.iosVersion.major < 27 {
+            list.insert(TweakGroup(id: "Status Bar", icon: "antenna.radiowaves.left.and.right",
+                                   footer: "Carrier name, fake 5G, signal bars, custom time text and per-item show/hide — written by the status bar override engine and delivered with Apply."),
+                        at: 1)
+        }
+        return list
+    }
 
     var body: some View {
         ZStack {
@@ -211,7 +221,7 @@ struct TweakListView: View {
                     } header: {
                         Text("PosterBoard Apply & Remove")
                     } footer: {
-                        Text("PosterBoard runs through a protective backup and restore, on iOS 26 and 27. It never rides general Apply.")
+                        Text("Wallpapers apply directly through AirCard (iOS 26.6.1–27.2 beta 2). Reset/Remove still uses WorkSlop's backup/restore code. It never rides general Apply.")
                     }
                 }
             }

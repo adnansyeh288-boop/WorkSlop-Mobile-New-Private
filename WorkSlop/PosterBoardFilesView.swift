@@ -17,7 +17,7 @@ struct PosterBoardFilesView: View {
             } header: {
                 Text("PosterBoard Apply & Remove")
             } footer: {
-                Text("PosterBoard runs through a protective backup and restore, on iOS 26 and 27. It never rides general Apply.")
+                Text("Wallpapers apply directly through AirCard (iOS 26.6.1–27.2 beta 2). Reset/Remove still uses WorkSlop's backup/restore code. It never rides general Apply.")
             }
 
             Section {
@@ -117,12 +117,16 @@ enum TendiesStore {
     }
 }
 
-// MARK: - PosterBoard's own Apply and Remove (PosterBoard fix, 2026-10-24)
+// MARK: - PosterBoard's own Apply and Remove (routed 2026-10-31)
 //
 // Two menus, both in the PosterBoard area (this page and the PosterBoard
-// tweak list), both running the dedicated `applyPosterBoardOnly` engine
-// entry through the original Nugget backup/restore method — never
-// general Apply, never iOS 27 Partial Restore, never AirLift.
+// tweak list). Routing since 2026-10-31 (user order): wallpaper tendies
+// go DIRECTLY through the AirCard channel (`PosterBoardAirlift`, ported
+// from the forked AirCard-iOS repo), gated to iOS 26.6.1–27.2 beta 2 —
+// never general Apply, never iOS 27 Partial Restore, never backup/restore.
+// Reset/Remove has no AirCard equivalent in the fork, so it stays on
+// WorkSlop's existing backup/restore code, unchanged (user order
+// 2026-10-31: current WorkSlop code can do Remove, leave it alone).
 //
 // Apply keeps the staged-toggle selection model (D1): it runs exactly
 // what is staged — `pb-tendies` (imported .tendies, capped) and/or
@@ -192,7 +196,7 @@ struct PosterBoardActionsView: View {
             // MARK: Apply
             Text("Apply PosterBoard")
                 .font(.headline)
-            Text("Delivers what is staged, through a protective backup and restore. Reboot the device when it finishes.")
+            Text("Wallpapers deliver directly through AirCard (iOS 26.6.1–27.2 beta 2). A staged reset still goes through backup/restore. Reboot the device when it finishes if the respring did not pick the change up.")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
             Text(applySummary)
@@ -333,6 +337,33 @@ struct PosterBoardActionsView: View {
             let identity = await DeviceIdentity.read()
             let version = identity.version.isEmpty ? DeviceInfoEx.fullVersion : identity.version
             do {
+                // Routing (user order 2026-10-31): wallpaper tendies go
+                // DIRECTLY through the AirCard channel (PosterBoardAirlift),
+                // never through backup/restore. Reset/Remove has no AirCard
+                // equivalent in the fork, so it stays on WorkSlop's existing
+                // backup/restore code, unchanged — as does any run carrying
+                // a video plan or a full reset, which the AirCard port does
+                // not implement. A tendies run outside the AirCard gate
+                // (iOS 26.6.1–27.2 beta 2) is refused, not silently rerouted
+                // to the old path: "only" means only.
+                if !pbSelection.tendies.isEmpty
+                    && pbSelection.resetModes.isEmpty
+                    && pbSelection.video == nil
+                    && !pbSelection.fullReset {
+                    try await PosterBoardAirlift.apply(
+                        tendies: pbSelection.tendies,
+                        deviceVersion: version,
+                        deviceBuild: DeviceInfoEx.buildNumber,
+                        log: { AppLog.write($0) })
+                    await MainActor.run {
+                        running = false
+                        outcome = ([NSLocalizedString(
+                            "PosterBoard applied via AirCard — open Lock Screen settings or long-press the lock screen to choose the new wallpaper.", comment: "")]
+                            + notes).joined(separator: " ")
+                        outcomeIsError = false
+                    }
+                    return
+                }
                 try await GoldenNuggetEngine.shared.applyPosterBoardOnly(pbSelection, deviceVersion: version)
                 await MainActor.run {
                     running = false
