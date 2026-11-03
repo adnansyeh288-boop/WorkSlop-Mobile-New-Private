@@ -1,3 +1,4 @@
+import PhotosUI
 import SwiftUI
 import UniformTypeIdentifiers
 
@@ -9,6 +10,8 @@ struct PosterBoardFilesView: View {
     @State private var importing = false
     @State private var note: String?
     @State private var files: [String] = TendiesStore.list(kind: "Tendies")
+    @State private var photoItem: PhotosPickerItem?
+    @State private var generating = false
 
     var body: some View {
         List {
@@ -43,6 +46,28 @@ struct PosterBoardFilesView: View {
                 Text("Imported files ride the PosterBoard page's own Apply when the Tendies toggle is staged. One apply carries at most 5 files and 10 descriptors in total — files past the limit stay here for a later apply and are named in the apply log.")
             }
 
+            Section {
+                PhotosPicker(selection: $photoItem, matching: .images) {
+                    Label("Choose photo", systemImage: "photo")
+                }
+                .accessibilityIdentifier("pb-photo-picker")
+                Button("Generate .tendies (square at bottom)") { generateFromPhoto() }
+                    .accessibilityIdentifier("pb-generate")
+                    .disabled(photoItem == nil || generating)
+                if generating {
+                    HStack(spacing: 8) {
+                        ProgressView()
+                        Text("Generating — rendering the square and packing the tendies.")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+            } header: {
+                Text("Generate from photo")
+            } footer: {
+                Text("The photo is centre-cropped to a square, packed as a .tendies file, and listed above with the imports. It then applies exactly like an imported file: stage the Tendies toggle and use Apply PosterBoard. The square is forced to the bottom of the lock screen; what shows above it is what a device test will confirm.")
+            }
+
             if let note {
                 Section {
                     Text(note)
@@ -72,6 +97,27 @@ struct PosterBoardFilesView: View {
                     : NSLocalizedString("Nothing imported - this table takes .tendies only.", comment: "")
             case .failure:
                 note = NSLocalizedString("Import cancelled.", comment: "")
+            }
+        }
+    }
+
+    /// Photo → square → .tendies, off the main thread: the render,
+    /// the descriptor build and the zip all run in the task, and only
+    /// the list refresh and the note touch the UI afterwards.
+    private func generateFromPhoto() {
+        guard let item = photoItem, !generating else { return }
+        generating = true
+        Task {
+            defer { generating = false }
+            do {
+                guard let image = await item.loadAirCardImage() else {
+                    throw GoldenNuggetError("The picked photo could not be loaded.")
+                }
+                let name = try PosterBoardPhotoTendie.generate(from: image)
+                files = TendiesStore.list(kind: "Tendies")
+                note = String(format: NSLocalizedString("Generated %@. Stage the Tendies toggle, then use Apply PosterBoard above.", comment: ""), name)
+            } catch {
+                note = String(format: NSLocalizedString("Generate failed: %@", comment: ""), error.localizedDescription)
             }
         }
     }

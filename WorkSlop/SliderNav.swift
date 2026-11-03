@@ -85,7 +85,7 @@ enum MainPage: Hashable, CaseIterable {
     /// order 2026-10-31: delete the iOS 27 Status Bar MENU only — the
     /// engine code is shared with iOS 26 and stays).
     static var bottomGroup: [MainPage] {
-        var pages: [MainPage] = [.iconThemes, .appleInternal, .statusBar, .daemons, .posterBoard]
+        var pages: [MainPage] = [.appleInternal, .statusBar, .daemons, .posterBoard]
         if DeviceInfo.iosVersion.major >= 27 {
             pages.removeAll { $0 == .statusBar }
         }
