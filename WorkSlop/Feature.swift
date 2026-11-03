@@ -415,37 +415,37 @@ enum FeatureCatalog {
         // display order only — staging and delivery do not read it.
         Feature(id: "lg-force-fallback", title: "Force Solarium Fallback",
                 subtitle: "SolariumForceFallback", section: "Liquid Glass",
-                route: .partialRestore, window: ios27Only),
+                route: .partialRestore, window: ios26Only),
         Feature(id: "lg-disallow-clock", title: "Disallow Glass on LS Clock",
                 subtitle: "SBDisallowGlassTime", section: "Liquid Glass",
-                route: .partialRestore, window: ios27Only),
+                route: .partialRestore, window: ios26Only),
         Feature(id: "lg-disable-dock", title: "Disable Glass on Dock",
                 subtitle: "SBDisableGlassDock", section: "Liquid Glass",
-                route: .partialRestore, window: ios27Only),
+                route: .partialRestore, window: gnLine),
         Feature(id: "lg-flat-icons", title: "Flat Icons Everywhere",
                 subtitle: "SBUseFlatIconsEverywhere", section: "Liquid Glass",
-                route: .partialRestore, window: ios27Only),
+                route: .partialRestore, window: ios26Only),
         Feature(id: "lg-disable-widget-specular", title: "Disable Widget Specular",
                 subtitle: "SBDisableWidgetSpecular", section: "Liquid Glass",
-                route: .partialRestore, window: ios27Only),
+                route: .partialRestore, window: ios26Only),
         Feature(id: "lg-disable-dock-specular", title: "Disable Dock Specular",
                 subtitle: "SBDisableDockSpecular", section: "Liquid Glass",
-                route: .partialRestore, window: ios27Only),
+                route: .partialRestore, window: ios26Only),
         Feature(id: "lg-disable-folder-specular", title: "Disable Folder Specular",
                 subtitle: "SBDisableFolderSpecular", section: "Liquid Glass",
-                route: .partialRestore, window: ios27Only),
+                route: .partialRestore, window: ios26Only),
         Feature(id: "lg-exclude-clear-shadows", title: "Exclude Clear Glass Shadows",
                 subtitle: "SBExcludeAllClearGlassShadows", section: "Liquid Glass",
-                route: .partialRestore, window: ios27Only),
+                route: .partialRestore, window: ios26Only),
         Feature(id: "lg-disable-refraction", title: "Disable Outer Refraction",
                 subtitle: "SolariumDisableOuterRefraction", section: "Liquid Glass",
-                route: .partialRestore, window: ios27Only),
+                route: .partialRestore, window: ios26Only),
         Feature(id: "lg-disable-hdr", title: "Disable Solarium HDR",
                 subtitle: "SolariumAllowHDR = false", section: "Liquid Glass",
-                route: .partialRestore, window: ios27Only),
+                route: .partialRestore, window: ios26Only),
         Feature(id: "lg-disable-specular-motion", title: "Disable Specular Motion",
                 subtitle: "SBDisableSpecularEverywhereUsingLSSAssertion", section: "Liquid Glass",
-                route: .partialRestore, window: ios27Only),
+                route: .partialRestore, window: gnLine),
         Feature(id: "lg-disable-specular-everywhere", title: "Disable Specular Everywhere",
                 subtitle: "SBDisableSpecularEverywhere", section: "Liquid Glass",
                 route: .partialRestore, window: ios27Only),
@@ -454,34 +454,34 @@ enum FeatureCatalog {
                 route: .partialRestore, window: ios27Only),
         Feature(id: "lg-disallow-lockscreen", title: "Disallow Glass on Lock Screen",
                 subtitle: "SBDisallowGlassLockScreen", section: "Liquid Glass",
-                route: .partialRestore, window: ios27Only),
+                route: .partialRestore, window: gnLine),
         Feature(id: "lg-ios18-lockscreen-look", title: "iOS 18 Lock Screen Look",
                 subtitle: "SBDisallowGlassButtons", section: "Liquid Glass",
-                route: .partialRestore, window: ios27Only),
+                route: .partialRestore, window: ios26Only),
         Feature(id: "lg-highlight-white", title: "White Glass Highlight",
                 subtitle: "SolariumHighlightWhite", section: "Liquid Glass",
-                route: .partialRestore, window: ios27Only),
+                route: .partialRestore, window: ios26Only),
         Feature(id: "lg-background-filter", title: "Solarium Background Filter",
                 subtitle: "SolariumBackgroundFilter", section: "Liquid Glass",
-                route: .partialRestore, window: ios27Only),
+                route: .partialRestore, window: ios26Only),
         Feature(id: "lg-display-angle", title: "Solarium Use Display Angle",
                 subtitle: "SolariumUseDisplayAngle", section: "Liquid Glass",
-                route: .partialRestore, window: ios27Only),
+                route: .partialRestore, window: ios26Only),
         Feature(id: "lg-exclude-search-shadow", title: "Exclude Search Shadow",
                 subtitle: "SBExcludeSearchShadow", section: "Liquid Glass",
-                route: .partialRestore, window: ios27Only),
+                route: .partialRestore, window: ios26Only),
         Feature(id: "lg-exclude-dock-shadow", title: "Exclude Dock Shadow",
                 subtitle: "SBExcludeDockShadow", section: "Liquid Glass",
-                route: .partialRestore, window: ios27Only),
+                route: .partialRestore, window: ios26Only),
         Feature(id: "lg-floating-bg-fills", title: "Floating Content Background Fills",
                 subtitle: "UISolariumFloatingContentViewEnableBackgroundFills", section: "Liquid Glass",
-                route: .partialRestore, window: ios27Only),
+                route: .partialRestore, window: ios26Only),
         Feature(id: "lg-disable-solarium-swiftui", title: "Disable Solarium (SwiftUI)",
                 subtitle: "com.apple.SwiftUI.DisableSolarium", section: "Liquid Glass",
                 route: .partialRestore, window: ios26Only),
         Feature(id: "lg-legibility-2", title: "Glass Legibility Value 2",
                 subtitle: "UIViewGlassLegibilitySetting = 2 (UIKit)", section: "Liquid Glass",
-                route: .partialRestore, window: ios27Only),
+                route: .partialRestore, window: ios26Only),
         Feature(id: "lg-corner-radius", title: "Flat Square Corners",
                 subtitle: "SolariumCornerRadius — a number you set (0 = square) + InsetsAndCornerRadiusEnabled", section: "Liquid Glass",
                 route: .partialRestore, window: ios26Only),
@@ -619,48 +619,34 @@ enum FeatureCatalog {
         bySection[section] ?? []
     }
 
-    /// The SEPARATE iOS 27 Liquid Glass menu (step 2). iOS 27 uses a
-    /// different method from iOS 26 — per-component DesignLibrary /
-    /// SpringBoard material keys, not a global disable — so the 27
-    /// menu is its own explicit set, never the 26 list filtered at
-    /// render time. The iOS 26 menu is untouched: on iOS 26 the page
-    /// still renders `features(in:)` exactly as before. Membership
-    /// rule, applied uniformly: a key is in only when the iOS 27
-    /// firmware gives it a structure-verified home (SpringBoard
-    /// defaults table, DesignLibrary recipe table, UIKit family, or
-    /// IconRendering copy). Keys with no proven reader on 27, and
-    /// keys with no standalone defaults token on 27, are out — they
-    /// are capped at 26.99 in the catalog, so no path (menu,
-    /// compiler, preset import) can stage them on 27. Every row in
+    /// The SEPARATE iOS 27 Liquid Glass menu (v5 lockdown). On
+    /// iOS 27 the page shows ONLY this set, never the 26 list
+    /// filtered at render time. Membership is exactly the proven
+    /// three (Lock Screen, Dock, reflections — the tweaks that
+    /// survived the user's own 26.6.1 → 27 update) plus the newest
+    /// iOS 27-native candidates. The old v4 keys are OUT: they do
+    /// not work on 27, so they are capped at 26.99 in the catalog
+    /// and locked to iOS 26 in the feature windows — no path
+    /// (menu, compiler, preset import) can stage them on 27. The
+    /// bounds are also the delivery adjustment: the compiler
+    /// (`TweakCompiler`) skips incompatible specs on BOTH the
+    /// Normal-method protective backup and the iOS 27 partial
+    /// restore, and all eight rows here write to
+    /// `.GlobalPreferences`, i.e. ManagedPreferencesDomain, which
+    /// the partial-restore whitelist already allows — so the eight
+    /// stay stageable on 27 through both methods. Every row in
     /// this set still carries the same honesty caption in the UI:
     /// reader-verified is not device-proven, and no row here is
-    /// device-proven on iOS 27 yet.
+    /// device-proven on iOS 27 yet except the proven three.
     static let liquidGlass27IDs: [String] = [
-        "lg-force-fallback",
-        "lg-disable-dock",
         "lg-disallow-lockscreen",
-        "lg-disallow-clock",
-        "lg-ios18-lockscreen-look",
-        "lg-flat-icons",
-        "lg-disable-widget-specular",
-        "lg-disable-dock-specular",
-        "lg-disable-folder-specular",
-        "lg-exclude-clear-shadows",
-        "lg-exclude-search-shadow",
-        "lg-exclude-dock-shadow",
-        "lg-disable-refraction",
-        "lg-disable-hdr",
+        "lg-disable-dock",
         "lg-disable-specular-motion",
-        "lg-disable-specular-everywhere",
-        "lg-blurr-motion",
-        "lg-highlight-white",
-        "lg-background-filter",
-        "lg-display-angle",
-        "lg-floating-bg-fills",
-        "lg-legibility-2",
-        "lg-disable-compact-chrome",
-        "lg-force-enhanced-speculars",
         "lg-force-intelligence",
+        "lg-force-enhanced-speculars",
+        "lg-disable-compact-chrome",
+        "lg-blurr-motion",
+        "lg-disable-specular-everywhere",
     ]
 
     /// The 27 menu in catalog order (the explicit id list above is

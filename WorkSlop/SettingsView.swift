@@ -103,26 +103,13 @@ struct SettingsView: View {
                     .foregroundStyle(.secondary)
                 Link("Read the full license (AGPL-3.0)",
                      destination: URL(string: "https://www.gnu.org/licenses/agpl-3.0.html")!)
-                Text("Upstream licenses — what each part of this app runs under, and what it does:")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                LabeledContent("Normal method engine (iOS 27)", value: "AGPL-3.0")
-                Text("The iOS 27 apply path: protective backup, modified restore, plus WorkSlop's own SQLite root logging on top.")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                LabeledContent("PosterBoard Apply, passcode themes, wallet skins", value: "MIT")
-                Text("Ported from the AirCard-iOS fork: PosterBoard flashing over AirLift, the passcode theme slicer, and wallet skins.")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                LabeledContent("PosterBoard backup/restore", value: "AGPL-3.0")
-                Text("The PosterBoard backup and restore path, ported from upstream.")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                LabeledContent("Photo to .tendies format", value: "MIT")
-                Text("The .tendies pack layout the photo generator writes follows the open-source CAPlayground editor's export format.")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                Text("Everything else in this app is WorkSlop's own code, under the app's AGPL-3.0 above.")
+                NavigationLink {
+                    UpstreamView()
+                } label: {
+                    Text("Upstream")
+                }
+                .accessibilityIdentifier("nav-upstream")
+                Text("One page for the parts of WorkSlop that come from other projects: what each one does here, and the license it runs under.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             } header: {

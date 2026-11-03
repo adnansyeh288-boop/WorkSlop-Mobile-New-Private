@@ -129,6 +129,9 @@ struct SliderBar: View {
     let pages: [MainPage]
     @Binding var selection: MainPage
     @Namespace private var pillNS
+    /// Dark Mode: the unselected label was a fixed dark blue, which
+    /// vanishes on the dark sky — it follows the appearance now.
+    @Environment(\.colorScheme) private var colorScheme
 
     /// The liquid spring: quick response, low damping — the pill
     /// overshoots a touch and settles, like glass finding its shape.
@@ -164,6 +167,8 @@ struct SliderBar: View {
                             }
                             .foregroundStyle(selection == page
                                              ? Color.black
+                                             : colorScheme == .dark
+                                             ? Color(red: 0.75, green: 0.85, blue: 1.0)
                                              : Color(red: 0.07, green: 0.23, blue: 0.38))
                             .contentShape(Capsule())
                         }

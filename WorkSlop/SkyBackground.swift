@@ -13,6 +13,11 @@ import UIKit
 /// uses real elapsed time, so it never drifts or stutters when the
 /// main thread is busy.
 struct SkyBackground: View {
+    /// Dark Mode: the drifting-apple animation is untouched — only
+    /// the sky behind it follows the system appearance, so the app
+    /// is readable with Dark Mode on. The light-blue apples read as
+    /// a soft glow on the dark sky, same motion, same images.
+    @Environment(\.colorScheme) private var colorScheme
     private let floaters: [SkyFloater]
 
     init() {
@@ -37,7 +42,9 @@ struct SkyBackground: View {
                 }
             }
         }
-        .background(Color(red: 0xF2 / 255.0, green: 0xF7 / 255.0, blue: 1.0))
+        .background(colorScheme == .dark
+                    ? Color(red: 0x0B / 255.0, green: 0x12 / 255.0, blue: 0x20 / 255.0)
+                    : Color(red: 0xF2 / 255.0, green: 0xF7 / 255.0, blue: 1.0))
         .ignoresSafeArea()
     }
 

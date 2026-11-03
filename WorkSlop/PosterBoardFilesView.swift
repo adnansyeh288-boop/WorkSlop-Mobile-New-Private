@@ -47,6 +47,17 @@ struct PosterBoardFilesView: View {
             }
 
             Section {
+                Text("A flat, iOS 18-style lock screen: a square photo poster forced flat at the bottom of the lock screen, sitting past the fluid glass line instead of blending into it. No glass, no depth tricks — just the photo, square, at the bottom.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                Text("How to get it: use Generate from photo below. Your photo is centre-cropped to a square and forced to the bottom when the .tendies is built. A .tendies file you import by hand is different: it applies exactly as it was made, with no forcing — that one stays normal.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            } header: {
+                Text("iOS 18 Flat Lock Screen")
+            }
+
+            Section {
                 PhotosPicker(selection: $photoItem, matching: .images) {
                     Label("Choose photo", systemImage: "photo")
                 }
