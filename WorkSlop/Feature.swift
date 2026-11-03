@@ -512,6 +512,36 @@ enum FeatureCatalog {
         Feature(id: "lg-force-intelligence", title: "Force Solarium Intelligence (iOS 27)",
                 subtitle: "SolariumForceIntelligence", section: "Liquid Glass",
                 route: .partialRestore, window: ios27Only),
+        Feature(id: "lg-allow-hdr", title: "Allow Solarium HDR",
+                subtitle: "SolariumAllowHDR = true", section: "Liquid Glass",
+                route: .partialRestore, window: ios27Only),
+        Feature(id: "lg-live-tuning", title: "Solarium Live Tuning",
+                subtitle: "SolariumLiveTuning", section: "Liquid Glass",
+                route: .partialRestore, window: ios27Only),
+        Feature(id: "lg-calistoga-large-refraction", title: "Large Refraction (Calistoga)",
+                subtitle: "CalistogaLargeRefraction", section: "Liquid Glass",
+                route: .partialRestore, window: ios27Only),
+        Feature(id: "lg-calistoga-regular-clearer", title: "Regular Tier Clearer (Calistoga)",
+                subtitle: "CalistogaRegularClearer", section: "Liquid Glass",
+                route: .partialRestore, window: ios27Only),
+        Feature(id: "lg-calistoga-backdrop-blur", title: "Backdrop Margin Includes Blur (Calistoga)",
+                subtitle: "CalistogaBackdropMarginIncludesBlur", section: "Liquid Glass",
+                route: .partialRestore, window: ios27Only),
+        Feature(id: "lg-calistoga-luma-tracking", title: "Allow Luma Tracking (Calistoga)",
+                subtitle: "CalistogaAllowLumaTracking", section: "Liquid Glass",
+                route: .partialRestore, window: ios27Only),
+        Feature(id: "lg-calistoga-sidebar-opacity", title: "Sidebar Accent Opacity (Calistoga)",
+                subtitle: "CalistogaSidebarAccentOpacity", section: "Liquid Glass",
+                route: .partialRestore, window: ios27Only),
+        Feature(id: "lg-calistoga-backdrop-scale", title: "Perceptual Backdrop Scale (Calistoga)",
+                subtitle: "CalistogaPerceptualBackdropScale", section: "Liquid Glass",
+                route: .partialRestore, window: ios27Only),
+        Feature(id: "lg-calistoga-keyboard-glass", title: "Keyboard Glass (Calistoga)",
+                subtitle: "CalistogaKeyboardGlass", section: "Liquid Glass",
+                route: .partialRestore, window: ios27Only),
+        Feature(id: "lg-calistoga-camera-glass", title: "Camera Glass (Calistoga)",
+                subtitle: "CalistogaCameraGlass", section: "Liquid Glass",
+                route: .partialRestore, window: ios27Only),
 
         // --- SpringBoard (desktop SpringBoard section) ---
         Feature(id: "sb-watchos-pairing", title: "Allow pairing with any watchOS version",
@@ -631,9 +661,9 @@ enum FeatureCatalog {
     /// bounds are also the delivery adjustment: the compiler
     /// (`TweakCompiler`) skips incompatible specs on BOTH the
     /// Normal-method protective backup and the iOS 27 partial
-    /// restore, and all eight rows here write to
+    /// restore, and all eighteen rows here write to
     /// `.GlobalPreferences`, i.e. ManagedPreferencesDomain, which
-    /// the partial-restore whitelist already allows — so the eight
+    /// the partial-restore whitelist already allows — so the eighteen
     /// stay stageable on 27 through both methods. Every row in
     /// this set still carries the same honesty caption in the UI:
     /// reader-verified is not device-proven, and no row here is
@@ -647,6 +677,16 @@ enum FeatureCatalog {
         "lg-disable-compact-chrome",
         "lg-blurr-motion",
         "lg-disable-specular-everywhere",
+        "lg-allow-hdr",
+        "lg-live-tuning",
+        "lg-calistoga-large-refraction",
+        "lg-calistoga-regular-clearer",
+        "lg-calistoga-backdrop-blur",
+        "lg-calistoga-luma-tracking",
+        "lg-calistoga-sidebar-opacity",
+        "lg-calistoga-backdrop-scale",
+        "lg-calistoga-keyboard-glass",
+        "lg-calistoga-camera-glass",
     ]
 
     /// The 27 menu in catalog order (the explicit id list above is

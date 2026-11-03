@@ -349,6 +349,25 @@ enum TweakCatalog {
             multiValues: nil
         ),
         TweakSpec(
+            id: "AllowSolariumHDR",
+            section: .liquidGlass,
+            title: "Allow Solarium HDR",
+            location: .globalPreferences,
+            key: "SolariumAllowHDR",
+            value: .bool(true),
+            kind: .toggle,
+            minValue: 0.0,
+            maxValue: 999.0,
+            step: 1.0,
+            minVersion: "27.0",
+            maxVersion: nil,
+            iphoneOnly: false,
+            ipadOnly: false,
+            disabled: false,
+            detail: "Allows HDR tone-mapping in the Solarium renderer (the inverse of Disable Solarium HDR). Unverified on-device.",
+            multiValues: nil
+        ),
+        TweakSpec(
             id: "DisableWidgetSpecular",
             section: .liquidGlass,
             title: "Disable Widget Specular",
