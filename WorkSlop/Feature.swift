@@ -542,6 +542,48 @@ enum FeatureCatalog {
         Feature(id: "lg-calistoga-camera-glass", title: "Camera Glass (Calistoga)",
                 subtitle: "CalistogaCameraGlass", section: "Liquid Glass",
                 route: .partialRestore, window: ios27Only),
+        Feature(id: "lg-blur-fill", title: "Blur Fill Experiment",
+                subtitle: "blurFillExperiment", section: "Liquid Glass",
+                route: .partialRestore, window: ios27Only),
+        Feature(id: "lg-stacked-max-depth", title: "Stacked Container Max Depth",
+                subtitle: "UISolariumStackedImageContainerDefaultMaxDepth", section: "Liquid Glass",
+                route: .partialRestore, window: ios27Only),
+        Feature(id: "lg-stacked-rotation-x", title: "Stacked Container Rotation X",
+                subtitle: "UISolariumStackedImageContainerDefaultRotationX", section: "Liquid Glass",
+                route: .partialRestore, window: ios27Only),
+        Feature(id: "lg-stacked-rotation-y", title: "Stacked Container Rotation Y",
+                subtitle: "UISolariumStackedImageContainerDefaultRotationY", section: "Liquid Glass",
+                route: .partialRestore, window: ios27Only),
+        Feature(id: "lg-stacked-translation-x", title: "Stacked Container Translation X",
+                subtitle: "UISolariumStackedImageContainerDefaultTranslationX", section: "Liquid Glass",
+                route: .partialRestore, window: ios27Only),
+        Feature(id: "lg-stacked-translation-y", title: "Stacked Container Translation Y",
+                subtitle: "UISolariumStackedImageContainerDefaultTranslationY", section: "Liquid Glass",
+                route: .partialRestore, window: ios27Only),
+        Feature(id: "lg-stacked-depth-strength", title: "Stacked Container Depth Strength",
+                subtitle: "UISolariumStackedImageContainerModifyMaxDepthStrength", section: "Liquid Glass",
+                route: .partialRestore, window: ios27Only),
+        Feature(id: "lg-stacked-rotation-strength", title: "Stacked Container Rotation Strength",
+                subtitle: "UISolariumStackedImageContainerModifyRotationStrength", section: "Liquid Glass",
+                route: .partialRestore, window: ios27Only),
+        Feature(id: "lg-stacked-translation-strength", title: "Stacked Container Translation Strength",
+                subtitle: "UISolariumStackedImageContainerModifyTranslationStrength", section: "Liquid Glass",
+                route: .partialRestore, window: ios27Only),
+        Feature(id: "lg-stacked-parallax-strength", title: "Stacked Container Parallax Strength",
+                subtitle: "UISolariumStackedImageContainerModifyInnerParallaxScaleStrength", section: "Liquid Glass",
+                route: .partialRestore, window: ios27Only),
+        Feature(id: "lg-stacked-min-width", title: "Stacked Container Min Width",
+                subtitle: "UISolariumStackedImageContainerModifyTransformMinWidth", section: "Liquid Glass",
+                route: .partialRestore, window: ios27Only),
+        Feature(id: "lg-stacked-max-width", title: "Stacked Container Max Width",
+                subtitle: "UISolariumStackedImageContainerModifyTransformMaxWidth", section: "Liquid Glass",
+                route: .partialRestore, window: ios27Only),
+        Feature(id: "lg-stacked-min-height", title: "Stacked Container Min Height",
+                subtitle: "UISolariumStackedImageContainerModifyTransformMinHeight", section: "Liquid Glass",
+                route: .partialRestore, window: ios27Only),
+        Feature(id: "lg-stacked-max-height", title: "Stacked Container Max Height",
+                subtitle: "UISolariumStackedImageContainerModifyTransformMaxHeight", section: "Liquid Glass",
+                route: .partialRestore, window: ios27Only),
 
         // --- SpringBoard (desktop SpringBoard section) ---
         Feature(id: "sb-watchos-pairing", title: "Allow pairing with any watchOS version",
@@ -663,8 +705,10 @@ enum FeatureCatalog {
     /// Normal-method protective backup and the iOS 27 partial
     /// restore, and all eighteen rows here write to
     /// `.GlobalPreferences`, i.e. ManagedPreferencesDomain, which
-    /// the partial-restore whitelist already allows — so the eighteen
-    /// stay stageable on 27 through both methods. Every row in
+    /// the partial-restore whitelist already allows — so the
+    /// thirty-two rows below stay stageable on 27 through both
+    /// methods (all write to `.GlobalPreferences`).
+    /// Every row in
     /// this set still carries the same honesty caption in the UI:
     /// reader-verified is not device-proven, and no row here is
     /// device-proven on iOS 27 yet except the proven three.
@@ -687,6 +731,20 @@ enum FeatureCatalog {
         "lg-calistoga-backdrop-scale",
         "lg-calistoga-keyboard-glass",
         "lg-calistoga-camera-glass",
+        "lg-blur-fill",
+        "lg-stacked-max-depth",
+        "lg-stacked-rotation-x",
+        "lg-stacked-rotation-y",
+        "lg-stacked-translation-x",
+        "lg-stacked-translation-y",
+        "lg-stacked-depth-strength",
+        "lg-stacked-rotation-strength",
+        "lg-stacked-translation-strength",
+        "lg-stacked-parallax-strength",
+        "lg-stacked-min-width",
+        "lg-stacked-max-width",
+        "lg-stacked-min-height",
+        "lg-stacked-max-height",
     ]
 
     /// The 27 menu in catalog order (the explicit id list above is
