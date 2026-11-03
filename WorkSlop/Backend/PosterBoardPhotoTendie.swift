@@ -175,7 +175,7 @@ enum PosterBoardPhotoTendie {
         let saved = TendiesStore.dir(kind: "Tendies").appendingPathComponent(zipName)
         let parsed = try PosterBoardTendie(url: saved)
         guard parsed.descriptorCount == 1 else {
-            try? fm.removeItem(at: saved.path)
+            try? fm.removeItem(at: saved)
             throw GoldenNuggetError(
                 "The generated pack parsed back with \(parsed.descriptorCount) descriptors, not 1 — discarded.")
         }
