@@ -36,6 +36,12 @@ struct ApplyView: View {
     /// The run only starts from the confirm button, which arms the
     /// engine's one-shot Find My confirmation for that run.
     @State private var showFindMyAlert = false
+    /// Backup-encryption failure popup: set when a run dies on the
+    /// backup-encryption preflight (encryption ON, or the WillEncrypt
+    /// state unreadable). Big text, because testers do not read the
+    /// log. Nil for every other failure, and cleared at every run
+    /// start so a dismissed popup never reappears on its own.
+    @State private var encryptionPopupKind: EncryptionFailureKind?
     @State private var applyTask: Task<Void, Never>?
 
     /// The v4 Apply method, persisted across launches. Defaults to
@@ -468,6 +474,11 @@ struct ApplyView: View {
         .onChange(of: status.unlocked) { _ in
             Task { await refreshDetectedVersion() }
         }
+        .overlay {
+            if let kind = encryptionPopupKind {
+                encryptionPopup(kind: kind)
+            }
+        }
     }
 
     // MARK: - State
@@ -871,6 +882,7 @@ struct ApplyView: View {
         running = true
         cancelling = false
         result = nil
+        encryptionPopupKind = nil
         shareZipURL = nil
         exportAllDataPackageURL = nil
         allDataPruneNote = nil
@@ -922,7 +934,12 @@ struct ApplyView: View {
                     let wasCancelling = cancelling
                     finishRun()
                     refreshFreeSpace()
-                    result = wasCancelling ? .cancelled : .failed(message)
+                    if wasCancelling {
+                        result = .cancelled
+                    } else {
+                        result = .failed(message)
+                        encryptionPopupKind = EncryptionFailureKind(message: message)
+                    }
                 }
             }
         }
@@ -965,6 +982,7 @@ struct ApplyView: View {
         running = true
         cancelling = false
         result = nil
+        encryptionPopupKind = nil
         progressPercent = nil
         etaText = ""
         fileStatus = nil
@@ -992,7 +1010,12 @@ struct ApplyView: View {
                     finishRun()
                     refreshFreeSpace()
                     stopImportAccess()
-                    result = wasCancelling ? .cancelled : .failed(message)
+                    if wasCancelling {
+                        result = .cancelled
+                    } else {
+                        result = .failed(message)
+                        encryptionPopupKind = EncryptionFailureKind(message: message)
+                    }
                 }
             }
         }
@@ -1005,6 +1028,7 @@ struct ApplyView: View {
         running = true
         cancelling = false
         result = nil
+        encryptionPopupKind = nil
         shareZipURL = nil
         exportAllDataPackageURL = nil
         allDataPruneNote = nil
@@ -1061,7 +1085,12 @@ struct ApplyView: View {
                     let wasCancelling = cancelling
                     finishRun()
                     refreshFreeSpace()
-                    result = wasCancelling ? .cancelled : .failed(message)
+                    if wasCancelling {
+                        result = .cancelled
+                    } else {
+                        result = .failed(message)
+                        encryptionPopupKind = EncryptionFailureKind(message: message)
+                    }
                 }
             }
         }
@@ -1079,6 +1108,7 @@ struct ApplyView: View {
         running = true
         cancelling = false
         result = nil
+        encryptionPopupKind = nil
         progressPercent = nil
         etaText = ""
         fileStatus = nil
@@ -1186,7 +1216,12 @@ struct ApplyView: View {
                     let wasCancelling = cancelling
                     finishRun()
                     refreshFreeSpace()
-                    result = wasCancelling ? .cancelled : .failed(message)
+                    if wasCancelling {
+                        result = .cancelled
+                    } else {
+                        result = .failed(message)
+                        encryptionPopupKind = EncryptionFailureKind(message: message)
+                    }
                 }
             }
         }
@@ -1245,5 +1280,71 @@ struct ApplyView: View {
         engine.onProgress = nil
         engine.onEta = nil
         engine.onFileStatus = nil
+    }
+
+    // MARK: - Backup-encryption failure popup
+
+    /// Which backup-encryption preflight failure a run died on.
+    /// Detected from the engine error's text: the preflight throws
+    /// GoldenNuggetError with these exact phrases (Diagnostics.swift).
+    /// Any other failure message yields nil — the popup never fires
+    /// for unrelated failures.
+    private enum EncryptionFailureKind {
+        case enabled
+        case unreadable
+
+        init?(message: String) {
+            if message.contains("Encrypt local backup\" turned on") {
+                self = .enabled
+            } else if message.contains("Could not read the backup-encryption state") {
+                self = .unreadable
+            } else {
+                return nil
+            }
+        }
+
+        var title: String {
+            switch self {
+            case .enabled: return "Encrypted Backup — Apply Stopped"
+            case .unreadable: return "Backup Setting Unreadable — Apply Stopped"
+            }
+        }
+
+        var body: String {
+            switch self {
+            case .enabled:
+                return "This iPhone has “Encrypt local backup” turned ON. WorkSlop cannot apply while it is on.\n\nPlug this iPhone into a computer, open Finder (Mac) or iTunes / Apple Devices (Windows) → Backups, turn OFF “Encrypt local backup”, enter the backup password when asked, then run Apply again."
+            case .unreadable:
+                return "WorkSlop could not read this iPhone's backup-encryption setting.\n\nCheck the VPN tunnel, make sure the iPhone is unlocked and awake, then run again. If the setting becomes readable and encryption is on, turn “Encrypt local backup” OFF on a computer first (Finder / iTunes / Apple Devices → Backups)."
+            }
+        }
+    }
+
+    /// Full-screen popup with big text, shown only for a
+    /// backup-encryption failure. Testers do not read the log, so
+    /// the remedy is here, large, with one dismiss button. The
+    /// full error text stays in the Result section and the log.
+    private func encryptionPopup(kind: EncryptionFailureKind) -> some View {
+        ZStack {
+            Color.black.opacity(0.6).ignoresSafeArea()
+            ScrollView {
+                VStack(alignment: .leading, spacing: 18) {
+                    Text(kind.title)
+                        .font(.largeTitle.weight(.bold))
+                    Text(kind.body)
+                        .font(.title3)
+                    Button("I Understand") {
+                        encryptionPopupKind = nil
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .font(.title3)
+                    .frame(maxWidth: .infinity)
+                }
+                .padding(24)
+            }
+            .background(Color(.systemBackground), in: RoundedRectangle(cornerRadius: 20))
+            .padding(24)
+        }
+        .accessibilityIdentifier("encryption-popup")
     }
 }
