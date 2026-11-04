@@ -57,6 +57,66 @@ struct UpstreamView: View {
                 }
 
                 Section {
+                    Text("The AirTraffic sandbox escape behind Get Pairing File and PosterBoard flashing: takes a pairing file, opens its own tunnel, and writes files outside the app's own container.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                } header: {
+                    Text("AirLift delivery")
+                } footer: {
+                    Text("License: MIT (0xjohnnydev)")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+
+                Section {
+                    Text("The stack that talks to the phone over the tunnel: pairing, lockdownd sessions, AFC file access, and the backup protocol. Minimuxer (Swift) plus the idevice and EMProxy Rust FFI, with a patched TCP stack (jktcp) underneath.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                } header: {
+                    Text("Device connection stack (Minimuxer)")
+                } footer: {
+                    Text("Licenses: AGPL-3.0 (SideStore Minimuxer) · MIT (idevice, EMProxy, jktcp — Jackson Coxson)")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+
+                Section {
+                    Text("Reads and writes the ZIP packages this app handles: .tendies wallpaper packs and backup packages.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                } header: {
+                    Text("ZIP archives (ZIPFoundation)")
+                } footer: {
+                    Text("License: MIT")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+
+                Section {
+                    Text("The userspace restart (respring) after an apply, using the NeoSpring payload verbatim.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                } header: {
+                    Text("Respring (NeoSpring)")
+                } footer: {
+                    Text("By neonmodder123 & skadz108 (rooootdev/neospring) — no license stated upstream")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+
+                Section {
+                    Text("The built-in Home Screen icon themes, delivered as web clips — the original app icons are never modified.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                } header: {
+                    Text("iOS 18 icon pack")
+                } footer: {
+                    Text("By catwithabaloon (v2.0)")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+
+                Section {
                     Text("Everything else in this app is WorkSlop's own code, under the app's AGPL-3.0.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
